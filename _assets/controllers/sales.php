@@ -2,7 +2,7 @@
 
 class Sales {
     private $twig;
-    private $route;
+    private $route; 
     private $dss_users;
     private $privileges_users;
     private $flute;
@@ -108,6 +108,7 @@ class Sales {
                         'date_created'      =>$quote[ 'date_created' ],
                         'date_validity'     =>$quote[ 'date_validity' ],
                         'comments'          =>$quote[ 'comment' ],
+                        'internal_note'     =>$quote[ 'internal_note' ],
                         'date_authorization'=>$quote[ 'date_authorization' ],
                         'actions'           =>$options
                     );
@@ -342,6 +343,7 @@ class Sales {
                         'date_created'      =>$date,
                         'date_validity'     =>$quote[ 'date_validity' ],
                         'comments'          =>$quote[ 'comment' ],
+                        'internal_note'     =>$quote[ 'internal_note' ],
                         'date_authorization'=>$quote[ 'date_authorization' ],
                         'actions'           =>$options
                     );
@@ -349,7 +351,7 @@ class Sales {
             }
             echo json_encode( array( 'data' => $data ) );
         }
-    }    
+    }
     public function item_quotes_table() {
         if ( preg_match( '/POST/i', $_SERVER[ 'REQUEST_METHOD' ] ) ) {
             $items = $this->quotes_items->get_rows();
@@ -608,6 +610,7 @@ class Sales {
         $this->quotes->project_name = $_POST[ 'project_name' ];
         $this->quotes->date_created  = $_POST[ 'date_created' ];
         $this->quotes->comment       = $_POST[ 'comment' ];
+        $this->quotes->internal_note = $_POST[ 'internal_note' ] ?? null;
         $this->quotes->id            = $_POST[ 'quote_id' ];
         $this->quotes->update();
         foreach ( $_POST as $key => $name ) {

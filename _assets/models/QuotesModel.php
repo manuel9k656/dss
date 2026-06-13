@@ -1,6 +1,6 @@
 <?php
 class QuotesModel{
-    public $id;
+    public $id; 
     public $staff_user_id;
     public $client;
     public $address;
@@ -17,6 +17,7 @@ class QuotesModel{
     public $date_created;
     public $date_validity;
     public $comment;
+    public $internal_note;
     public $date_authorization;
     public $date_added;
     public $secuence;
@@ -53,6 +54,7 @@ class QuotesModel{
                     t1.`date_created`,
                     t1.date_validity ,
                     t1.comment ,
+                    t1.internal_note ,
                     t1.date_authorization ,
                     t1.date_added ,
                     CONCAT(t2.`name`, \' \', t2.`last_name` ) as `name`,
@@ -142,6 +144,7 @@ class QuotesModel{
                     DATE_FORMAT(t1.`date_created`, \'%Y-%m-%d\') `date_created`,
                     t1.date_validity,
                     t1.comment,
+                    t1.internal_note,
                     t1.date_authorization,
                     t1.date_added,
                     t1.secuence,
@@ -210,7 +213,8 @@ class QuotesModel{
                 `business_name`=?,
                 `project_name`=?,
                 `date_created`=?,
-                `comment`=?
+                `comment`=?,
+                `internal_note`=?
                 WHERE `id` = ?;';
         $params=[
             $this->requisitioner,
@@ -221,6 +225,7 @@ class QuotesModel{
             $this->project_name,
             $this->date_created,
             $this->comment,
+            $this->internal_note,
             $this->id,
         ];
         return ($this->sql->update($query,$params)) ? true : false ;

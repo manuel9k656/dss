@@ -3,7 +3,7 @@ $(document).ready(function () {
     
     var addQuote = $('table#quotes_table').attr('data-addQuote');
     var addQuote_filtered = $('table#quotes_table_filtered').attr('data-addQuote');
-
+ 
     ///////////////////table quote filtered   //////////////////
     $('#quotes_table_filtered thead th').each(function (index, value) {
         var name = $('#quotes_table_filtered thead').find('th:eq(' + index + ')').html();
@@ -21,7 +21,7 @@ $(document).ready(function () {
         order: [
             [0, 'desc']
         ],
-        buttons: [
+        buttons: [ 
             {
                 extend: 'excel',
                 className: 'btn btn-sm btn-success',
@@ -86,6 +86,7 @@ $(document).ready(function () {
             {'data': 'date_created'},
             {'data': 'date_validity'},
             {'data': 'comments'},
+            {'data': 'internal_note'},
             {'data': 'date_authorization'},
             {'data': 'actions'}
         ],
@@ -234,6 +235,7 @@ $(document).ready(function () {
             {'data': 'date_created'},
             {'data': 'date_validity'},
             {'data': 'comments'},
+            {'data': 'internal_note'},
             {'data': 'date_authorization'},
             {'data': 'actions'}
         ],

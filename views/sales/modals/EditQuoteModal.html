@@ -1,6 +1,6 @@
 <div class="card">
     <div class="card-body">
-        <form id="quote_form">
+        <form id="quote_form"> 
                 <div class="form-row" >
                     <div class="col-md-2 mb-3" >
                         <label for="client">Cliente</label>
@@ -36,7 +36,11 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label for="comment">Comentarios</label>
-                        <input type="text" class="form-control" name="comment"value="{{quote.comment}}">
+                        <input type="text" class="form-control" name="comment" value="{{quote.comment}}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="internal_note">Nota Interna <small class="text-muted">(uso interno)</small></label>
+                        <input type="text" class="form-control" name="internal_note" value="{{quote.internal_note}}">
                     </div>
                     <div class="col-md-2 mb-3">
                         <label for="date_created" >Fecha Elaboracion: </label>
