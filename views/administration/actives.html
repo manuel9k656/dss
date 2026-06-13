@@ -1,0 +1,116 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Usuarios activos{% endblock %}
+
+{% block content_title %}Usuarios activos{% endblock %}
+{% block cont %}Administracion{% endblock %}
+{% block subcon %}Activos{% endblock %}
+
+{% block header %}
+<link rel="stylesheet" href="{{ CSS }}administration.css">
+{% endblock %}
+{% block content %}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="border-left-primary shadow mb-2 pl-2 py-1" id="active_users_table_tools">Ocultar/mostrar: </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm w-100" id="active_users_table" >
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nombre</th>
+                                <th>Apellido paterno</th>
+                                <th>Apellido materno</th>
+                                <th>Correo electrónico</th>
+                                <th>Departamento</th>
+                                <th>Numero de reloj</th>
+                                <th>Fecha de alta </th>
+                                <th>Acciones </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nombre</th>
+                                <th>Apellido paterno</th>
+                                <th>Apellido materno</th>
+                                <th>Correo electrónico</th>
+                                <th>Departamento</th>
+                                <th>Numero de reloj</th>
+                                <th>Fecha de alta </th>
+                                <th>Acciones </th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal AGREGAR USUARIO-->
+<div class="modal fade" id="addNewUserModal" tabindex="-1" role="dialog" aria-labelledby="addNewUserModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addNewUserModalLabel">Agregar Nuevo usuario</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addNewUserModalContent">
+              <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1" role="dialog" aria-labelledby="editUserModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editUserModalLabel">Editar información de usuario</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="editUserModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="restore_passwordModal" tabindex="-1" role="dialog" aria-labelledby="restore_passwordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="restore_passwordModalLabel">Restablecer contraseña</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="restore_passwordModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}administration.js"></script>
+{% endblock %}

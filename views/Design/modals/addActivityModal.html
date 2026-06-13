@@ -1,0 +1,105 @@
+<form class="form_activity_new">
+    <div class="modal-body">
+        <div class="form-row">
+
+            <div class="form-group col-md-3">
+                <label style="height: 3rem;" for="date_commitment">Fecha de Compromiso</label>
+                <input type="date" class="form-control" id="date_commitment" name="date_commitment">
+            </div>
+            <div class="form-group col-md-4">
+                <label style="height: 3rem;" for="project" >Proyecto</label>
+                <input type="text" class="form-control" id="project" name="project" required>
+            </div>
+            <div class="form-group col-md-2">
+                <label style="height: 3rem;" for="estimated_time">Tiempo Estimado</label>
+                <input type="text" class="form-control " id="estimated_time" name="estimated_time" placeholder="HH:mm:ss" pattern="^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$" maxlength="8"  oninput="formatTimeInput(this)">
+            </div>
+            <!-- <div class="form-group col-md-2">
+                <label style="height: 3rem;" for="real_time">Tiempo Real</label>
+                <input type="text" class="form-control" id="real_time" name="real_time" placeholder="HH:mm:ss" pattern="^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$" maxlength="8" oninput="validateTime(this)">
+            </div> -->
+            <div class="form-group col-md-2">
+                <label style="height: 3rem;" for="priority">Prioridad</label>
+                <select class="custom-select" id="priority" name="priority">
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-12">
+                <label  for="activity">Actividad</label>
+                <input type="text" class="form-control" id="activity" name="activity">
+            </div>
+        </div>
+        <div class="form-row">
+
+            <div class="form-group col">
+                <label for="asigned_id">Asignado:</label>
+                <select class="form-control custom-select border "  name="asigned" required>
+                    <option value="" disabled selected>Seleccione</option>
+                    {% for tecnical in tecnicals %}
+                        <option value="{{tecnical.asigned_id}}">{{tecnical.name}} {{tecnical.last_name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group col">
+                <label  for="requirementer">Solicitado</label>
+                <input type="text" class="form-control" id="requirementer" name="requirementer">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col">
+                <label  for="comments">Comentarios</label>
+                <textarea class="form-control" id="comments" name="comments" rows="3"></textarea>
+            </div>
+
+        </div>
+        
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Enviar</button>
+
+    </div>
+</form>
+
+
+<script>
+
+
+
+    var form_activity_new = document.querySelector('.form_activity_new');
+    form_activity_new.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_activity_new);
+        fetch('/dss/design/new_activity', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data == 0) {
+                    var design_activities_table = $('#design_activities_table').DataTable();
+                    design_activities_table.clear().draw();
+                    design_activities_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#addActivityModal').modal('hide');
+
+
+
+                    var design_activities_inactive_table = $('#design_activities_inactive_table').DataTable();
+                    design_activities_inactive_table.clear().draw();
+                    design_activities_inactive_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#addActivityModal').modal('hide');
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    });
+</script>
+

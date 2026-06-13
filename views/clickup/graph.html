@@ -1,0 +1,189 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Grafico{% endblock %}
+
+{% block content_title %}Grafico{% endblock %}
+{% block cont %}Grafico{% endblock %}
+{% block subcon %}Nuevos Numeros de parte{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<style>
+    .open_row{
+    background-color:rgb(137, 226, 126);
+    }
+    .select_id{
+        cursor: pointer;
+    }
+    .text_small{
+    font-size: 10px;
+    }
+    .tabla td{
+  border: 1px solid #000;
+  padding: 8px;
+}
+</style>
+
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive" id="table_clickup">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="PartDetailsModal" tabindex="-1" role="dialog" aria-labelledby="PartDetailsModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="PartDetailsModalLabel">Informacion Parte</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div id="PartDetailsModalContent">
+				<div class="d-flex justify-content-center my-5">
+					<div class="spinner-border text-success" role="status">
+						<span class="sr-only">Loading...</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+{% block myjs %}
+    <script src="{{ JS }}clickup.js"></script>
+
+<script>
+    function table_gant(){
+        fetch('/dss/clickup/table_gant', {
+            method: 'POST',
+            headers: {
+            'Accept': 'application/json, text/javascript, */*',
+            'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            credentials: 'include',
+        })
+        .then(response => response.json())
+        .then(data => {
+            ////creacion de tabla y estilos
+            const table_clickup = document.getElementById('table_clickup');
+            const tabla = document.createElement('table');
+            tabla.classList.add('tabla',  'table-hover', 'table-striped', 'cell-border','w-100');
+            tabla.id = 'table_graph_gant';
+            /////se crea una fila para los encabezados
+            const encabezado = tabla.createTHead().insertRow();
+            encabezado.insertCell().textContent = 'Numero de parte';
+            // Obtén los valores únicos de la columna "description"
+            const uniqueDescriptions = [...new Set(data.map(rowData => rowData.description))];
+            const filaPorNumeroParte = new Map(); // Mapa para almacenar las filas por número de parte
+            // Agrega las celdas del encabezado de "description" con valores únicos
+            uniqueDescriptions.forEach(description => {
+                const celdaEncabezado = encabezado.insertCell();
+                celdaEncabezado.textContent = description;
+                //celdaEncabezado.classList.add('rotated-header');
+            });
+
+            const sumQtyByNumberPart = {};
+            const PartId = {};
+            // Crea las filas de datos
+            const cuerpoTabla = document.createElement('tbody');
+            data.forEach(rowData => {
+                const numberPartId = rowData.number_part;
+                if (!sumQtyByNumberPart[numberPartId]) {
+                    sumQtyByNumberPart[numberPartId] = {};
+                    PartId[numberPartId] = {};
+                }
+                sumQtyByNumberPart[numberPartId][rowData.description] = rowData.status;
+                PartId[numberPartId]["id"] = rowData.id;
+            });
+                // Crea las filas de datos
+            for (const numberPartId in sumQtyByNumberPart) {
+                id = PartId[numberPartId];
+                //console.log(sumQtyByNumberPart);
+                const fila = cuerpoTabla.insertRow();
+                // Crea la celda para el número de parte y asigna su valor
+                const numeroParteCell = fila.insertCell();
+                const content = '<span class="text-dark" data-toggle="modal" data-id="' + id.id +'" data-target="#PartDetailsModal" >' +numberPartId +'</span>';
+                numeroParteCell.innerHTML  = content;
+                // Llena las celdas de sum_qty correspondientes a cada número de parte
+                uniqueDescriptions.forEach(description => {
+                    const celda = fila.insertCell();
+                    console.log(sumQtyByNumberPart[numberPartId][description]);
+                    if (sumQtyByNumberPart[numberPartId][description]==1) {
+                        celda.textContent = sumQtyByNumberPart[numberPartId][description];
+                        if (parseFloat(sumQtyByNumberPart[numberPartId][description]) > 0) {
+                            celda.style.backgroundColor = 'rgb(137, 226, 126)';
+                            celda.style.color = 'rgb(137, 226, 126)';
+                        }
+                    }else if(sumQtyByNumberPart[numberPartId][description]== undefined){
+                         celda.style.backgroundColor = 'rgb(169, 169, 169)';
+                         celda.style.color = 'rgb(169, 169, 169)';
+                         celda.textContent =0;
+                    }
+                });
+            }
+            tabla.appendChild(cuerpoTabla);
+            table_clickup.appendChild(tabla);
+
+
+            var table_graph_gant = $('#table_graph_gant').DataTable({
+                    dom: '<"toolbar"><"top"Bf>rt<"bottom"lip>',
+                    pageLength: 100,
+                    buttons: [
+                        {
+                            extend: 'excel',
+                            className: 'btn btn-sm btn-success',
+                            text: '<i class="fas fa-file-excel"></i> Excel'
+                        },
+                        {
+                            extend: 'pdf',
+                            className: 'btn btn-sm btn-info',
+                            text: '<i class="fas fa-file-pdf"></i> PDF'
+                        },
+                        {
+                            extend: 'print',
+                            className: 'btn btn-sm btn-secondary',
+                            text: '<i class="fas fa-print"></i> Print'
+                        },
+                        {
+                            extend: 'copy',
+                            className: 'btn btn-sm btn-warning',
+                            text: '<i class="fas fa-print"></i> Copiar'
+                        }
+                    ],
+                    initComplete: function () {
+                        this.api().columns().every(function () {
+                            var that = this;
+                            $('input', this.header()).on('keyup change clear', function () {
+                                if (that.search() !== this.value) {
+                                    that
+                                        .search(this.value)
+                                        .draw();
+                                }
+                            });
+                        });
+                    }
+                });
+
+
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    }
+table_gant();
+</script>
+
+{% endblock %}
+
+

@@ -1,0 +1,112 @@
+<div class="card-body">
+    <form id="form_priority_tecnitian">
+
+        <div class="form-row col-4">
+
+            <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" id="type" onChange="orders_tecnitian(this.value)" name="type" data-live-search="true" required style="margin-bottom: 20px;">
+                <option selected disabled value="">Seleccione</option>
+                {% for tecnical in tecnicals %}
+                <option class = "text-capitalize" value="{{ tecnical.asigned_id }}" placeholder="Tipo" >{{ tecnical.name }}  {{ tecnical.last_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-row" id="body_card">
+        </div>
+    </form>
+</div>
+
+<script>
+    async function orders_tecnitian(asigned_id){
+        var body_card = document.getElementById('body_card');
+        body_table='';
+        body_card.innerHTML= "";
+        try {
+            var response = await fetch('/dss/maintenance/orders_tecnical', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+                body: `id=${asigned_id}`
+            });
+            var content = await response.json();
+            for (const key in content) {
+                if (content.hasOwnProperty.call(content, key)) {
+                    const row = content[key];
+                    var row_line = `<li class="list-group-item">
+                                        <div class="form-group row">
+                                            <div class="col-5">
+                                                <input type="text" class="form-control form-control-sm" name="description[]" value="`+row.description+`"  readonly>
+                                            </div>
+                                            <div class="col-4">
+                                                <input type="text" class="form-control form-control-sm" name="comment[]" value="` + (row.comment !== null ? row.comment : '') + `"  readonly>
+                                            </div>
+                                            <div class="col-2">
+                                                <input type="text" class="form-control form-control-sm" name="date_added[]" value="`+row.date_added+`"  readonly>
+                                            </div>
+                                            <div class="col-1">
+                                                <input type="text"  class="form-control form-control-sm priority" name="priority[]" value="`+row.priority+`"  readonly>
+                                                <input type="text" hidden class="form-control form-control-sm priority" name="priority_old[]" value="`+row.priority+`"  readonly>
+                                                <input type="text" hidden class="form-control form-control-sm" name="id[]" value="`+ row.id +`"  readonly>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    `;
+
+                    body_table +=row_line;
+                }
+            }
+
+            var table = `<div class="container col">
+                                <ul id="sortable" style="padding-left: 5px;padding-right: 5px;">
+                                    `+body_table+`
+                                </ul>
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-primary">Guardar</button>
+                                </div>
+                            </form>
+                        </div>`;
+
+
+                body_card.innerHTML+=table;
+
+
+
+                var list = document.getElementById('sortable');
+                var sortable = new Sortable(list, {
+                    animation: 150,  // ms, animation speed moving items when sorting, `0` — without animation
+                    onEnd: function (evt) {
+                        var items = evt.target.getElementsByTagName("li");
+                        for (var i = 0; i < items.length; i++) {
+                            var item = items[i];
+                            var priority = i+1;
+                            item.querySelector(".priority").value = priority;
+                        }
+                    }
+                });
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+
+
+    var form_priority_tecnitian = document.getElementById('form_priority_tecnitian');
+    form_priority_tecnitian.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_priority_tecnitian);
+        fetch('/dss/maintenance/form_priority_tecnitian', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            window.location.reload();
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    });
+
+</script>

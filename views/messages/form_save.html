@@ -1,0 +1,682 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Salvapantallas{% endblock %}
+
+{% block content_title %}Salvapantallas{% endblock %}
+{% block cont %}Salvapantallas{% endblock %}
+{% block subcon %}Nuevos Numeros de parte{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<style>
+.open_row{
+    background-color:skyblue;
+}
+.select_id{
+    cursor: pointer;
+}
+
+#rt1_inputs th:first-child,
+#rt1_inputs td:first-child {
+    width: 20%;
+}
+
+.card-rot{
+    width: 20%;
+    padding: 0%;
+    margin: 5px;
+}
+input[type="time"]::-webkit-calendar-picker-indicator {
+   filter: invert(0.5) sepia(1) saturate(5) hue-rotate(175deg);
+}
+
+
+
+
+</style>
+
+<div>
+    <div class="form-group row">
+
+        <input type="time" style="margin-right: 15px; margin-left: 15px;" class="from-control form-control-sm " name="time_register" id="time_register" />
+        <a class="btn btn-primary text-light" style="border-radius: 10px;" onclick="save_oee()"> Grabar</a>
+    </div>
+    <div class="row">
+        <div class="card-body col-4" style="padding: 2px; margin: 0px;">
+            <div class="card shadow">
+                <div class="card-body" id="card_oee_rt0">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label for="" class="col-form-label" style="font-size:20px;">Rotativa 0</label>
+                    </div>
+                    <div style="font-size: 15px;">
+                        <div class="form-group row">
+                            <label for="time_register_rt0" class="col-sm-6 col-form-label">Hora:</label>
+                            <div class="col-sm-6">
+                                <input type="time" class="form-control form-control-sm " id="time_register_rt0" name="time_register_rt0" readonly >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="oee_rt0" class="col-sm-6 col-form-label">OEE:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="oee_rt0" name="oee_rt0"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="mix_rt0" class="col-sm-6 col-form-label">Mezcla:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="mix_rt0" name="mix_rt0"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="adherence_rt0" class="col-sm-6 col-form-label">Adherencia:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="adherence_rt0" name="adherence_rt0"  >
+                            </div>
+                        </div>
+                    </div>
+
+                    <label for="" class="col-form-label" style="font-size: 20px;">Modelos</label>
+
+                    <div class="form-row">
+                        <div class="card col-12" style="border:inset">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title">Tabla de Cambios</h5>
+                                    <a onclick="save_model(0)" id="insert_rt0" class="btn btn-primary text-light">Insertar</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="rt0_inputs">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">Tiempo(min)</th>
+                                                <th scope="col">Modelo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr id="inputRow">
+                                                <td style="padding-left: 0px;"><input type="number" min="0" step="1" id="changeInput_rt0" style="width: 60px; padding: 0px;"  /></td>
+                                                <td><input type="number" id="timeInput_rt0" step="1"  min="1" max="1000"/></td>
+                                                <td><input type="text" id="modelInput_rt0" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table table-bordered" id="rt0_models">
+                                        <thead>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body col-4" style="padding: 2px; margin: 0px;">
+            <div class="card shadow">
+                <div class="card-body" id="card_oee_rt1">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label for="" class="col-form-label" style="font-size:20px;">Rotativa 1</label>
+                    </div>
+                    <div style="font-size: 15px;">
+
+                        <div class="form-group row">
+                            <label for="time_register_rt1" class="col-sm-6 col-form-label">Hora:</label>
+                            <div class="col-sm-6">
+                                <input type="time" class="form-control form-control-sm " id="time_register_rt1" name="time_register_rt1" readonly >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="oee_rt1" class="col-sm-6 col-form-label">OEE:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="oee_rt1" name="oee_rt1"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="mix_rt1" class="col-sm-6 col-form-label">Mezcla:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="mix_rt1" name="mix_rt1"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="adherence_rt1" class="col-sm-6 col-form-label">Adherencia:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="adherence_rt1" name="adherence_rt1"  >
+                            </div>
+                        </div>
+                    </div>
+
+                    <label for="" class="col-form-label" style="font-size: 20px;">Modelos</label>
+
+                    <div class="form-row">
+                        <div class="card col-12 col-12" style="border:inset">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title">Tabla de Cambios</h5>
+                                    <a onclick="save_model(1)" id="insert_rt1" class="btn btn-primary text-light">Insertar</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="rt1_inputs">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">Tiempo(min)</th>
+                                                <th scope="col">Modelo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr id="inputRow">
+                                                <td style="padding-left: 0px;"><input type="number" min="0" step="1" id="changeInput_rt1" style="width: 60px; padding: 0px;"  /></td>
+                                                <td><input type="number" id="timeInput_rt1" step="1"  min="1" max="1000"/></td>
+                                                <td><input type="text" id="modelInput_rt1" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table table-bordered" id="rt1_models">
+                                        <thead>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body col-4" style="padding: 2px; margin: 0px;">
+            <div class="card shadow">
+                <div class="card-body"  id="card_oee_rt2">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label for="" class="col-form-label" style="font-size:20px;">Rotativa 2 </label>
+                    </div>
+                    <div style="font-size: 15px;">
+                        <div class="form-group row">
+                            <label for="time_register_rt2" class="col-sm-6 col-form-label">Hora:</label>
+                            <div class="col-sm-6">
+                                <input type="time" class="form-control form-control-sm " id="time_register_rt2" name="time_register_rt2" readonly >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="oee_rt2" class="col-sm-6 col-form-label">OEE:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="oee_rt2" name="oee_rt2"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="mix_rt2" class="col-sm-6 col-form-label">Mezcla:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="mix_rt2" name="mix_rt2"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="adherence_rt2" class="col-sm-6 col-form-label">Adherencia:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="adherence_rt2" name="adherence_rt2"  >
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <label for="" class="col-form-label" style="font-size: 20px;">Modelos</label>
+
+                    <div class="form-row">
+                        <div class="card col-12" style="border:inset">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title">Tabla de Cambios</h5>
+                                    <a onclick="save_model(2)" id="insert_rt2" class="btn btn-primary text-light">Insertar</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="rt2_inputs">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">Tiempo(min)</th>
+                                                <th scope="col">Modelo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr id="inputRow">
+                                                <td style="padding-left: 0px;"><input type="number" min="0" step="1" id="changeInput_rt2" style="width: 60px; padding: 0px;"  /></td>
+                                                <td><input type="number" id="timeInput_rt2" step="1"  min="1" max="1000"/></td>
+                                                <td><input type="text" id="modelInput_rt2" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table table-bordered" id="rt2_models">
+                                        <thead>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body col-4" style="padding: 2px; margin: 0px;">
+            <div class="card shadow">
+                <div class="card-body " id="card_oee_rt3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label for="" class="col-form-label" style="font-size:20px;">Rotativa 3 </label>
+                    </div>
+                    <div style="font-size: 15px;">
+                        <div class="form-group row">
+                            <label for="time_register_rt3" class="col-sm-6 col-form-label">Hora:</label>
+                            <div class="col-sm-6">
+                                <input type="time" class="form-control form-control-sm " id="time_register_rt3" name="time_register_rt3" readonly >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="oee_rt3" class="col-sm-6 col-form-label">OEE:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="oee_rt3" name="oee_rt3"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="mix_rt3" class="col-sm-6 col-form-label">Mezcla:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="mix_rt3" name="mix_rt3"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="adherence_rt3" class="col-sm-6 col-form-label">Adherencia:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="adherence_rt3" name="adherence_rt3"  >
+                            </div>
+                        </div>
+                    </div>
+
+                    <label for="" class="col-form-label" style="font-size: 20px;">Modelos</label>
+
+                    <div class="form-row">
+                        <div class="card col-12" style="border:inset">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title">Tabla de Cambios</h5>
+                                    <a onclick="save_model(3)" id="insert_rt3" class="btn btn-primary text-light">Insertar</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="rt3_inputs">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">Tiempo(min)</th>
+                                                <th scope="col">Modelo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr id="inputRow">
+                                                <td style="padding-left: 0px;"><input type="number" min="0" step="1" id="changeInput_rt3" style="width: 60px; padding: 0px;"  /></td>
+                                                <td><input type="number" id="timeInput_rt3" step="1"  min="1" max="1000"/></td>
+                                                <td><input type="text" id="modelInput_rt3" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table table-bordered" id="rt3_models">
+                                        <thead>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body col-4" style="padding: 2px; margin: 0px;">
+            <div class="card shadow">
+                <div class="card-body" id="card_oee_rt1">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label for="" class="col-form-label" id="insert_rt4" style="font-size:20px;">Rotativa 4</label>
+                    </div>
+                    <div style="font-size: 15px;">
+                        <div class="form-group row">
+                            <label for="time_register_rt4" class="col-sm-6 col-form-label">Hora:</label>
+                            <div class="col-sm-6">
+                                <input type="time" class="form-control form-control-sm " id="time_register_rt4" name="time_register_rt4" readonly >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="oee_rt4" class="col-sm-6 col-form-label">OEE:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="oee_rt4" name="oee_rt4"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="mix_rt4" class="col-sm-6 col-form-label">Mezcla:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="mix_rt4" name="mix_rt4"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="adherence_rt4" class="col-sm-6 col-form-label">Adherencia:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="adherence_rt4" name="adherence_rt4"  >
+                            </div>
+                        </div>
+                    </div>
+
+                    <label for="" class="col-form-label" style="font-size: 20px;">Modelos</label>
+
+                    <div class="form-row">
+                        <div class="card col-12" style="border:inset">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title">Tabla de Cambios</h5>
+                                    <a onclick="save_model(4)" class="btn btn-primary text-light">Insertar</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="rt4_inputs">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">Tiempo(min)</th>
+                                                <th scope="col">Modelo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr id="inputRow">
+                                                <td style="padding-left: 0px;"><input type="number" min="0" step="1" id="changeInput_rt4" style="width: 60px; padding: 0px;"  /></td>
+                                                <td><input type="number" id="timeInput_rt4" step="1"  min="1" max="1000"/></td>
+                                                <td><input type="text" id="modelInput_rt4" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table table-bordered" id="rt4_models">
+                                        <thead>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body col-4" style="padding: 2px; margin: 0px;">
+            <div class="card shadow">
+                <div class="card-body" id="card_oee_rt5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label for="" class="col-form-label" style="font-size:20px;">Rotativa 5</label>
+                    </div>
+                    <div style="font-size: 15px;">
+                        <div class="form-group row">
+                            <label for="time_register_rt5" class="col-sm-6 col-form-label">Hora:</label>
+                            <div class="col-sm-6">
+                                <input type="time" class="form-control form-control-sm " id="time_register_rt5" name="time_register_rt5" readonly >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="oee_rt5" class="col-sm-6 col-form-label">OEE:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="oee_rt5" name="oee_rt5"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="mix_rt5" class="col-sm-6 col-form-label">Mezcla:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="mix_rt5" name="mix_rt5"  >
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="adherence_rt5" class="col-sm-6 col-form-label">Adherencia:</label>
+                            <div class="col-sm-6">
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="adherence_rt5" name="adherence_rt5"  >
+                            </div>
+                        </div>
+                    </div>
+
+                    <label for="" class="col-form-label" style="font-size: 20px;">Modelos</label>
+
+                    <div class="form-row">
+                        <div class="card col-12" style="border:inset">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title">Tabla de Cambios</h5>
+                                    <a onclick="save_model(5)" id="insert_rt5" class="btn btn-primary text-light">Insertar</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="rt5_inputs">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">Tiempo(min)</th>
+                                                <th scope="col">Modelo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr id="inputRow">
+                                                <td style="padding-left: 0px;"><input type="number" min="0" step="1" id="changeInput_rt5" style="width: 60px; padding: 0px;"  /></td>
+                                                <td><input type="number" id="timeInput_rt5" step="1"  min="1" max="1000"/></td>
+                                                <td><input type="text" id="modelInput_rt5" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table table-bordered" id="rt5_models">
+                                        <thead>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block myjs %}
+<script src="{{ JS }}messages.js"></script>
+
+<script>
+    const machinerys = [5,4, 3, 2, 1, 0];
+    var rt1_models = document.getElementById('rt1_models') ;
+    var rt2_models = document.getElementById('rt2_models') ;
+    var rt3_models = document.getElementById('rt3_models') ;
+    var rt4_models = document.getElementById('rt4_models') ;
+    var rt0_models = document.getElementById('rt0_models') ;
+    var rt5_models = document.getElementById('rt5_models') ;
+    var time_register = document.getElementById('time_register');
+
+    async function save_oee(){
+        let time_add = time_register.value;
+        if (time_add != '') {
+            for ( machinery of machinerys) {
+                var oee       = document.getElementById('oee_rt'+machinery).value;
+                var mix       = document.getElementById('mix_rt'+machinery).value;
+                var adherence = document.getElementById('adherence_rt'+machinery).value;
+
+                if (!oee || !mix || !adherence) {
+                   console.log('Por favor, complete todos los campos.'+ machinery);
+                } else {
+                    try {
+                        const response = await fetch('/dss/messages/save_oee', {
+                                method: 'POST',
+                                headers: {
+                                    'Accept': 'application/json, text/javascript, */*',
+                                    'Content-Type': 'application/x-www-form-urlencoded'
+                                },
+                                credentials: 'include',
+                                body: `machinery_id=${machinery}& oee=${oee}&mix=${mix}&adherence=${adherence}&time_add=${time_add}`
+                            });
+
+                            const data = await response.json(); // Parsear la respuesta como JSON
+                            console.log('Datos guardados:', data);
+
+                            // Si es necesario, realizar alguna acción con los datos recibidos.
+                    } catch (error) {
+                        console.error(error);
+                    }
+                }
+            }
+            draw_oee();
+            time_register.value = "";
+            alertify.success('ok');
+        }else{
+            alertify.error('Ingrese Hora de registro');
+        }
+    }
+    async function draw_oee() {
+        try {
+            for ( machinery of machinerys) {
+                const response = await fetch('/dss/messages/draw_oee', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json, text/javascript, */*',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    credentials: 'include',
+                    body: `id=${machinery}`
+                });
+
+                let data = await response.json(); // Parsear la respuesta como JSON
+                // Llamada a la función para dibujar las filas con los datos recibidos
+                if (data.oee != null) {
+                    document.getElementById(`time_register_rt${machinery}`).value = data.time_capture;
+                    document.getElementById(`oee_rt${machinery}`).value = data.oee;
+                    document.getElementById(`mix_rt${machinery}`).value = data.mix;
+                    document.getElementById(`adherence_rt${machinery}`).value = data.adherence;
+                }else{
+                    console.log('sin datos maquinaria '+ machinery);
+                }
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    async function delete_model(id){
+        console.log(id);
+        try{
+            const response = await fetch('/dss/messages/delete_model',{
+                method:'POST',
+                headers: {
+                        'Accept': 'application/json, text/javascript, */*',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    credentials: 'include',
+                    body: `id=${id}`
+            });
+            const data = await response.json();
+            table_models();
+        } catch (error){
+            console.error(error);
+        }
+    }
+    async function table_models() {
+        try {
+            for ( machinery of machinerys) {
+                const response = await fetch('/dss/messages/table_models', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json, text/javascript, */*',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    credentials: 'include',
+                    body: `id=${machinery}`
+                });
+                const data = await response.json(); // Parsear la respuesta como JSON
+                // Llamada a la función para dibujar las filas con los datos recibidos
+                if (data !== false) {
+                    drawTableRows(data,machinery);
+                }else(
+                    console.log("sin modelos maquinaria " +machinery )
+                )
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function drawTableRows(data,machinery) {
+        // Obtener la referencia a la tabla
+        var tableId = "rt" + machinery+"_models";
+        var table = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+        // Limpiar la tabla antes de agregar nuevas filas
+        table.innerHTML = '';
+        // Recorrer los datos y crear nuevas filas para cada elemento
+        data.forEach(item => {
+            var newRow = table.insertRow();
+            // Insertar celdas en la nueva fila
+            var cambioCell = newRow.insertCell();
+            var tiempoCell = newRow.insertCell();
+            var modeloCell = newRow.insertCell();
+            var model = item.model + `<span style="float: right;"><i class="fas fa-minus-circle text-danger" onclick="delete_model(`+item.id+`)"></i></span>`;
+
+            // cambioCell.style.textAlign = "center"; // Alinear cambioCell al centro
+            // tiempoCell.style.textAlign = "center"; // Alinear tiempoCell al centro
+            // modeloCell.style.textAlign = "left"; // Alinear modeloCell a la izquierda
+            cambioCell.innerHTML = item.number_change;
+            tiempoCell.innerHTML = item.time;
+            modeloCell.innerHTML = model;
+        });
+
+        // document.getElementById('changeInput_rt'+machinery).value = '';
+        // document.getElementById('timeInput_rt'+machinery).value = '';
+        // document.getElementById('modelInput_rt'+machinery).value = '';
+    }
+
+    async function main() {
+        await draw_oee();
+        table_models();
+    }
+
+    async function save_model(id_machine) {
+        var changeInput = document.getElementById('changeInput_rt' + id_machine).value;
+        var timeInput = document.getElementById('timeInput_rt' + id_machine).value;
+        var modelInput = document.getElementById('modelInput_rt' + id_machine).value;
+
+        // Verificar que ningún dato esté vacío
+        if (!changeInput || !timeInput || !modelInput) {
+            //alert('Falta uno o más datos. Por favor, complete todos los campos.');
+            alertify.error('Por favor, complete todos los campos.');
+        } else {
+            let savemodel = document.getElementById('insert_rt'+id_machine);
+            savemodel.disabled = true;
+
+            try {
+                const response = await fetch('/dss/messages/save_model', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json, text/javascript, */*',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    credentials: 'include',
+                    body: `number_change=${changeInput}&time=${timeInput}&model=${modelInput}&machinery_id=${id_machine}`
+                });
+
+                const data = await response.json();
+                console.log('Datos guardados:', data);
+                table_models();
+                document.getElementById('changeInput_rt' + id_machine).value = '';
+                document.getElementById('timeInput_rt' + id_machine).value = '';
+                document.getElementById('modelInput_rt' + id_machine).value = '';
+            } catch (error) {
+                console.error('Error al guardar los datos:', error);
+            }
+
+            savemodel.disabled = true;
+        }
+    }
+
+    main();
+
+</script>
+{% endblock %}
+
+

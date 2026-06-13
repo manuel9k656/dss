@@ -1,0 +1,8 @@
+{
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#08afcc3d",
+        "titleBar.activeBackground": "#08afcc3d",
+    },
+    "editor.tabCompletion": "on",
+    "diffEditor.codeLens": true
+}

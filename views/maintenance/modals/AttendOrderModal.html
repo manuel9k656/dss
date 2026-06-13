@@ -1,0 +1,45 @@
+<form id="form_attend">
+    <div class="modal-body">
+        <div class="form-group row">
+            <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Descripción:</label>
+            <div class="col-sm-9">
+                <input class="form-control form-control-sm d-none " readonly="readonly" value=""> {{order.description}}</input>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="corrective_actions" class="form-label">Acciones de Reparacion</label>
+            <input class="form-control" id="corrective_actions" name="corrective_actions"  rows="3" value="{{order.corrective_actions}}" required></input>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ order.id }}">
+            <div class="modal-footer-center">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            </div>
+    </div>
+</form>
+
+
+<script>
+        form_attend.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_attend);
+        fetch('/dss/maintenance/form_attend', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 1) {
+                    window.location.reload();
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    });
+</script>

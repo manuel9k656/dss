@@ -1,0 +1,203 @@
+    <form id="form_edit_client">
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label class="col-form-label col-form-label-sm" for="name">Nombre <b class="text-danger">*</b></label>
+                    <input type="text" maxlength="100" class="form-control form-control-sm" id="name" name="name" value="{{ customer is defined ? customer.name : ''}}" required>
+                    <small class="text-primary">Máximo 100 caracteres.</small>
+                </div>
+                <div class="form-group col-md-4">
+                    <label class="col-form-label col-form-label-sm" for="razon_social">Razón social <b class="text-danger">*</b></label>
+                    <input type="text" maxlength="100" class="form-control form-control-sm" id="razon_social" name="razon_social" value="{{ customer is defined ? customer.razon_social : '' }}" >
+                    <small class="text-primary">Máximo 100 caracteres.</small>
+                </div>
+                <div class="form-group col-md-2">
+                    <label class="col-form-label col-form-label-sm" for="email">Correo electrónico <b class="text-danger">*</b></label>
+                    <input type="email" class="form-control form-control-sm text-lowercase" id="email" name="email" value="{{ customer is defined ? customer.email : '' }}" >
+                </div>
+                <div class="form-group col-md-2">
+                    <label class="col-form-label col-form-label-sm" for="telephone">Teléfono <b class="text-danger">*</b></label>
+                    <input class="form-control form-control-sm" id="telephone" name="telephone" value="{{ customer is defined ? customer.telephone : '' }}" >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <label class="col-form-label col-form-label-sm" for="address">Dirección <b class="text-danger">*</b></label>
+                    <input type="text" maxlength="250" class="form-control form-control-sm" id="address" name="address" value="{{ customer is defined ? customer.address : '' }}" >
+                    <small class="text-primary">Máximo 250 caracteres.</small>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <label class="col-form-label col-form-label-sm" for="address2">Dirección <b class="text-danger">*</b></label>
+                    <input type="text" maxlength="250" class="form-control form-control-sm" id="address2" name="address2" value="{{ customer is defined ? customer.address2 : '' }}" >
+                    <small class="text-primary">Máximo 250 caracteres.</small>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label class="col-form-label col-form-label-sm" for="zip_code">Código postal <b class="text-danger">*</b></label>
+                    <input type="text" maxlength="5" minlength="5" class="form-control form-control-sm" id="zip_code" name="zip_code" value="{{ customer is defined ? customer.zip_code : '' }}" >
+                    <small class="text-primary">Máximo 5 caracteres.</small>
+                </div>
+                <div class="form-group col-md-4">
+                    <label class="col-form-label col-form-label-sm" for="city">Ciudad <b class="text-danger">*</b></label>
+                    <input type="text" class="form-control form-control-sm" id="city" name="city" value="{{ customer is defined ? customer.city : '' }}" >
+                </div>
+                <div class="form-group col-md-4">
+                    <label class="col-form-label col-form-label-sm" for="state">Estado <b class="text-danger">*</b></label>
+                    <input type="text" class="form-control form-control-sm" id="state" name="state" value="{{ customer is defined ? customer.state : '' }}" >
+                </div>
+            </div>
+
+
+            <div class="form-row">
+                <div class="col-md-12">
+                    <button type="button" class="btn btn-success btn-sm" onclick="addContactField()">Agregar Contacto</button>
+                </div>
+            </div>
+
+            <div id="dynamic-contacts">
+                {% if contacts != false %}
+
+                    {% for contact in contacts %}
+                    <div class="form-row contact-row" id="contact_{{ contact.contact_id }}">
+                        <input type="number"  id="contact_id_{{ contact.contact_id }}" data-contact-id value="{{ contact.contact_id }}" hidden>
+
+                        <div class="form-group col-md-2">
+                            <label for="first_name_{{ contact.contact_id }}">Nombre</label>
+                            <input type="text" class="form-control form-control-sm" id="first_name_{{ contact.contact_id }}" data-first-name value="{{ contact.first_name }}" required>
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label for="last_name_{{ contact.contact_id }}">Apellido</label>
+                            <input type="text" class="form-control form-control-sm" id="last_name_{{ contact.contact_id }}" data-last-name value="{{ contact.last_name }}" >
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label for="email_{{ contact.contact_id }}">Correo electrónico</label>
+                            <input type="email" class="form-control form-control-sm" id="email_{{ contact.contact_id }}" data-email value="{{ contact.email }}" >
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label for="phone_{{ contact.contact_id }}">Teléfono</label>
+                            <input type="text" class="form-control form-control-sm" id="phone_{{ contact.contact_id }}" data-phone value="{{ contact.phone }}" >
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label for="position_{{ contact.contact_id }}">Posición</label>
+                            <input type="text" class="form-control form-control-sm" id="position_{{ contact.contact_id }}" data-position value="{{ contact.position }}" >
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label for="notes_{{ contact.contact_id }}">Notas</label>
+                            <input type="text" class="form-control form-control-sm" id="notes_{{ contact.contact_id }}" data-notes value="{{ contact.notes }}">
+                        </div>
+                        <div class="form-group col-md-1">
+                            <button type="button" class="btn btn-danger btn-sm" onclick="delete_contact( {{ contact.contact_id }} )">Eliminar</button>
+                        </div>
+                    </div>
+                 {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+        <div class="modal-footer">
+            <input type="hidden" name="client_id" value="{{  customer.client_id }}">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+        </div>
+    </form>
+
+<script>
+
+    var form_edit_client = document.getElementById('form_edit_client');
+
+    var contactFieldCount = 0;
+    function delete_contact(contact_id){
+        alertify.confirm('Eliminar Contacto', '¿Está seguro que desea eliminar contacto?', function () {
+            $.ajax({
+            method: "POST",
+            url: "/dss/sales/delete_contact",
+            data: { contact_id: contact_id }
+            })
+            .done(function( data ) {
+                if (data == 1) {
+                    alertify.success('Contacto eliminado correctamente');
+                    document.getElementById('contact_'+ contact_id).remove();
+
+                } else {
+                    alertify.error('Error al cancelar la orden.');
+                }
+            });
+        }, function () {
+            alertify.error('Operación cancelada')
+        });
+
+    }
+    function addContactField() {
+        var contactFieldId = Date.now(); // Generar un ID único
+        fetch('/dss/sales/contact_template', {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json, text/javascript, */*',
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            credentials: 'include',
+            body: `contactFieldId=${contactFieldId}`
+        })
+        .then(response => response.text())
+        .then(template => {
+                // Insertar el template en el contenedor
+                // document.getElementById('dynamic-contacts').innerHTML+= template;
+                var tempDiv = document.createElement('div');
+                tempDiv.innerHTML = template;
+                document.getElementById('dynamic-contacts').append(tempDiv.firstElementChild);
+            }).catch(error => console.error(error));
+    }
+
+
+    function removeContactField(contactFieldId) {
+        document.getElementById(contactFieldId).remove();
+    }
+
+
+
+form_edit_client.addEventListener('submit', e=> {
+    e.preventDefault();
+    let formData = new FormData(form_edit_client);
+
+
+    let contacts = [];
+    form_edit_client.querySelectorAll('.contact-row').forEach(contactRow => {
+        let contact = {
+            contact_id: contactRow.querySelector('[data-contact-id]').value || 0,
+            first_name: contactRow.querySelector('[data-first-name]').value,
+            last_name: contactRow.querySelector('[data-last-name]').value,
+            email: contactRow.querySelector('[data-email]').value,
+            phone: contactRow.querySelector('[data-phone]').value,
+            position: contactRow.querySelector('[data-position]').value,
+            notes: contactRow.querySelector('[data-notes]').value
+        };
+        contacts.push(contact);
+    });
+
+    formData.append('contacts', JSON.stringify(contacts));
+
+    fetch('/dss/sales/updateCustomer', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+            if (data == 0) {
+                window.location.reload();
+
+
+            }else if (data == 3) {
+                window.location.reload();
+            }
+            else {
+                alertify.error('No se guardo');
+            }
+    })
+    .catch(error => {
+        console.error(error);
+    });
+});
+</script>

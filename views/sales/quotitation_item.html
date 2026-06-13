@@ -1,0 +1,305 @@
+  <div class="card shadow border-left-success" id="{{counter}}">
+      <div class="card-body">
+            <div class="form-row">
+                <div class="form-group col">
+                  <label class="col-form-label col-form-label-sm" for="part_{{counter}}">Parte:</label>
+                  <input type="text" class="form-control form-control-sm" name="part_{{counter}}" id="part_{{counter}}" >
+                </div>
+                <div class="form-group col">
+                  <label class="col-form-label col-form-label-sm" for="quantity_{{counter}}">Cantidad:</label>
+                  <input type="text" class="form-control form-control-sm" name="quantity_{{counter}}" id="quantity_{{counter}}" onblur="crear_valor(this.value)">
+                </div>
+                <div class="form-group col">
+                    <label class="col-form-label col-form-label-sm" for="style_{{counter}}">Estilo:</label>
+                    <input type="text" class="form-control form-control-sm" name="style_{{counter}}" id="style_{{counter}}">
+                </div>
+                <div class="form-group col">
+                    <label class="col-form-label col-form-label-sm" for="box_{{counter}}">Caja:</label>
+                    <select class="form-control" name="box_{{counter}}" id="box_{{counter}}" required>
+                        <option selected disabled value="">Seleccione tipo</option>
+                        <option value="1">SI</option>
+                        <option value="0">NO</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label class="col-form-label col-form-label-sm" for="trim_{{counter}}">Trim:</label>
+                    <select class="form-control" name="trim_{{counter}}" id="trim_{{counter}}" required>
+                        <option selected disabled value="">Seleccione tipo</option>
+                        <option value="1">SI</option>
+                        <option value="0">NO</option>
+                    </select>
+                </div>
+
+                <div class="form-group col">
+                  <label class="col-form-label col-form-label-sm" for="resistance_{{counter}}">Resistencia:</label>
+                  <select class="form-control" name="resistance_{{counter}}" id="resistance_{{counter}}" required>
+                    <option selected disabled value="">Seleccione tipo</option>
+                    <option value="NON-TEST">NON-TEST</option>
+                    <option value="23">23</option>
+                    <option value="26">26</option>
+                    <option value="29">29</option>
+                    <option value="32">32</option>
+                    <option value="40">40</option>
+                    <option value="42">42</option>
+                    <option value="44">44</option>
+                    <option value="48">48</option>
+                    <option value="51">51</option>
+                    <option value="55">55</option>
+                    <option value="61">61</option>
+                    <option value="71">71</option>
+                    <option value="71">81</option>
+                    <option value="150">150</option>
+                    <option value="175">175</option>
+                    <option value="200">200</option>
+                    <option value="275">275</option>
+                  </select>
+                </div>
+                <div class="form-group col">
+                    <label class="col-form-label col-form-label-sm" for="flute_{{counter}}">Flauta:</label>
+                    <select class="form-control" name="flute_{{counter}}" id="flute_{{counter}}" required>
+                    <option selected disabled value="">Seleccione tipo</option>
+                    <option value="B">B</option>
+                    <option value="BC">BC</option>
+                    <option value="C">C</option>
+                    <option value="E">E</option>
+                    <option value="EB">EB</option>
+                    <option value="EC">EC</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label class="col-form-label col-form-label-sm" for="liner_{{counter}}">Outside Liner:</label>
+                    <input type="text" class="form-control form-control-sm" name="liner_{{counter}}" id="liner_{{counter}}" placeholder ="N/A">
+                </div>
+                <div class="form-group col">
+                    <label class="col-form-label col-form-label-sm" for="Adder_{{counter}}">Adder:</label>
+                    <input type="text" class="form-control form-control-sm" name="Adder_{{counter}}" id="Adder_{{counter}}" placeholder ="N/A">
+                </div><div class="form-group col">
+                    <label class="col-form-label col-form-label-sm" for="joint_{{counter}}">Pegado/Grapado:</label>
+                    <select class="form-control" name="joint_{{counter}}" id="joint_{{counter}}" required>
+                        <option selected disabled value="">Seleccione tipo</option>
+                        <option value="1">SI</option>
+                        <option value="0">NO</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-1">
+                  <label class="col-form-label col-form-label-sm" for="type_{{counter}}">Tipo:</label>
+                  <select class="form-control" name="type_{{counter}}" id="type_{{counter}}" required>
+                        <option selected disabled value="">Seleccione tipo</option>
+                        <option value="FSC">FSC</option>
+                        <option value="STD">STD</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-1">
+                  <label class="col-form-label col-form-label-sm" for="printing_{{counter}}">Impresión:</label>
+                  <input type="text" class="form-control form-control-sm" name="printing_{{counter}}" id="printing_{{counter}}" placeholder ="N/A">
+                </div>
+
+                <div class="form-group col-1">
+                  <label class="col-form-label col-form-label-sm" for="printing_porcent_{{counter}}">% Impresión:</label>
+                  <input type="text" class="form-control form-control-sm" name="printing_porcent_{{counter}}" id="printing_porcent_{{counter}}" placeholder ="N/A">
+                </div>
+
+                <div class="form-group col-1">
+                  <label class="col-form-label col-form-label-sm" for="colors_{{counter}}">Colores:</label>
+                  <input type="text" class="form-control form-control-sm" name="colors_{{counter}}" id="colors_{{counter}}"placeholder ="N/A">
+                </div>
+            </div>
+
+            <div class="card-group">
+                <div class="card col-4">
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Blank Size</label>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="width_blank_{{counter}}">Ancho:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="width_blank_{{counter}}" id="width_blank_{{counter}}" placeholder ="N/A">
+                            </div>
+
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="length_blank_{{counter}}">Largo:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="length_blank_{{counter}}" id="length_blank_{{counter}}"placeholder ="N/A">
+                            </div>
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="blank_size_sf_{{counter}}">Blank Size sf:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="blank_size_sf_{{counter}}" id="blank_size_sf_{{counter}}"placeholder ="N/A">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                    <div class="form-group col">
+                            <label class="font-weight-bold"># Outs</label>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="width_out_{{counter}}">Ancho:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="width_out_{{counter}}" id="width_out_{{counter}}" placeholder ="N/A">
+                            </div>
+
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="length_out_{{counter}}">Largo:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="length_out_{{counter}}" id="length_out_{{counter}}"placeholder ="N/A">
+                            </div>
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="outs_cut_{{counter}}">Total Outs per Cut:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="outs_cut_{{counter}}" id="outs_cut_{{counter}}"placeholder ="N/A">
+                            </div>
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="total_sheets_{{counter}}">Total hojas:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="total_sheets_{{counter}}" id="total_sheets_{{counter}}"placeholder ="N/A">
+                            </div>
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="cutting_die_{{counter}}">Troquel de corte:</label>
+                                <input type="text"  class="form-control form-control-sm" name="cutting_die_{{counter}}" id="cutting_die_{{counter}}"placeholder ="N/A">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+             <div class="card-group">
+                <div class="card col-4">
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Sheet Size</label>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="width_sheet_{{counter}}">Ancho:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="width_sheet_{{counter}}" id="width_sheet_{{counter}}" placeholder ="N/A">
+                            </div>
+
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="length_sheet_{{counter}}">Largo:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="length_sheet_{{counter}}" id="length_sheet_{{counter}}"placeholder ="N/A">
+                            </div>
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="sheet_size_sf_{{counter}}">Sheet Size sf:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="sheet_size_sf_{{counter}}" id="sheet_size_sf_{{counter}}"placeholder ="N/A">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="card col-2">
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Total SF</label>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="total_sf_{{counter}}">Sheet Size:</label>
+                                <input type="number"  class="form-control form-control-sm" name="total_sf_{{counter}}" id="total_sf_{{counter}}" value="" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                    <div class="form-group col">
+                            <label class="font-weight-bold">Std Pack</label>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="stack_{{counter}}"># Stacks:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="stack_{{counter}}" id="stack_{{counter}}" placeholder ="N/A">
+                            </div>
+
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="pieces_Stack_{{counter}}">Piezas por stack:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="pieces_Stack_{{counter}}" id="pieces_Stack_{{counter}}"placeholder ="N/A">
+                            </div>
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="pieces_unit_{{counter}}">Piezas por unidad:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="pieces_unit_{{counter}}" id="pieces_unit_{{counter}}"placeholder ="N/A">
+                            </div>
+                            <div class="form-group col">
+                                <label class="col-form-label col-form-label-sm" for="qty_bundle_{{counter}}">Cantidad por paquete:</label>
+                                <input type="number" step="0.001" class="form-control form-control-sm" name="qty_bundle_{{counter}}" id="qty_bundle_{{counter}}"placeholder ="N/A">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card col">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Material y suministros</label>
+                    </div>
+
+                    <table class="table table-responsive" border="1" id="material_supplies">
+                        <thead>
+                            <tr>
+                            <th scope="col"></th>
+                            <th scope="col">U of M</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Precio unitario</th>
+                            <th scope="col">Aditivos</th>
+                            <th scope="col">Costo total</th>
+                            <th scope="col">Costo por pieza</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                            <th scope="row">Paper</th>
+                            <td>MSF</td>
+                            <td><input type="number" id ="prueba_{{counter}}"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            </tr>
+                            <tr>
+                            <th scope="row" style="font-size: small">Tazas de aduana e imp.</th>
+                            <td>MSF</td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            </tr>
+                            <tr>
+                            <th scope="row">Palet madera</th>
+                            <td>Piece</td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            </tr>
+                            <tr>
+                            <th scope="row">Glue,Stretch Film,Ink</th>
+                            <td>3% of Paper Cost</td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            <td><input type="number"></td>
+                            </tr>
+                            <th scope="row"></th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td><input type="number"></td>
+                            </tr>
+
+                        </tbody>
+                        </table>
+                 </div>
+            </div>
+
+        </div>
+    </div>
+  </div>
+
+

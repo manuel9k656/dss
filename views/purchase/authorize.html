@@ -1,0 +1,314 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Autorizacion{% endblock %}
+
+{% block content_title %}Orden de compra{% endblock %}
+{% block cont %}Ordenes{% endblock %}
+{% block subcon %}Pendientes{% endblock %}
+
+{% block header %}{% endblock %}
+{% block content %}
+
+{% if authorize == 'R'  %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm w-100" id="items_mro_purchase">
+                            <thead>
+                                <tr>
+                                    <th class="w-5">Id R</th>
+                                    <th>Provedor</th>
+                                    <th>Descripción</th>
+                                    <th>Numero de Parte </th>
+                                    <th>Comentarios </th>
+                                    <th>Cantidad </th>
+                                    <th class="w-10">Precio Unitario</th>
+                                    <th>Total</th>
+                                    <th>Revisión R</th>
+                                    <th>Revisión G</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for purchaseitem in purchaseitems %}
+                            <tr id="{{purchaseitem.id}}">
+                                <td>{{purchaseitem.id}}</td>
+                                <td>{{purchaseitem.supplier}}</td>
+                                <td>{{purchaseitem.description}}</td>
+                                <td>{{purchaseitem.part_number}}</td>
+                                <td>{{purchaseitem.comments}}</td>
+                                <td>{{purchaseitem.qty}}</td>
+                                <td style = "text-align:right">{{purchaseitem.unit_price}}</td>
+                                <td style = "text-align:right">{{purchaseitem.total}}</td>
+                                {% if purchaseitem.rev_1 == "1" %}
+                                    <td class="bg-warning text-center ">Espera </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_1 == "2" %}
+                                    <td class="bg-success text-center ">Aprobado </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_1 == "3" %}
+                                    <td class="bg-danger text-center ">Rechazado </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_g == "1" %}
+                                    <td class="bg-warning text-center ">Espera </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_g == "2" %}
+                                    <td class="bg-success text-center ">Aprobada </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_g == "3" %}
+                                    <td class="bg-danger text-center ">Rechazado </td>
+                                {% endif %}
+                                    </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Opciones
+                                        </button>
+                                        <div class="dropdown-menu">
+                                        <a class="dropdown-item"  href="javascript:void(0);" onclick="approve_r1_item({{purchaseitem.id}})" >Aprobar</a>
+                                        <a class="dropdown-item"  href="javascript:void(0);" onclick="refuse_r1_item({{purchaseitem.id}})" >Rechazar</a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Provedor</th>
+                                    <th>Descripción</th>
+                                    <th>Numero de Parte </th>
+                                    <th>Comentarios </th>
+                                    <th>Cantidad </th>
+                                    <th>Precio Unitario</th>
+                                    <th>Total </th>
+                                    <th>Revision R</th>
+                                    <th>Revision G</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+{% if authorize == 'G'  %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm w-100" id="items_mro_purchase">
+                            <thead>
+                                <tr>
+                                    <th class="w-5">Id G</th>
+                                    <th>Provedor</th>
+                                    <th>Descripción</th>
+                                    <th>Numero de Parte </th>
+                                    <th>Comentarios </th>
+                                    <th>Cantidad </th>
+                                    <th class="w-10">Precio Unitario</th>
+                                    <th>Total</th>
+                                    <th>Revisión R</th>
+                                    <th>Revisión G</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for purchaseitem in purchaseitems %}
+                            <tr id="{{purchaseitem.id}}">
+                                <td>{{purchaseitem.id}}</td>
+                                <td>{{purchaseitem.supplier}}</td>
+                                <td>{{purchaseitem.description}}</td>
+                                <td>{{purchaseitem.part_number}}</td>
+                                <td>{{purchaseitem.comments}}</td>
+                                <td>{{purchaseitem.qty}}</td>
+                                <td style = "text-align:right">{{purchaseitem.unit_price}}</td>
+                                <td style = "text-align:right">{{purchaseitem.total}}</td>
+                                {% if purchaseitem.rev_1 == "1" %}
+                                    <td class="bg-warning text-center ">Espera </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_1 == "2" %}
+                                    <td class="bg-success text-center ">Aprobado </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_1 == "3" %}
+                                    <td class="bg-danger text-center ">Rechazado </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_g == "1" %}
+                                    <td class="bg-warning text-center ">Espera </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_g == "2" %}
+                                    <td class="bg-success text-center ">Aprobada </td>
+                                {% endif %}
+                                {% if purchaseitem.rev_g == "3" %}
+                                    <td class="bg-danger text-center ">Rechazado </td>
+                                {% endif %}
+                                    </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Opciones
+                                        </button>
+                                        <div class="dropdown-menu">
+                                        <a class="dropdown-item"  href="javascript:void(0);" onclick="approve_g_item({{purchaseitem.id}})" >Aprobar</a>
+                                        <a class="dropdown-item"  href="javascript:void(0);" onclick="refuse_g_item({{purchaseitem.id}})" >Rechazar</a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Provedor</th>
+                                    <th>Descripción</th>
+                                    <th>Numero de Parte </th>
+                                    <th>Comentarios </th>
+                                    <th>Cantidad </th>
+                                    <th>Precio Unitario</th>
+                                    <th>Total </th>
+                                    <th>Revision R</th>
+                                    <th>Revision G</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% if authorize == 'quote'  %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm w-100" id="items_mro_purchase">
+                            <thead>
+                                <tr>
+                                    <th class="w-5">Id</th>
+                                    <th>Provedor</th>
+                                    <th>Descripción</th>
+                                    <th>Numero de Parte </th>
+                                    <th>Comentarios </th>
+                                    <th>Cantidad </th>
+                                    <th class="w-10">Precio Unitario</th>
+                                    <th>Total</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for purchaseitem in purchaseitems %}
+                            <tr id="{{purchaseitem.id}}">
+                                <td>{{purchaseitem.id}}</td>
+                                <td>{{purchaseitem.supplier}}</td>
+                                <td>{{purchaseitem.description}}</td>
+                                <td>{{purchaseitem.part_number}}</td>
+                                <td>{{purchaseitem.comments}}</td>
+                                <td>{{purchaseitem.qty}}</td>
+                                <td style = "text-align:right">{{purchaseitem.unit_price}}</td>
+                                <td style = "text-align:right">{{purchaseitem.total}}</td>
+                                <td>
+                                    <div class="dropdown">
+                                        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Opciones
+                                        </button>
+                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                            <a class="dropdown-item" href="javascript:void(0);" data-toggle="modal" data-target="#uploadQuotationModal" data-id ="{{purchaseitem.id}}"  >Cotización </a>
+                                            <a class="dropdown-item" href="javascript:void(0);" data-toggle="modal" data-target="#uploadImageModal" data-id ="{{purchaseitem.id}}"  >Imagen </a>
+                                            <a class="dropdown-item"  href="javascript:void(0);" data-toggle="modal" data-target="#EditItemModal" data-id ="{{purchaseitem.id}}">Editar</a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Provedor</th>
+                                    <th>Descripción</th>
+                                    <th>Numero de Parte </th>
+                                    <th>Comentarios </th>
+                                    <th>Cantidad </th>
+                                    <th>Precio Unitario</th>
+                                    <th>Total </th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+<!-- Modal -->
+<div class="modal fade" id="uploadQuotationModal" tabindex="-1" role="dialog" aria-labelledby="uploadQuotationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadQuotationModalLabel">Agregar Cotizacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="uploadQuotationModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="uploadImageModal" tabindex="-1" role="dialog" aria-labelledby="uploadImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadImageModalLabel">Agregar Imagen</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="uploadImageModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditItemModal" tabindex="-1" role="dialog" aria-labelledby="EditItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditItemModalLabel">Editar Item</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditItemModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}purchase.js"></script>
+{% endblock %}

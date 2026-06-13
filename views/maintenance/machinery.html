@@ -1,0 +1,143 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Maquinaria{% endblock %}
+
+{% block content_title %}Maquinaria{% endblock %}
+{% block cont %}Mantenimiento{% endblock %}
+{% block subcon %}Maquinaria{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="border-left-primary shadow mb-2 pl-2 py-1" id="machinery_table_tools">Ocultar/mostrar: </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm w-100" id="machinery_table" data-machinery="{{ '11' in PRIVILEGES ? 1 : 0 }}" >
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Descripción</th>
+                                <th>Marca</th>
+                                <th>Tipo</th>
+                                <th>Modelo</th>
+                                <th>Serial</th>
+                                <th>Voltage</th>
+                                <th>Corriente</th>
+                                <th>Presión del aire</th>
+                                <th>Lubricante</th>
+                                <th>Potencia</th>
+                                <th>Torque</th>
+                                <th>Comentarios</th>
+                                <th>Fecha puesta en marcha</th>
+                                <th>Estatus</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Id</th>
+                                <th>Descripción</th>
+                                <th>Marca</th>
+                                <th>Tipo</th>
+                                <th>Modelo</th>
+                                <th>Serial</th>
+                                <th>Voltage</th>
+                                <th>Corriente</th>
+                                <th>Presión del aire</th>
+                                <th>Lubricante</th>
+                                <th>Potencia</th>
+                                <th>Torque</th>
+                                <th>Comentarios</th>
+                                <th>Fecha puesta en marcha</th>
+                                <th>Estatus</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addMachineryModal" tabindex="-1" role="dialog"
+    aria-labelledby="addMachineryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addMachineryModalLabel">Agregar maquinaria</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addMachineryModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="uploadImageModal" tabindex="-1" role="dialog" aria-labelledby="uploadImageModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadImageModalLabel">Agregar Imagen</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="uploadImageModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="updateImageModal" tabindex="-1" role="dialog" aria-labelledby="updateImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateImageModalLabel">Actualizar imagen</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="updateImageModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditMachineryModal" tabindex="-1" role="dialog" aria-labelledby="EditMachineryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditMachineryModalLabel">Editar Maquinaria</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditMachineryModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}maintenance.js"></script>
+{% endblock %}

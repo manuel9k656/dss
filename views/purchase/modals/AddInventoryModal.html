@@ -1,0 +1,110 @@
+<form action="{{ APP_NAME ~ CONTROLLER }}inventory_new_save" method="post">
+    <div class="modal-body">
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                <label for="item_id">Numero de Parte</label>
+                <select name="item_id" class=" form-control custom-select form-control-sm selectpicker border" id="item_id" data-live-search="true" title="Seleccione" required>
+                    {% for item in items %}
+                      <option value="{{item.id}}">{{item.np}}--{{item.description}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group col-md-4">
+                <label for="provider_id">Provedor</label>
+                <select  class=" form-control custom-select form-control-sm selectpicker border" id="provider_id" name="provider_id" data-live-search="true" title="Seleccione" required>
+                    {% for provider in providers %}
+                      <option value="{{provider.provider_id}}">{{provider.name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group col-md-4">
+                <label for="description">UDM</label>
+                <input type="text" class="form-control" id="udm" name="udm" readonly >
+            </div>
+        </div>
+
+        <div class="form-row" id="operation">
+            <div class="form-group col-md-2">
+                <label for="description">Cantidad</label>
+                <input type="number"  min="0.000001" step="0.000001" class="form-control" id="qty" name="qty" required >
+            </div>
+            <div class="form-group col-md-2">
+                <label for="description">Costo Unitario</label>
+                <input type="number"  min="0.000001" step="0.000001" class="form-control" id="cost_unitary" name="cost_unitary" required >
+            </div>
+            <div class="form-group col-md-2">
+                <label for="porcent_iva">IVA</label><small class="text-danger">%</small>
+                <input type="number"  min="0" step="1" class="form-control" id="porcent_iva" name="porcent_iva" required >
+            </div>
+            <div class="form-group col-md-3">
+                <label for="description">Subtotal</label>
+                <input type="number"  min="0.000001" step="0.000001" class="form-control" id="subtotal" name="subtotal" required readonly >
+            </div>
+            <div class="form-group col-md-3">
+                <label for="description">Costo</label>
+                <input type="number"  min="0.000001" step="0.000001" class="form-control" id="cost" name="cost" required  readonly>
+            </div>
+            <div class="form-group col-md-3">
+                <label for="description">Invoice</label>
+                <input type="text"   class="form-control" id="invoice" name="invoice">
+            </div>
+            <div class="form-group col-md-3">
+                <label for="payment_type">Tipo de pago</label>
+                <select  class=" form-control custom-select form-control-sm selectpicker border" id="payment_type" name="payment_type" data-live-search="true" title="Seleccione" required>
+                      <option value="1">Efectivo</option>
+                      <option value="2">Cheque</option>
+                      <option value="3">Transferencia</option>
+                </select>
+            </div>
+        </div>
+
+
+        <div class="form-group col-md-11">
+            <label for="comments">Comentarios</label>
+            <input type="text" class="form-control" id="comments" name="comments" >
+        </div>
+
+    </div>
+    <dir class="modal-footer">
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </dir>
+</form>
+
+<script>
+  $('.selectpicker').selectpicker({
+    liveSearch: true
+  });
+
+    $('#item_id').change(function(){
+        var item_id = $(this).val();
+        $.ajax({
+            method: "POST",
+            url: "/dss/purchase/item_get_udm",
+            data: {
+                item_id: item_id
+            }
+        }).done(function(data){
+            console.log(data);
+                $('#udm').val(data);
+        });
+    });
+
+    var operation    = document.getElementById('operation');
+
+    operation.addEventListener('change', (event) => {
+        var qty          = document.getElementById('qty');
+        var cost_unitary = document.getElementById('cost_unitary');
+        var porcent_iva  = document.getElementById('porcent_iva');
+        var subtotal     = document.getElementById('subtotal');
+        var cost         = document.getElementById('cost');
+
+        subtotal_value = qty.value * cost_unitary.value;
+        subtotal.value=subtotal_value;
+        var porcent_iva = porcent_iva.value/100;
+        cost.value =(porcent_iva * subtotal_value)+ subtotal_value;
+    });
+
+
+</script>
+

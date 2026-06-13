@@ -1,0 +1,67 @@
+<div class="card " >
+    <form class="select_status">
+
+        <div class="card-body">
+            <div class="form-group">
+                <label class="col-form-label col-form-label-sm" for="status">Estatus:</label>
+                <select class="form-control custom-select form-control-sm  border text-capitalize" name="status" title="Seleccione Tipo" required>
+                    <option value="1" {{(quote.status == '1' ? 'selected' : '')}}>En Proceso</option>
+                    <option value="2" {{(quote.status == '2' ? 'selected' : '')}}>Ganada</option>
+                    <option value="3" {{(quote.status == '3' ? 'selected' : '')}}>Perdida</option>
+                    <option value="4" {{(quote.status == '4' ? 'selected' : '')}}>Anulada</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <input type="number" name="id" value="{{quote.id}}" hidden >
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>
+<script>
+    var select_status = document.querySelector('.select_status');
+    console.log(select_status);
+    select_status.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(select_status);
+        console.log(formData);
+        fetch('/dss/sales/status_edit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 0) {
+                    var quotes_table = $('#quotes_table').DataTable();
+                    quotes_table.clear().draw();
+                    quotes_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+
+                    var quotes_win_table = $('#quotes_win_table').DataTable();
+                    quotes_win_table.clear().draw();
+                    quotes_win_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+
+                    var quotes_lost_table = $('#quotes_lost_table').DataTable();
+                    quotes_lost_table.clear().draw();
+                    quotes_lost_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+
+
+                    var quotes_nulled_table = $('#quotes_nulled_table').DataTable();
+                    quotes_nulled_table.clear().draw();
+                    quotes_nulled_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+
+                    $('#StatusModal').modal('hide');
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    });
+
+</script>

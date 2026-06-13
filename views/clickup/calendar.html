@@ -1,0 +1,150 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Click Up{% endblock %}
+{% block head %}
+{{ parent() }}
+
+{% endblock %}
+{% block content_title %}Calendario{% endblock %}
+{% block cont %}Click Up{% endblock %}
+{% block subcon %}Nuevos Numeros de parte{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+<script src="https://cdn.jsdelivr.net/combine/npm/fullcalendar@5.11.3/main.min.js,npm/fullcalendar@5.11.3/locales-all.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" />
+
+<style>
+  .fc .fc-daygrid-day.fc-day-today {
+    background-color: rgba(255, 219, 40, 0.274);
+    background-color: var(--fc-today-bg-color, rgba(255, 219, 40, 0.281))
+  }
+
+  
+  .fc .fc-timegrid-col.fc-day-today {
+    background-color: rgba(255, 219, 40, 0.274);
+    background-color: var(--fc-today-bg-color, rgba(255, 219, 40, 0.281))
+}
+
+</style>
+
+<section class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-2">
+          <div class="sticky-top mb-2">
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title">Identificación de colores</h4>
+              </div>
+              <div class="card-body">
+                <!-- the events -->
+                <div id="external-events">
+                  <div class="external-event bg-success">Finalizadas</div>
+                  <div class="external-event bg-warning">Proximo a vencer</div>
+                  <div class="external-event bg-danger">Vencidas</div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+            </div>
+          </div>
+        </div>
+        <!-- /.col -->
+        <div class="col-md-9">
+          <div class="card card-primary">
+            <div class="card-body p-0">
+              <!-- THE CALENDAR -->
+
+              <div id="calendar"></div>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          <!-- /.card -->
+        </div>
+        <!-- /.col -->
+      </div>
+      <!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </section>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="EventDatesModal" tabindex="-1" role="dialog" aria-labelledby="EventDatesModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="EventDatesModalLabel">Numero de parte <i id="modalTitle"></i></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div id="EventDatesModalContent">
+        <div class="d-flex justify-content-center my-5">
+          <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block myjs %}
+    <script src="{{ JS }}dices.js"></script>
+    <script src="{{ JS }}clickup.js"></script>
+
+
+
+    <script>
+
+      document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+          aspectRatio: 1.9,
+          initialView: 'dayGridMonth',
+          locale: 'es',
+          themeSystem: 'bootstrap',
+          headerToolbar : {
+            start  : 'prev,next today',
+            center: 'title',
+            end : 'dayGridMonth,timeGridWeek'
+          },
+          events    : '/dss/clickup/get_events',
+          eventClick: function(info) {
+            const number_part_id = info.event._def.publicId;
+            const number_part = info.event._def.extendedProps.number_part;
+            $('#EventDatesModal').modal('show'); // Abrir modal
+            open_modal(number_part_id,number_part);
+            //change the border color just for fun
+            info.el.style.borderColor = 'red';
+          }
+        });
+        calendar.render();
+      });
+
+
+      function open_modal(number_part_id,number_part) {
+        $("#modalTitle").append(number_part);
+
+        $(document).off().on('shown.bs.modal', '#EventDatesModal', function() {
+          $.ajax({
+            method: "POST",
+            url: "/dss/dices/modal_event",
+            data: { 'id': number_part_id }
+          }).done(function( data ) {
+            $("#EventDatesModalContent").html(data);
+          });
+        });
+      }
+      
+      $('#EventDatesModal').on('hidden.bs.modal', function (event) {
+          $("#modalTitle").empty();
+      })
+
+    </script>
+
+
+
+
+{% endblock %}
+
+

@@ -1,0 +1,22 @@
+<div class="card w-75">
+    <h3 class=" font-weight-bold"  style="align-items: center;position: relative;display: flex;flex-direction: column; border-color: white;">{{name}} </h3>
+    <div class="card-body">
+        <div class="d-flex flex-row bd-highlight mb-3">
+            {% for indicator in indicators %}
+            <div class="p-2 bd-highlight" >
+                <label for="{{indicator.indicator_id}}" style="font-weight: normal; font-size: small; height: 2.5rem;" >{{ indicator.name_indicator}}</label>
+                {% if indicator.img != null  %}
+                    <p style="align-items: center;position: relative;display: flex;flex-direction: column;">
+                        <img src="{{IMAGES}}icons/{{indicator.img}}.png" class="icon">
+                    </p>
+                {% else %}
+                <p style="align-items: center;position: relative;display: flex;flex-direction: column; border-color: white;">
+                    <a class="icon" style="background-color: white; border-color: white; border: 0px;"></a>
+                </p>
+                {% endif %}
+                <input style="width:80%;" class=" form-control form-control-sm" type="text" name="{{ indicator.indicator_id}}" indicator_id="{{ indicator.id}}" value="{{indicator.value}}" ></input>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>

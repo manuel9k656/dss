@@ -1,0 +1,184 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Numeros de parte{% endblock %}
+
+{% block content_title %}Numeros de parte{% endblock %}
+{% block cont %}Numeros de parte{% endblock %}
+{% block subcon %}MRO{% endblock %}
+
+{% block header %}{% endblock %}
+{% block content %}
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="active-tab" data-toggle="tab" href="#active" role="tab" aria-controls="active-tab" aria-selected="true">Activos</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="inactive-tab" data-toggle="tab" href="#inactive" role="tab" aria-controls="inactive-tab" aria-selected="false">Inactivos</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="active" role="tabpanel" aria-labelledby="active">
+
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="items_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="items_table" data-add="{{ '42' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Descripcion</th>
+                                        <th>Marca</th>
+                                        <th>UDM</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                        <th>Tipo</th>
+                                        <th>Proveedor</th>
+                                        <th>Proveedor</th>
+                                        <th>Costo</th>
+                                        <th>Tiempo de entrega</th>
+                                        <th>Comentarios</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Descripcion</th>
+                                        <th>Marca</th>
+                                        <th>UDM</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                        <th>Tipo</th>
+                                        <th>Proveedor</th>
+                                        <th>Proveedor</th>
+                                        <th>Costo</th>
+                                        <th>Tiempo de entrega (dias)</th>
+                                        <th>Comentarios</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade " id="inactive" role="tabpanel" aria-labelledby="inactive">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="items_inactive_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="items_inactive_table" data-add="{{ '42' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Descripcion</th>
+                                        <th>Marca</th>
+                                        <th>UDM</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                        <th>Tipo</th>
+                                        <th>Proveedor</th>
+                                        <th>Proveedor</th>
+                                        <th>Costo</th>
+                                        <th>Tiempo de entrega</th>
+                                        <th>Comentarios</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Descripcion</th>
+                                        <th>Marca</th>
+                                        <th>UDM</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                        <th>Tipo</th>
+                                        <th>Proveedor</th>
+                                        <th>Proveedor</th>
+                                        <th>Costo</th>
+                                        <th>Tiempo de entrega (dias)</th>
+                                        <th>Comentarios</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="itemEditModal" tabindex="-1" role="dialog" aria-labelledby="itemEditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="itemEditModalLabel">Editar Item</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="itemEditModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="AddItemModal" tabindex="-1" role="dialog" aria-labelledby="AddItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AddItemModalLabel">Agregar Item</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AddItemModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="HistoryPriceModal" tabindex="-1" role="dialog" aria-labelledby="HistoryPriceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="HistoryPriceModalLabel">Historial Precio</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="HistoryPriceModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}purchase.js"></script>
+{% endblock %}

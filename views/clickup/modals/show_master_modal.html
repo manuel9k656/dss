@@ -1,0 +1,6 @@
+{% for master in masters %}
+    <embed src="/new_parts/{{master.name}}?r=microtime " type="application/pdf" width="100%" height="700px" >
+{% endfor %}
+<div class="modal-footer">
+    <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+</div>

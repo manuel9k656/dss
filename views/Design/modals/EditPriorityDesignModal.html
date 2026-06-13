@@ -1,0 +1,62 @@
+<form class="form_activity_edit_priority">
+    <div class="modal-body">
+        <div class="form-row">
+            <!-- <div class="form-group col-md-2">
+                <label style="height: 3rem;" for="real_time">Tiempo Real</label>
+                <input type="text" class="form-control" id="real_time" name="real_time" placeholder="HH:mm:ss" pattern="^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$" maxlength="8" oninput="validateTime(this)">
+            </div> -->
+            <div class="form-group col">
+                <select class="custom-select" id="priority" name="priority">
+                    <option value="1" {{(order.priority == '1' ? 'selected' : '')}}>1</option>
+                    <option value="2" {{(order.priority == '2' ? 'selected' : '')}}>2</option>
+                    <option value="3" {{(order.priority == '3' ? 'selected' : '')}}>3</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="text" hidden name="id" id="id" value="{{order.id}}">
+        <button type="submit" class="btn btn-primary">Enviar</button>
+
+    </div>
+</form>
+
+
+<script>
+
+
+    var form_activity_edit_priority = document.querySelector('.form_activity_edit_priority');
+    form_activity_edit_priority.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_activity_edit_priority);
+        fetch('/dss/design/edit_activity_priority', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data == 0) {
+                    var design_activities_table = $('#design_activities_table').DataTable();
+                    design_activities_table.clear().draw();
+                    design_activities_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#EditPriorityDesignModal').modal('hide');
+
+
+
+                    var design_activities_inactive_table = $('#design_activities_inactive_table').DataTable();
+                    design_activities_inactive_table.clear().draw();
+                    design_activities_inactive_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#addActivityModal').modal('hide');
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    });
+</script>
+

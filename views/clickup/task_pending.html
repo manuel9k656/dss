@@ -1,0 +1,273 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Actividades pendientes{% endblock %}
+
+{% block content_title %}Actividades pendientes{% endblock %}
+{% block cont %}Actividades pendientes{% endblock %}
+{% block subcon %}Nuevos Numeros de parte{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<style>
+    .open_row{
+    background-color:skyblue;
+}
+.select_id{
+    cursor: pointer;
+}
+</style>
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_task-tab" data-toggle="tab" href="#open_task" role="tab" aria-controls="open_task-tab" aria-selected="true">Abiertas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="finish_task-tab" data-toggle="tab" href="#finish_task" role="tab" aria-controls="finish_task-tab" aria-selected="true">Finalizadas</a>
+    </li>
+</ul>
+
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_task" role="tabpanel" aria-labelledby="open_task">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="task_pending_table" >
+                                <thead>
+                                    <tr>
+                                        <th>Actividad</th>
+                                        <th>Numero de Parte</th>
+                                        <th>Departamento</th>
+                                        <th >Asignado</th>
+                                        <th >Inicio</th>
+                                        <th>Comentarios</th>
+                                        <th >Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Actividad</th>
+                                        <th>Numero de Parte</th>
+                                        <th>Departamento</th>
+                                        <th >Asignado</th>
+                                        <th >Inicio</th>
+                                        <th>Comentarios</th>
+                                        <th >Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade " id="finish_task" role="tabpanel" aria-labelledby="finish_task">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="task_finish_table" >
+                                <thead>
+                                    <tr>
+                                        <th>Actividad</th>
+                                        <th>Numero de Parte</th>
+                                        <th class="w-10">Departamento</th>
+                                        <th >Asignado</th>
+                                        <th >Inicio</th>
+                                        <th>Termino</th>
+                                        <th></th>
+                                        <th>Comentarios</th>
+                                        <th >Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Actividad</th>
+                                        <th>Numero de Parte</th>
+                                        <th class="w-10">Departamento</th>
+                                        <th >Asignado</th>
+                                        <th >Inicio</th>
+                                        <th>Termino</th>
+                                        <th></th>
+                                        <th>Comentarios</th>
+                                        <th >Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="showMasterModal" tabindex="-1" role="dialog" aria-labelledby="showMasterModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="showMasterModalLabel">Master Cliente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="showMasterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="DeleteMasterModal" tabindex="-1" role="dialog" aria-labelledby="DeleteMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="DeleteMasterModalLabel">Eliminar Master</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="DeleteMasterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="UploadMasterModal" tabindex="-1" role="dialog" aria-labelledby="UploadMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="UploadMasterModalLabel">Subir Master</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="UploadMasterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="AssigntasksModal" tabindex="-1" role="dialog" aria-labelledby="AssigntasksModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AssigntasksModalLabel">Actividades</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AssigntasksModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="PartDetailsModal" tabindex="-1" role="dialog" aria-labelledby="PartDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PartDetailsModalLabel">Detalles</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="PartDetailsModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="CommentTaskModal" tabindex="-1" role="dialog" aria-labelledby="CommentTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CommentTaskModalLabel">Comentario</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CommentTaskModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="CheckTaskModal" tabindex="-1" role="dialog" aria-labelledby="CheckTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CheckTaskModalLabel">Finalizar tarea</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CheckTaskModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="CancelTaskModal" tabindex="-1" role="dialog" aria-labelledby="CancelTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CancelTaskModalLabel">Cancelar tarea</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CancelTaskModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}dices.js"></script>
+<script src="{{ JS }}clickup.js"></script>
+
+    {% if result == "finish_task" %}
+        <script>
+        alertify.myAlert(
+            `<div class="container text-center text-success">
+                <p><i class="far fa-3x fa-thumbs-up ball"></i></p>
+                <h4 class="mt-2">¡correcto!</h4>
+            </div>
+            <div class="text-dark">
+                <p class="text-center">Tarea Completada</p>
+            </div>`
+        );
+        </script>
+    {% endif %}
+{% endblock %}
+
+

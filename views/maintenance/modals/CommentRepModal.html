@@ -1,0 +1,47 @@
+<form id="form_comment">
+    <div class="modal-body">
+        <div class="form-group row">
+            <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Descripción:</label>
+            <div class="col-sm-9">
+                <input class="form-control form-control-sm d-none " readonly="readonly" value=""> {{order.description}}</input>
+            </div>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="comment" class="form-label">Comentarios</label>
+            <input class="form-control" id="comment" name="comment"  rows="3"  value="{{order.comment}}"></input>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ order.id }}">
+            <div class="modal-footer-center">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            </div>
+    </div>
+</form>
+
+
+<script>
+        form_comment.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_comment);
+        fetch('/dss/maintenance/form_comment', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 1) {
+                    window.location.reload();
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    });
+</script>

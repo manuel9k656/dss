@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pantalla RT1</title>
+    <style>
+        body {
+            background-color: rgb(48, 151, 48);
+            color: white;
+            font-size: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 100px;
+            padding: 10px;
+        }
+        .left {
+            margin-left: 10px;
+        }
+        .right {
+            margin-right: 10px;
+        }
+        .content {
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container"  id="container_screen">
+
+    </div>
+    <button onclick="changeScreen()">Cambiar Pantalla</button>
+    <script>
+        function fetchScreen(screenNumber) {
+            console.log(screenNumber);
+            fetch('/dss/messages/fetchScreen', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+                body: `id=${screenNumber}`
+            })
+            .then(response => response.text())
+                .then(data => {
+                    document.getElementById('container_screen').innerHTML = data;
+                })
+                .catch(error => console.error('Error al obtener el contenido:', error));
+        }
+
+        function changeScreen() {
+            // Mostrar la primera pantalla inmediatamente
+            fetchScreen(1);
+            
+            // Cambiar a la segunda pantalla después de 30 segundos
+            setTimeout(() => {
+                fetchScreen(2);
+            }, 30000);
+            
+            // Cambiar a la tercera pantalla después de 60 segundos
+            setTimeout(() => {
+                fetchScreen(3);
+            }, 60000);
+            
+            // Repetir la secuencia cada 90 segundos (30 segundos para cada pantalla)
+            setInterval(() => {
+                fetchScreen(1);
+                setTimeout(() => {
+                    fetchScreen(2);
+                }, 30000);
+                setTimeout(() => {
+                    fetchScreen(3);
+                }, 60000);
+            }, 90000);
+        }
+
+        // Iniciar el cambio de pantallas automáticamente al cargar la página
+        changeScreen();
+    </script>
+</body>
+</html>

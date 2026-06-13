@@ -1,0 +1,76 @@
+<form action="{{ APP_NAME ~ CONTROLLER}}editProvider" method="post">
+    <div class="modal-body">
+        <div class="form-row col-md-12">
+          <div class="form-group col-md-4">
+              <label for="name" class=" col-form-label col-form-label-sm text-right">Nombre: </label>
+              <input type="text" class="form-control form-control-sm" id="name" name="name" value="{{ provider.name }}">
+          </div>
+
+          <div class="form-group col-md-4">
+              <label for="razon_social" class=" col-form-label col-form-label-sm text-right">Razón social: </label>
+              <input type="text" class="form-control form-control-sm" id="razon_social" value="{{ provider.razon_social }}" name="razon_social">
+          </div>
+        </div>
+
+        <div class="form-row col-md-12">
+          <div class="form-group col-md-6">
+              <label for="phone" class=" col-form-label col-form-label-sm text-right">Telefono: </label>
+              <input type="text" class="form-control form-control-sm" id="phone" value="{{ provider.phone }}" name="phone">
+          </div>
+
+          <div class="form-group col-md-6">
+              <label for="phone_2" class=" col-form-label col-form-label-sm text-right">Telfono 2: </label>
+              <input type="text" class="form-control form-control-sm" id="phone_2" value="{{ provider.phone_2 }}" name="phone_2">
+          </div>
+        </div>
+
+        <div class="form-row col-md-12">
+          <div class="form-group col-md-6">
+              <label for="contact" class=" col-form-label col-form-label-sm text-right">Contacto: </label>
+              <input type="text" class="form-control form-control-sm" id="contact" value="{{ provider.contact }}" name="contact">
+          </div>
+
+          <div class="form-group col-md-6">
+              <label for="contact_2" class=" col-form-label col-form-label-sm text-right">Contacto 2: </label>
+              <input type="text" class="form-control form-control-sm" id="contact_2" value="{{ provider.contact_2 }}" name="contact_2">
+          </div>
+        </div>
+
+
+        <div class="form-row col-md-12">
+            <div class="form-group col-md-6">
+                <label for="email" class=" col-form-label col-form-label-sm text-right">Email: </label>
+                <input type="email" class="form-control form-control-sm" id="email" value="{{ provider.email }}" name="email">
+            </div>
+
+            <div class="form-group col-md-6">
+                <label for="email_2" class=" col-form-label col-form-label-sm text-right">Email 2: </label>
+                <input type="email" class="form-control form-control-sm" id="email_2" value="{{ provider.email_2 }}" name="email_2">
+            </div>
+          </div>
+          <div class="form-row col-md-12">
+            <div class="form-group col-md-4">
+                <label for="address" class=" col-form-label col-form-label-sm text-right">Direccion: </label>
+                <input type="text" class="form-control form-control-sm" id="address" value="{{ provider.address }}" name="address">
+            </div>
+
+            <div class="form-group col-md-2">
+                <label for="zip_code" class=" col-form-label col-form-label-sm text-right">Codigo Postal: </label>
+                <input type="text" class="form-control form-control-sm" id="zip_code" value="{{ provider.zip_code }}" name="zip_code">
+            </div>
+            <div class="form-group col-md-3">
+                <label for="city" class=" col-form-label col-form-label-sm text-right">Ciudad: </label>
+                <input type="text" class="form-control form-control-sm" id="city" value="{{ provider.city }}" name="city">
+            </div>
+            <div class="form-group col-md-3">
+                <label for="state" class=" col-form-label col-form-label-sm text-right">Estado: </label>
+                <input type="text" class="form-control form-control-sm" id="state" value="{{ provider.state }}" name="state">
+            </div>
+          </div>
+    </div>
+    <div class="modal-footer">
+        <input  name="provider_id" id="provider_id"  hidden value="{{ provider.provider_id }}">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>

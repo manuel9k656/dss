@@ -1,0 +1,521 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}NPI{% endblock %}
+
+{% block content_title %}NPI{% endblock %}
+{% block cont %}NPI{% endblock %}
+{% block subcon %}New Products Introductory{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<style>
+    .open_row{
+    background-color:skyblue;
+    }
+    .select_id{
+        cursor: pointer;
+    }
+    .text_small{
+    font-size: 10px;
+    }
+</style>
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_order-tab" data-toggle="tab" href="#open_order" role="tab" aria-controls="open_order-tab" aria-selected="true">Abiertas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="deliver_order-tab" data-toggle="tab" href="#deliver_order" role="tab" aria-controls="deliver_order-tab" aria-selected="true">Entregadas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="canceled_order-tab" data-toggle="tab" href="#canceled_order" role="tab" aria-controls="canceled_order-tab" aria-selected="true">Canceladas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="on_hold_order-tab" data-toggle="tab" href="#on_hold_order" role="tab" aria-controls="on_hold_order-tab" aria-selected="true">En espera</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_order" role="tabpanel" aria-labelledby="open_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped table-sm w-100" id="follow_up_table" data-follow_up="{{ '44' in PRIVILEGES ? 1 : 0 }}" >
+                                <thead>
+                                    <tr>
+                                        <th style="width: 30px;">Id</th>
+                                        <th style="width: 200px;">Numero de Parte</th>
+                                        <th style="width: 8%;">Fecha Entrada</th>
+                                        <th style="width: 150px;">Cliente</th>
+                                        <th style="width: 12%;">Fecha Promesa</th>
+                                        <th>Progreso</th>
+                                        <th style="width: 50px;">Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th style="width: 30px;">Id</th>
+                                        <th style="width: 200px;">Numero de Parte</th>
+                                        <th>Fecha Entrada</th>
+                                        <th style="width: 150px;">Cliente</th>
+                                        <th>Fecha Promesa</th>
+                                        <th>Progreso</th>
+                                        <th style="width: 50px;">Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="deliver_order" role="tabpanel" aria-labelledby="deliver_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="follow_up_deliver_table" >
+                                <thead>
+                                    <tr>
+                                        <th  class="w-5">Id</th>
+                                        <th class="w-10">Numero de Parte</th>
+                                        <th class="w-10" >Fecha de Entrada</th>
+                                        <th class="w-10">Cliente</th>
+                                        <th class="w-10">Precio</th>
+                                        <th class="w-10" >Fecha Promesa</th>
+                                        <th class="w-10" >Fecha Finalizado</th>
+                                        <th>Progreso</th>
+                                        <th  class="w-10">Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                       <th  class="w-5">Id</th>
+                                        <th class="w-10">Numero de Parte</th>
+                                        <th class="w-10" >Fecha de Entrada</th>
+                                        <th class="w-10">Cliente</th>
+                                        <th class="w-10">Precio</th>
+                                        <th class="w-10" >Fecha Promesa</th>
+                                        <th class="w-10" >Fecha Finalizado</th>
+                                        <th>Progreso</th>
+                                        <th  class="w-10">Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="canceled_order" role="tabpanel" aria-labelledby="canceled_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="canceled_order_table" >
+                                <thead>
+                                    <tr>
+                                        <th style="width: 30px;" >Id</th>
+                                        <th style="width: 200px;">Numero de Parte</th>
+                                        <th style="width: 130px;">Fecha de Entrada</th>
+                                        <th style="width: 150px;">Cliente</th>
+                                        <th style="width: 130px;">Fecha Promesa</th>
+                                        <th style="width: 130px;">Fecha Cancelacion</th>
+                                        <th>Progreso</th>
+                                        <th style="width: 50px;">Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th style="width: 30px;">Id</th>
+                                        <th style="width: 200px;">Numero de Parte</th>
+                                        <th style="width: 130px;" >Fecha de Entrada</th>
+                                        <th style="width: 150px;">Cliente</th>
+                                        <th style="width: 130px;" >Fecha Promesa</th>
+                                        <th style="width: 130px;" >Fecha Cancelacion</th>
+                                        <th>Progreso</th>
+                                        <th style="width: 50px;">Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="on_hold_order" role="tabpanel" aria-labelledby="on_hold_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="on_hold_order_table" >
+                                <thead>
+                                    <tr>
+                                        <th style="width: 30px;" >Id</th>
+                                        <th style="width: 200px;">Numero de Parte</th>
+                                        <th style="width: 130px;">Fecha de Entrada</th>
+                                        <th style="width: 150px;">Cliente</th>
+                                        <th style="width: 130px;">Fecha Promesa</th>
+                                        <th style="width: 130px;">Fecha On Hold</th>
+                                        <th>Progreso</th>
+                                        <th style="width: 50px;">Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th style="width: 30px;">Id</th>
+                                        <th style="width: 200px;">Numero de Parte</th>
+                                        <th style="width: 130px;" >Fecha de Entrada</th>
+                                        <th style="width: 150px;">Cliente</th>
+                                        <th style="width: 130px;" >Fecha Promesa</th>
+                                        <th style="width: 130px;" >Fecha On Hold</th>
+                                        <th>Progreso</th>
+                                        <th style="width: 50px;">Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditPartModal" tabindex="-1" role="dialog" aria-labelledby="EditPartModalLabel"  aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditPartModalLabel">Editar Parte</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditPartModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="showMasterModal" tabindex="-1" role="dialog" aria-labelledby="showMasterModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="showMasterModalLabel">Master Cliente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="showMasterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="showActivityMasterModal" tabindex="-1" role="dialog" aria-labelledby="showActivityMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="showActivityMasterModalLabel">Master Aprobado</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="showActivityMasterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="DeleteMasterModal" tabindex="-1" role="dialog" aria-labelledby="DeleteMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="DeleteMasterModalLabel">Eliminar Master</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="DeleteMasterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="CancelPartModal" tabindex="-1" role="dialog" aria-labelledby="CancelPartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CancelPartModalLabel">Cancelar Parte</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CancelPartModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="reopenmodal" tabindex="-1" role="dialog" aria-labelledby="reopenmodalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reopenmodalLabel">Reabrir Parte</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="reopenmodalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <!-- Modal -->
+<div class="modal fade" id="OnHoldPartModal" tabindex="-1" role="dialog" aria-labelledby="OnHoldPartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="OnHoldPartModalLabel">Poner parte en Espera</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="OnHoldPartModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="OpenPartModal" tabindex="-1" role="dialog" aria-labelledby="OpenPartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="OpenPartModalLabel">Mandar parte a Abierta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="OpenPartModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="UploadMasterModal" tabindex="-1" role="dialog" aria-labelledby="UploadMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="UploadMasterModalLabel">Subir Master</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="UploadMasterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="AssigntasksModal" tabindex="-1" role="dialog" aria-labelledby="AssigntasksModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AssigntasksModalLabel">Actividades</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AssigntasksModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="PartDetailsModal" tabindex="-1" role="dialog" aria-labelledby="PartDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PartDetailsModalLabel">Detalles</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="PartDetailsModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="CommentTaskModal" tabindex="-1" role="dialog" aria-labelledby="CommentTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CommentTaskModalLabel">Comentario</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CommentTaskModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="CheckTaskModal" tabindex="-1" role="dialog" aria-labelledby="CheckTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CheckTaskModalLabel">Finalizar tarea</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CheckTaskModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="CancelTaskModal" tabindex="-1" role="dialog" aria-labelledby="CancelTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CancelTaskModalLabel">Cancelar tarea</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CancelTaskModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="JointNumberModal" tabindex="-1" role="dialog" aria-labelledby="JointNumberModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="JointNumberModalLabel">Ligar numero</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="JointNumberModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="UploadMasterActivityModal" tabindex="-1" role="dialog" aria-labelledby="UploadMasterActivityModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="UploadMasterActivityModalLabel">Subir Master</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="UploadMasterActivityModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+    <script src="{{ JS }}dices.js"></script>
+    <script src="{{ JS }}clickup.js"></script>
+
+
+    {% if result == "finish_task" %}
+    <script>
+    alertify.myAlert(
+        `<div class="container text-center text-success">
+            <p><i class="far fa-3x fa-thumbs-up ball"></i></p>
+            <h4 class="mt-2">¡correcto!</h4>
+        </div>
+        <div class="text-dark">
+            <p class="text-center">Tarea Completada</p>
+        </div>`
+    );
+    </script>
+    {% endif %}
+
+
+    {% if result == "joint_number" %}
+    <script>
+    alertify.myAlert(
+        `<div class="container text-center text-success">
+            <p><i class="far fa-3x fa-thumbs-up ball"></i></p>
+            <h4 class="mt-2">¡correcto!</h4>
+        </div>
+        <div class="text-dark">
+            <p class="text-center">Numero ligado</p>
+        </div>`
+    );
+    </script>
+    {% endif %}
+
+    {% if result == "eror" %}
+    <script>
+    alertify.myAlert(
+        `<div class="container text-center text-danger">
+            <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+            <h4 class="mt-2">¡correcto!</h4>
+        </div>
+        <div class="text-dark">
+            <p class="text-center">Error en el proceso</p>
+        </div>`
+    );
+    </script>
+    {% endif %}
+{% endblock %}
+
+

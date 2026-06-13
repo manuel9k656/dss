@@ -1,0 +1,93 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Registro{% endblock %}
+{% block content_title %}Registro Tiempo Muerto{% endblock %}
+{% block cont %}Tiempo Muerto{% endblock %}
+{% block subcon %}Registro Tiempo Muerto{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm w-100" id="timeout_table"  data-add_timeout="{{ '69' in PRIVILEGES ? 1 : 0 }}">
+                        <thead>
+                            <tr>
+                                <th style="width: 15px;">Id</th>
+                                <th>Maquina</th>
+                                <th>Fecha</th>
+                                <th>Inicio</th>
+                                <th>Fin</th>
+                                <th style="white-space: nowrap;">Tiempo Muerto(min)</th>
+                                <th>Responsable</th>
+                                <th>Descripción</th>
+                                <th style="white-space: nowrap;">Fecha de Registro.</th>
+                                <th>Usuario</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Id</th>
+                                <th>Maquina</th>
+                                <th>Fecha</th>
+                                <th>Inicio</th>
+                                <th>Fin</th>
+                                <th>Tiempo Muerto</th>
+                                <th>Responsable</th>
+                                <th>Descripción</th>
+                                <th>Fecha de Registro</th>
+                                <th>Usuario</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="addRegisterModal" tabindex="-1" role="dialog" aria-labelledby="addRegisterModalLabel"    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addRegisterModalLabel">Agregar Registo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addRegisterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditRegisterModal" tabindex="-1" role="dialog" aria-labelledby="EditRegisterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditRegisterModalLabel">Editar</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditRegisterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}timeout.js"></script>
+{% endblock %}

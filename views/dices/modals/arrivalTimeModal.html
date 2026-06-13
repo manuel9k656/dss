@@ -1,0 +1,55 @@
+<form action="{{APP_NAME ~ CONTROLLER}}edit_date" method="post">
+    <div class="card">
+        <div class="card-body" id="card_body_date">
+            {% for date_acquisition in dices_acquisition %}
+                <div class="form" style="padding-bottom: 15px;">
+                    <li class="list-group-item " style="padding: 0px;"  >
+                        <div class="alert alert-dismissible fade show" style="padding-right: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">
+                            <div class="form-group row">
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span aria-hidden="true">&times;</span></button>
+                            </div>
+                            <div class="form-row col" style="padding: 10px;">
+                                <div class="col">
+                                    <label for="number_part">Fecha de llegada</label>
+                                    <input type="date" class="form-control"  name="date_acquisition[]" value="{{date_acquisition.date_acquisition}}" required>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+     <div class="modal-footer">
+         <input type="text" name="id" id="id" value='{{id}}' hidden>
+         <a class="btn btn-success" id="add_date">Agregar</a>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+
+<script>
+
+    var button_date = document.getElementById("add_date");
+    var card_body_date = document.getElementById("card_body_date");
+
+
+    button_date.addEventListener("click",function(){
+        var input_date =  '<div class="form" style="padding-bottom: 15px;">'+
+                                '<li class="list-group-item " style="padding: 0px;"  >'+
+                                    '<div class="alert alert-dismissible fade show" style="padding-right: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">'+
+                                        '<div class="form-group row">'+
+                                            '<button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span aria-hidden="true">&times;</span></button>'+
+                                        '</div>'+
+                                        '<div class="form-row" style="padding: 10px;">'+
+                                            '<div class="col">'+
+                                            '<label for="number_part">Fecha de llegada</label>'+
+                                            '<input type="date" class="form-control"  name="date_acquisition[]"  required>'+
+                                        '</div>'+
+                                    '</div>'+
+                                '</li>'+
+                            '</div>';
+        $(card_body_date).append(input_date);
+    });
+</script>

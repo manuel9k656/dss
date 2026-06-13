@@ -1,0 +1,88 @@
+<form action="{{ APP_NAME ~ CONTROLLER }}deliver_consumable" method="post">
+    <div class="modal-body ">
+      <div class="card">
+
+        <div class="form-row" style="padding: 10px;">
+          <div class="col-2 ">
+            <label for="np">Parte</label>
+            <input type="text" class="form-control" value="{{item.item_name}}" readonly>
+          </div>
+          <div class="col ">
+            <label for="description">Descripcion</label>
+            <input type="text" class="form-control" value="{{item.description}}" readonly >
+          </div>
+          <div class="col-2 ">
+            <label for="description">UDM</label>
+            <input type="text" class="form-control"  value="{{item.item_udm}}" readonly>
+          </div>
+          <div class="col ">
+            <label for="comments">Comentarios</label>
+            <input type="text" class="form-control"   value="{{item.comments}}" readonly>
+          </div>
+        </div>
+
+        <div class="form-row" style="padding: 10px;">
+          <div class="col-2 ">
+            <label for="description">Existencia</label>
+            <input type="text" class="form-control" value="{{item.qty}}" readonly >
+          </div>
+          <div class="col-2 ">
+            <label for="description">Entregar</label>
+            <input type="number" class="form-control" max="{{item.qty}}" name="qty" id="qty" required >
+          </div>
+          <div class="col-3 ">
+            <label for="description">Nombre</label>
+            <input type="text" class="form-control"  name="deliver_name" id="deliver_name" required >
+          </div>
+          <div class="col-3 ">
+            <label for="description">Area</label>
+            <input type="text" class="form-control"  name="deliver_area" id="deliver_area" required >
+          </div>
+        </div>
+
+
+        <div class="form-row" style="padding: 10px;">
+          <div class="col">
+              <label for="machinery_id" class="col-sm-3 col-form-label col-form-label-sm">Maquina:</label>
+                  <select class="form-control custom-select form-control-sm selectpicker border" id="machinery_id" name="machinery_id" data-live-search="true" >
+                      <option selected disabled value="">N/A</option>
+                      {% for machinery in machinerys %}
+                      <option value="{{ machinery.id }}">{{ machinery.machinery_description }}</option>
+                      {% endfor %}
+                  </select>
+          </div>
+          <div class="col">
+            <label for="comments">proyecto</label>
+            <input type="text" class="form-control"   name="deliver_proyect" >
+          </div>
+        </div>
+
+        <div class="form-row" style="padding: 10px;">
+          <div class="col-6 ">
+            <label for="comments">Comentarios</label>
+            <input type="text" class="form-control"   name="comments" >
+          </div>
+        </div>
+    </div>
+
+        <input type="text" value="{{item.id}}" name="id" id="id" hidden>
+        <input type="text" value="{{item.item_id}}" name="item_id" id="item_id" hidden>
+  </div>
+  <div class="modal-footer">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </div>
+</form>
+
+<script>
+  $('.selectpicker').selectpicker({
+    liveSearch: true
+  });
+
+
+
+
+
+
+</script>
+
+

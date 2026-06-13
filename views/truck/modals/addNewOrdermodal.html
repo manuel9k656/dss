@@ -1,0 +1,75 @@
+<form action="{{APP_NAME ~ CONTROLLER}}add_order_truck" method="post">
+
+    <div class="modal-body">
+        {# Etiquetas e input de formulario #}
+        <div class="form-group row">
+            <label for="requester_id" class="col-sm-3 col-form-label col-form-label-sm">Requisitor:</label>
+            <div class="col-sm-9">
+                <input class="form-control form-control-sm d-none" readonly="readonly" id="requester_id"
+                    name="requester_id" value="{{dss_user.id}}"> {{dss_user.name }} {{dss_user.last_name}} </input>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label for="type" class="col-sm-3 col-form-label col-form-label-sm">Tipo:</label>
+            <div class="col-sm-9">
+                <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" id="type"  name="type" data-live-search="true" title="Elige uno" required>
+                    {% for maintenancetype in maintenancetypes %}
+                    {% if maintenancetype.id == 1 or maintenancetype.id == 4 or maintenancetype.id == 5 %}
+                    <option class = "text-capitalize" value="{{ maintenancetype.id }}" placeholder="Tipo" >{{ maintenancetype.maintenance_type }}</option>
+                    {% endif %}
+
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row " id= "machine">
+            <label for="truck_id" class="col-sm-3 col-form-label col-form-label-sm">Equipo:</label>
+            <div class="col-sm-9">
+                <select class="form-control custom-select form-control-sm selectpicker border" id="truck_id" name="truck_id" data-live-search="true" title="Seleccione" required>
+                    {% for truck in trucks %}
+                    <option value="{{ truck.id }}">{{ truck.id_local }} -- {{ truck.truck_type }} -- {{truck.description}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-group row " id= "responsable_id">
+            <label for="truck_id" class="col-sm-3 col-form-label col-form-label-sm">Responsable:</label>
+            <div class="col-sm-9">
+                <select class="form-control custom-select form-control-sm selectpicker border" id="responsable_id" name="responsable_id" data-live-search="true" title="Seleccione" required>
+                    {% for user in users %}
+                        {% if user.outsorsing == 1 %}
+                        <option value="{{ user.id }}">{{ user.name }}  {{ user.last_name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label for="description" class="col-sm-3 col-form-label col-form-label-sm">Descripción de la falla:</label>
+            <div class="col-sm-9">
+                <textarea class="form-control" aria-label="With textarea" id="description" name="description" required></textarea>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label for="coments" class="col-sm-3 col-form-label col-form-label-sm">Comentarios:</label>
+            <div class="col-sm-9">
+                <input type="coments" class="form-control form-control-sm" id="coments" name="coments">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+<script>
+    $('.selectpicker').selectpicker({
+        liveSearch: true
+    });
+
+</script>

@@ -1,0 +1,52 @@
+    <form action="{{APP_NAME ~ CONTROLLER}}add_repair_dice" method="post">
+   
+
+        <div class="modal-body">
+            {# Etiquetas e input de formulario #}
+            <div class="form-group row">
+                <label for="requester_id" class="col-sm-3 col-form-label col-form-label-sm">Requisitor:</label>
+                <div class="col-sm-9">
+                    <input class="form-control form-control-sm d-none" readonly> {{dice.requester }}</input>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="requester_id" class="col-sm-3 col-form-label col-form-label-sm">Responsable:</label>
+                <div class="col-sm-9">
+                    <input class="form-control form-control-sm d-none" readonly="readonly" id="responsable_id"
+                        name="responsable_id" value="{{dss_user.id}}"> {{dss_user.name }} {{dss_user.last_name}} </input>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="description" class="col-sm-3 col-form-label col-form-label-sm">Descripción de la falla:</label>
+                <div class="col-sm-9">
+                    <textarea class="form-control" aria-label="With textarea" readonly>{{dice.description }} </textarea>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="coments" class="col-sm-3 col-form-label col-form-label-sm">Comentarios:</label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control form-control-sm" name ="coments" value="{{dice.coments }}">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="coments" class="col-sm-3 col-form-label col-form-label-sm">Acciones de Reparación:</label>
+                <div class="col-sm-9">
+                    <textarea type="text" class="form-control form-control-sm" aria-label="With textarea" id="corrective_actions" name="corrective_actions" required></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <input type="number" value="{{dice.id}}" name="id" hidden>
+            <input type="number" value="{{dice.dice_id}}" name="dice_id" hidden>
+            <input type="text" value ="{{dice.date_added}}"  name = "date_added" hidden>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+        </div>
+    </form>
+
+    <script>
+        $('.selectpicker').selectpicker({
+        liveSearch: true
+        });

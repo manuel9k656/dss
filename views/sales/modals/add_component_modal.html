@@ -1,0 +1,29 @@
+<div class="alert alert-light alert-dismissible fade show border-left-dark w-100" role="alert">
+    <div class="form-row">
+        <div class="form-group col-md-8">
+            <label class="col-form-label col-form-label-sm" for="npi_required">No de parte (Componente)</label>
+            <select class="form-control form-control-sm selectpicker border" name="npi_required[]" data-live-search="true" title="Seleccione el rol" required>
+                {% for part in parts %}
+                <option value="{{ part.id }}" class="font-weight-bold {{ (part.type == 1) ? 'text-warning' : (part.type == 2) ? 'text-primary' : (part.type == 3) ? 'text-danger' : 'text-success' }}">{{ part.id}} -- {{ part.number_part | upper }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label class="col-form-label col-form-label-sm" for="qty_per_set">Cantidad por set</label>
+            <input type="number" min="1" step="1" class="form-control form-control-sm" name="qty_per_set[]" required>
+        </div>
+        <input type="number" hidden class="form-control form-control-sm" name="active[]" value="1">
+
+    </div>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+<script>
+    $('.selectpicker').selectpicker({
+      liveSearch: true
+    });
+  </script>
+  
+  

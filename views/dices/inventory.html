@@ -1,0 +1,260 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Inventario{% endblock %}
+
+{% block content_title %}Inventario{% endblock %}
+{% block cont %}Inventario{% endblock %}
+{% block subcon %}Dados y Lonas{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_order-tab" data-toggle="tab" href="#open_order" role="tab"
+            aria-controls="open_order-tab" aria-selected="true">Activas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="finish_order-tab" data-toggle="tab" href="#finish_order" role="tab"
+            aria-controls="finish_order-tab" aria-selected="false">Obsoletas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_order" role="tabpanel" aria-labelledby="open_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="Inventory_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="Inventory_table" data-Inventory="{{ '17' in PRIVILEGES ? 1 : 0 }}" >
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de Parte</th>
+                                        <th>Tipo</th>
+                                        <th>Cliente</th>
+                                        <th>Ubicacion</th>
+                                        <th>Fecha de llegada</th>
+                                        <th>Dueño</th>
+                                        <th>Estatus</th>
+                                        <th>Comentarios</th>
+                                        <th>Nombre DOS</th>
+                                        <th>ID DOS</th>
+                                        <th>Golpes</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de Parte</th>
+                                        <th>Tipo</th>
+                                        <th>Cliente</th>
+                                        <th>Ubicacion</th>
+                                        <th>Fecha de llegada</th>
+                                        <th>Dueño</th>
+                                        <th>Estatus</th>
+                                        <th>Comentarios</th>
+                                        <th>Nombre DOS</th>
+                                        <th>ID DOS</th>
+                                        <th>Golpes</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="finish_order" role="tabpanel" aria-labelledby="finish_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="obsolet_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="obsolet_table" >
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de Parte</th>
+                                        <th>Tipo</th>
+                                        <th>Cliente</th>
+                                        <th>Ubicacion</th>
+                                        <th>Fecha de llegada</th>
+                                        <th>Dueño</th>
+                                        <th>Estatus</th>
+                                        <th>Comentarios</th>
+                                        <th>Nombre DOS</th>
+                                        <th>ID DOS</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de Parte</th>
+                                        <th>Tipo</th>
+                                        <th>Cliente</th>
+                                        <th>Ubicacion</th>
+                                        <th>Fecha de llegada</th>
+                                        <th>Dueño</th>
+                                        <th>Estatus</th>
+                                        <th>Comentarios</th>
+                                        <th>Nombre DOS</th>
+                                        <th>ID DOS</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="addInventoryModal" tabindex="-1" role="dialog" aria-labelledby="addInventoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addInventoryModalLabel">Agregar Dado/Lona</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addInventoryModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditDicesModal" tabindex="-1" role="dialog" aria-labelledby="EditDicesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditDicesModalLabel">Editar Dado/Lona</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditDicesModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="EditStatusModal" tabindex="-1" role="dialog" aria-labelledby="EditStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditStatusModalLabel">Cambiar Estatus</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditStatusModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="arrivalTimeModal" tabindex="-1" role="dialog" aria-labelledby="arrivalTimeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="arrivalTimeModalLabel">Editar Fecha</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="arrivalTimeModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="NumberPartIdModal" tabindex="-1" role="dialog" aria-labelledby="NumberPartIdModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="NumberPartIdModalLabel">Numero de Parte en DOS</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="NumberPartIdModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block myjs %}
+    <script src="{{ JS }}dices.js"></script>
+
+{% if result == "addsussefull" %}
+<script>
+alertify.myAlert(
+    `<div class="container text-center text-success">
+        <p><i class="far fa-3x fa-thumbs-up ball"></i></p>
+        <h4 class="mt-2">¡correcto!</h4>
+    </div>
+    <div class="text-dark">
+        <p class="text-center">Inventario Registrado</p>
+    </div>`
+);
+</script>
+{% endif %}
+
+{% if result == "update_success" %}
+<script>
+alertify.myAlert(
+    `<div class="container text-center text-success">
+        <p><i class="far fa-3x fa-thumbs-up ball"></i></p>
+        <h4 class="mt-2">¡correcto!</h4>
+    </div>
+    <div class="text-dark">
+        <p class="text-center">Inventario Actualizado</p>
+    </div>`
+);
+</script>
+{% endif %}
+
+{% if result == "addError" %}
+<script>
+alertify.myAlert(
+    `<div class="container text-center text-danger">
+        <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+        <h4 class="mt-2">Error!</h4>
+    </div>
+    <div class="text-dark">
+        <p class="text-center">Inventario No Registrado</p>
+    </div>`
+);
+</script>
+
+
+{% endif %}
+
+{% endblock %}

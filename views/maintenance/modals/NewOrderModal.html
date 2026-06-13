@@ -1,0 +1,134 @@
+<form id="form_tecnicals_orders">
+    <div class="modal-body">
+        <div class="form-group row">
+            <div class="custom-control custom-switch">
+                <input type="checkbox" class="custom-control-input" id="type_new_order">
+                <label class="custom-control-label" for="type_new_order">De orden existente</label>
+            </div>
+        </div>
+        <div class="form-group" id="div_form">
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+<script>
+    var type_new_order        = document.getElementById('type_new_order');
+    var div_form              = document.getElementById('div_form');
+    var form_tecnicals_orders = document.getElementById('form_tecnicals_orders');
+    var selectedMaintenanceId = null;
+    var selectedMaintenance   = null;
+
+
+
+    form_tecnicals_orders.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_tecnicals_orders);
+        if (selectedMaintenanceId !== null) {
+            formData.append('selected_maintenance_id', selectedMaintenanceId);
+        }
+        console.log(formData);
+        fetch('/dss/maintenance/form_tecnicals_orders', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 1) {
+                    window.location.reload();
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    });
+
+
+
+/////////////////////////escucha de el boton de tipo de orden
+    type_new_order.addEventListener('change', e =>{
+        var isChecked = type_new_order.checked;
+        console.log('Checkbox checked:', isChecked);
+
+        if (isChecked ===true ) {
+            new_order_format_2()
+        }
+        if (isChecked ===false ) {
+            new_order_format();
+        }
+    })
+/////////////////////////////////////////////////funccion de nueva orden
+    async function new_order_format(){
+        div_form.innerHTML='';
+        var form = '';
+        try {
+            var response = await fetch('/dss/maintenance/new_order_format_type_1', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+            });
+            var content = await response.text();
+                div_form.innerHTML = content;
+
+        } catch (error) {
+            console.error(error);
+        }
+
+    }
+
+////////////////////////////////////
+
+/////////////////////////////////////////////////funccion de nueva orden
+async function new_order_format_2(){
+        div_form.innerHTML='';
+        var form = '';
+        try {
+            var response = await fetch('/dss/maintenance/new_order_format_type_2', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+            });
+            var content = await response.text();
+                div_form.innerHTML = content;
+
+        } catch (error) {
+            console.error(error);
+        }
+
+    }
+
+////////////////////////////////////
+
+function selectMaintenance(element) {
+    if (selectedMaintenance) {
+        selectedMaintenance.classList.remove("selected");
+    }
+
+    selectedMaintenance = element;
+    selectedMaintenance.classList.add("selected");
+
+    // Obtener el valor de maintenance_id del input correspondiente
+    selectedMaintenanceId = document.querySelector('#' + selectedMaintenance.querySelector('input[type="number"]').id).value;
+}
+/////////////////////////////////////
+
+    new_order_format();
+
+
+    $('.selectpicker').selectpicker({
+        liveSearch: true
+    });
+</script>

@@ -1,0 +1,117 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Ventas - Nuevos Clientes{% endblock %}
+{% block head %}
+{{ parent() }}
+{% endblock %}
+{% block content_title %}Nuevos Clientes{% endblock %}
+{% block controller %}Ventas{% endblock %}
+{% block page %}Nuevos Clientes{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="border-left-primary shadow mb-2 pl-2 py-1" id="new_clients_table_tools">Ocultar/mostrar: </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm w-100" id="new_clients_table" >
+                        <thead>
+                            <tr>
+                                <th class="w-5">Id</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Dirección</th>
+                                <th>Dirección 2</th>
+                                <th>Ciudad</th>
+                                <th>Estado</th>
+                                <th>Código postal</th>
+                                <th>Contacto</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th class="w-5">Id</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Dirección</th>
+                                <th>Dirección 2</th>
+                                <th>Ciudad</th>
+                                <th>Estado</th>
+                                <th>Código postal</th>
+                                <th>Contacto</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addCustomerModal" tabindex="-1" role="dialog" aria-labelledby="addCustomerModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addCustomerModalLabel">Agregar nuevo cliente </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="append_form1">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="editCustomerModal" tabindex="-1" role="dialog" aria-labelledby="editCustomerModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editCustomerModalLabel">Editar datos del cliente <b id="customer_name"></b>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="append_form2">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="ShowCustomerModal" tabindex="-1" role="dialog" aria-labelledby="ShowCustomerModalLabel"    aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="ShowCustomerModalLabel">Datos Cliente  <b id="customer_name"></b>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="append_form3">
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}sales.js"></script>
+{% endblock %}

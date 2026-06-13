@@ -1,0 +1,68 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Editar permisos{% endblock %}
+
+{% block content_title %}Editar permisos {{dss_use}}{% endblock %}
+{% block cont %}Administracion{% endblock %}
+{% block subcon %}Editar permisos{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-12">
+    <div class="border-left-primary shadow mb-2 pl-2 py-1" id="users_permission_table_tools">Ocultar/mostrar: </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <form action="{{APP_NAME ~ CONTROLLER}}edit_privileges" method="post" onsubmit="return checkSubmit();">
+            <table class="table table-hover table-sm w-100" id="users_permission_table">
+              <thead>
+                <tr>
+                  <th class="w-5">Id</th>
+                  <th>Descripción</th>
+                  <th>Departamento</th>
+                  <th class="text-center">Status</th>
+                  <th class="text-center">Opciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for key,rs in privileges %}
+                <tr>
+                  <td>{{ rs.id }}</td>
+                  <td>{{ rs.description | title }}</td>
+                  <td>{{ rs.department_name | title }}</td>
+                  <td class="{{ ( rs.status == 1 ) ? 'bg-success text-light text-center' : 'bg-danger text-light text-center' }}">{{ ( rs.status == 1 ) ? 'Activo' : 'Inactivo' }}</td>
+                  <td class="text-center">
+                    <div class="form-group form-check">
+                      <input type="checkbox" class="form-check-input" name="permissions[]" value="{{ rs.id }}" id="{{ rs.id }}" {{ (rs.permission_id is not null ) ? 'checked' : '' }}>
+                      <label class="form-check-label form-check-label-lg" for="{{ rs.id }}"></label>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>Id</th>
+                  <th>Descripción</th>
+                  <th>Departamento</th>
+                  <th class="text-center">Status</th>
+                  <th class="text-center">Opciones</th>
+                </tr>
+              </tfoot>
+            </table>
+            <input type="hidden" name="userEditId" value="{{ user_id }}">
+            <button type="submit" class="btn btn-primary mt-3">Guardar información</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}administration.js"></script>
+{% endblock %}

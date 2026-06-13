@@ -1,0 +1,49 @@
+<form action="{{ APP_NAME ~ CONTROLLER }}deliver_consumable" method="post">
+    <div class="modal-body ">
+      <div class="form-row col-md-10">
+          <label for="np">Numero de Parte</label>
+          <input type="text" class="form-control"   value="{{item.item_name}}" readonly>
+      </div>
+
+        <div class="form-row col-md-10">
+          <label for="description">Descripcion</label>
+          <input type="text" class="form-control" value="{{item.description}}" readonly >
+        </div>
+
+        <div class="form-row col-md-10">
+            <label for="description">Unidad de medida</label>
+            <input type="text" class="form-control"  value="{{item.item_udm}}" readonly>
+        </div>
+
+        <div class="form-row col-md-10">
+            <label for="comments">Comentarios</label>
+            <input type="text" class="form-control"   value="{{item.comments}}" readonly>
+        </div>
+
+        <div class="form-row col-md-10">
+          <label for="description">Cantidad en existencia</label>
+          <input type="text" class="form-control" value="{{item.qty}}" readonly >
+        </div>
+        <div class="form-row col-md-10">
+            <label for="description">Cantidad a entregar</label>
+            <input type="number" class="form-control" max="{{item.qty}}" name="qty" id="qty" required >
+        </div>
+        <div class="form-row col-md-10">
+            <label for="comments">Comentarios</label>
+            <input type="text" class="form-control"   name="comments" >
+        </div>
+
+        <input type="text" value="{{item.id}}" name="id" id="id" hidden>
+        <input type="text" value="{{item.item_id}}" name="item_id" id="item_id" hidden>
+    </div>
+    <div class="modal-footer">
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+</form>
+
+<script>
+  $('.selectpicker').selectpicker({
+    liveSearch: true
+  });
+</script>
+

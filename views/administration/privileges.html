@@ -1,0 +1,109 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Permisos{% endblock %}
+
+{% block content_title %}Permisos{% endblock %}
+{% block cont %}Administracion{% endblock %}
+{% block subcon %}Permisos{% endblock %}
+
+{% block content %}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="border-left-primary shadow mb-2 pl-2 py-1" id="privileges_table_tools">Ocultar/mostrar: </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm w-100" id="privileges_table" >
+                        <thead>
+                            <tr>
+                                <th class="w-5">Id</th>
+                                <th>Nombre</th>
+                                <th>Departamento</th>
+                                <th>Estado</th>
+                                <th>Fecha de creación</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nombre</th>
+                                <th>Departamento</th>
+                                <th>Estado</th>
+                                <th>Fecha de creación</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addPrivilegeModal" tabindex="-1" role="dialog" aria-labelledby="addPrivilegeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addPrivilegeModalLabel">Agregar permiso</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <form action="{{APP_NAME ~ CONTROLLER}}new_permission" method="post" onsubmit="return checkSubmit();">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="">Descripción:</label>
+                            <input type="text" class="form-control" id="description" name="description">
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="">Departamento:</label>
+                            <select class="form-control selectpicker border" id="department_id" name="department_id" data-live-search="true" title="Seleccione el departamento" required>
+                                {% for dep in departments %}
+                                <option value="{{ dep.id }}">{{ dep.department_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="">Status:</label>
+                            <select class="form-control selectpicker border" id="status" name="status" data-live-search="true" title="Seleccione el status" required>
+                                <option value="1">Activo</option>
+                                <option value="0">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar información</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="editPrivilegeModal" tabindex="-1" role="dialog" aria-labelledby="editPrivilegeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editPrivilegeModalLabel">Modificar permiso</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="editPrivilegeModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}administration.js"></script>
+{% endblock %}

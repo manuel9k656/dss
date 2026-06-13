@@ -1,0 +1,120 @@
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="form_edit_device" >
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="col-4">
+                                    <label for="type">Tipo</label>
+                                    <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" id="type" name="type" data-live-search="true" title="Elige uno" required>
+                                        {% for type in types %}
+                                            <option class = "text-capitalize" value="{{ type.id }}" {{device.type == type.id ? 'selected' : '' }} placeholder="Tipo" >{{ type.type_name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <label for="type">Tipo de Calibracion</label>
+                                    <select class="form-control custom-select form-control-sm selectpicker border" id="type_verification" name="type_verification" title="Frecuencia de calibracion" required>
+                                        <option value="0" {{device.type_verification == 0 ? 'selected' : ''}}>Calibracion Interna</option>
+                                        <option value="1" {{device.type_verification == 1 ? 'selected' : ''}}>Calibracion Externa</option>
+                                        <option value="2" {{device.type_verification == 2 ? 'selected' : ''}}>Verificacion Interna</option>
+                                        <option value="3" {{device.type_verification == 3 ? 'selected' : ''}}>Verificacion Externa</option>
+                                    </select>
+                                </div>
+                                <div class="col-2">
+                                    <label for="days_alert">Dias de alerta</label>
+                                    <input type="number" class="form-control" min="0" max="500" step="1" id="days_alert" name ="days_alert"  value="{{device.days_alert}}" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col">
+                                    <label for="description">Descripcion</label>
+                                    <input type="text" class="form-control" id="description" name = "description" required value="{{device.description}}" >
+                                </div>
+                                <div class="col">
+                                    <label for="brand">Marca</label>
+                                    <input type="text" class="form-control" id="brand" name="brand" required value="{{device.brand}}">
+                                </div>
+                                <div class="col">
+                                    <label for="model">Modelo</label>
+                                    <input type="text" class="form-control" id="model" name="model" required value="{{device.model}}">
+                                </div>
+                                
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col">
+                                    <label for="serial_number">Numero de serie</label>
+                                    <input type="text" class="form-control" id="serial_number" name="serial_number" required value="{{device.serial_number}}">
+                                </div>
+                                <div class="col">
+                                    <label for="UDM">Unidad de Medida</label>
+                                    <input type="text" class="form-control" id="UDM" name="UDM" required value="{{device.UDM}}">
+                                </div>
+                                <div class="col">
+                                    <label for="location">Ubicacion</label>
+                                    <input type="text" class="form-control" id="location" name = "location" required value="{{device.location}}">
+                                </div>  
+                            </div>
+                            <div class="form-row">
+                                <div class="col">
+                                    <label for="type">Frecuencia de calibracion</label>
+                                    <select class="form-control custom-select form-control-sm selectpicker border" id="calibration_frequency" name="calibration_frequency" title="Frecuencia de calibracion" required >
+                                        <option value="0" {{device.calibration_frequency == 0 ? 'selected' : '' }}>Diario</option>
+                                        <option value="1" {{device.calibration_frequency == 1 ? 'selected' : '' }}>Semanal</option>
+                                        <option value="2" {{device.calibration_frequency == 2 ? 'selected' : '' }}>Mensual</option>
+                                        <option value="3" {{device.calibration_frequency == 3 ? 'selected' : '' }}>Semestral</option>
+                                        <option value="4" {{device.calibration_frequency == 4 ? 'selected' : '' }}>Anual</option>
+                                    </select>
+                                </div>
+                                <div class="col">
+                                    <label for="type">Asignado a:</label>
+                                    <input type="text" class="form-control" id="assigned" name ="assigned" value="{{device.assigned}}" >
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <input type="hidden" name="id" value="{{device.id }}">
+
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $('.selectpicker').selectpicker({liveSearch: true});
+
+    var form = document.getElementById('form_edit_device');
+    form.addEventListener('submit', handleSubmit);
+    async function handleSubmit(event) {
+      event.preventDefault();
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('/dss/calibration/edit_device', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
+        if (data === 0) {
+            window.location.href = '/dss/calibration/tools'
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+</script>

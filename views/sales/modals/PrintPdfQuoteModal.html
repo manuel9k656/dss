@@ -1,0 +1,134 @@
+<div class="modal-header">
+    <h5 class="modal-title">Seleccionar Contactos para {{ customer.name }}</h5>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+    <form id="contactSelectionForm">
+        <div class="form-group">
+            <label>Razón Social:</label>
+            <select class="form-control" id="razonSocial" required>
+                <option value="" disabled selected>Seleccione</option>
+                <option value="Daylight">Daylight</option>
+                <option value="Diproin">Diproin</option>
+                <option value="DaylightInc">DaylightInc</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Contactos:</label>
+            {% for contact in contacts %}
+            <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="contact{{ contact.contact_id }}" name="contacts[]" value="{{ contact.contact_id }}">
+                <label class="custom-control-label" for="contact{{ contact.contact_id }}">
+                    {{ contact.first_name }} {{ contact.last_name }} - {{ contact.email }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+        <input type="number" value="{{quoteId}}" id="quote_id" hidden>
+        <button type="submit" class="btn btn-primary">Generar PDFs</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('contactSelectionForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    let selectedContacts = [];
+    document.querySelectorAll('input[name="contacts[]"]:checked').forEach((checkbox) => {
+        selectedContacts.push(checkbox.value);
+    });
+
+    let quoteId = document.getElementById('quote_id').value;
+    let razonSocial = document.getElementById('razonSocial').value;
+    const baseURL = 'http://192.168.100.190/dss/_assets/classes/PDF.class.php?type=print_quote&id=';
+
+    if (selectedContacts.length > 0 && razonSocial) {
+        for (let i = 0; i < selectedContacts.length; i++) {
+            let contactId = selectedContacts[i];
+            let url = `${baseURL}${quoteId}&client_type=${razonSocial}&contact_id=${contactId}`;
+            // console.log(url); // Mostrar la URL en la consola
+            
+            await open_pdf(url); // Llamar a la función asincrónica para abrir la URL
+        }
+    } else {
+        alert('Por favor, selecciona al menos un contacto y una razón social.');
+    }
+});
+
+async function open_pdf(url) {
+    return new Promise((resolve) => {
+        let newWindow = window.open(url, '_blank');
+        if (newWindow) {
+            // Espera un momento antes de resolver para permitir que la pestaña se abra
+            setTimeout(() => {
+                resolve();
+            }, 100); // Esperar 1 segundo antes de abrir la siguiente pestaña
+        } else {
+            resolve();
+        }
+    });
+}
+
+
+
+// document.getElementById('contactSelectionForm').addEventListener('submit', function(e) {
+//     e.preventDefault();
+//     let selectedContacts = [];
+//     document.querySelectorAll('input[name="contacts[]"]:checked').forEach((checkbox) => {
+//         selectedContacts.push(checkbox.value);
+//     });
+
+//     let quoteId = document.getElementById('quote_id').value;
+//     let razonSocial = document.getElementById('razonSocial').value;
+//     const baseURL = 'http://192.168.100.190/dss/_assets/classes/PDF.class.php?type=print_quote&id=';
+
+//     if (selectedContacts.length > 0 && razonSocial) {
+//         let urls = selectedContacts.map(contactId => 
+//             `${baseURL}${quoteId}&client_type=${razonSocial}&contact_id=${contactId}`
+//         );
+
+//         // Crear una nueva div para mostrar los enlaces
+//         let linksDiv = document.createElement('div');
+//         linksDiv.innerHTML = '<h3>Haz clic en los siguientes enlaces para abrir los PDFs:</h3>';
+//         urls.forEach((url, index) => {
+//             let link = document.createElement('a');
+//             link.href = url;
+//             link.target = '_blank';
+//             link.textContent = `Abrir PDF ${index + 1}`;
+//             linksDiv.appendChild(link);
+//             linksDiv.appendChild(document.createElement('br'));
+//         });
+
+//         // Agregar un botón para abrir todos los PDFs en secuencia
+//         let openAllButton = document.createElement('button');
+//         openAllButton.textContent = 'Abrir todos los PDFs en secuencia';
+//         openAllButton.onclick = function() {
+//             openPDFsInSequence(urls);
+//         };
+//         linksDiv.appendChild(openAllButton);
+
+//         // Agregar la nueva div al formulario
+//         document.getElementById('contactSelectionForm').appendChild(linksDiv);
+//     } else {
+//         alert('Por favor, selecciona al menos un contacto y una razón social.');
+//     }
+// });
+
+// function openPDFsInSequence(urls) {
+//     let currentIndex = 0;
+//     function openNext() {
+//         if (currentIndex < urls.length) {
+//             let newWindow = window.open(urls[currentIndex], '_blank');
+//             if (newWindow) {
+//                 currentIndex++;
+//                 setTimeout(openNext, 2000); // Esperar 2 segundos antes de abrir la siguiente
+//             } else {
+//                 alert('El navegador bloqueó la apertura de ventanas. Por favor, permite las ventanas emergentes para este sitio.');
+//             }
+//         }
+//     }
+//     openNext();
+// }
+</script>

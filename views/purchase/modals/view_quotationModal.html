@@ -1,0 +1,10 @@
+<div class="modal-body">
+    {% if file_exist == TRUE %}
+    <embed  src="/cotizaciones/pdf/{{quotation}}.pdf?r={{ microtime }}" type="application/pdf" style="width: 100% !important; min-height: 70vh;"></iframe>
+    {% else %}
+    <embed  src="/cotizaciones/pdf/sincotizacion.pdf?r={{ microtime }}" type="application/pdf" style="width: 100% !important; min-height: 70vh;"></iframe>
+    {% endif %}
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+</div>

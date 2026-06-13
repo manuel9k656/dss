@@ -1,0 +1,199 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Agregar Carta{% endblock %}
+
+{% block content_title %}Agregar Carta De Proceso{% endblock %}
+{% block cont %}Proceso{% endblock %}
+{% block subcon %}Cartas{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+  
+<style>
+    .icon {
+        width: 20px; /* Ancho deseado */
+        height: 20px; /* Alto deseado */
+    }
+</style>
+<form id="form_process">
+
+    <div class="row">
+        <div class="col-4">
+            <div class="card shadow border-left-primary">
+                <div class="card-body">
+                    <label class="card-title"> Numero de parte</label>
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="number_part" onchange="change_number_part()"  name="number_part" data-live-search="true"  required>
+                        <option selected disabled value="">N/A</option>
+                        {% for part in number_parts %}
+                                <option value="{{ part.number_part_id }}" >{{ part.number_part }} -- {{ part.customer }} </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card shadow border-left-primary">
+                <div class="card-body">
+                    <label class="card-title"> Maquina</label>
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="machinery" onchange="change_number_part()"  name="machinery" data-live-search="true"  required>
+                        <option selected disabled value="">N/A</option>
+                        {% for machinery in machinerys %}
+                        <option value="{{ machinery.id }}">{{ machinery.machinery_description }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-4 row justify-content-end">
+            <button class="btn btn-primary" type="submit" style="height: 30%;">Guardar</button>
+        </div>
+    </div>
+    <div class="row" >
+        <div class="form-row" id="form_indicator" >
+
+        </div>
+    </div>
+</form>
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}process.js"></script>
+
+
+<script>
+    var formProcess    = document.getElementById('form_process');
+    var form_indicator = document.getElementById('form_indicator');
+    var number_part    = document.getElementById('number_part');
+    var machinery      = document.getElementById('machinery');
+    var route ;
+
+    function change_number_part(){
+        const numberPartValue = number_part.value;
+        const machineryValue = machinery.value;
+        if (numberPartValue && machineryValue) {
+            get_modules(machineryValue,numberPartValue);
+        }
+    }
+
+
+    async function get_modules(machineryValue,numberPartValue){
+        try {
+            const response = await fetch('/dss/process/get_modules', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+                body: `id=${machineryValue}&number_part=${numberPartValue}`
+            });
+            const data = await response.json(); // Parsear la respuesta como JSON
+            // Llamada a la función para dibujar las filas con los datos recibidos
+            if (data !== false) {
+                await draw_modules(data,machineryValue,numberPartValue);
+            }else(
+                console.log("sin modelos maquinaria " )
+            )
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    async function draw_modules(modules,machineryValue,numberPartValue){
+        var form_modules = "";
+        for(modul of modules){
+            var id = modul.id;
+            var name = modul.name;
+            try {
+                const response = await fetch('/dss/process/get_indicator', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json, text/javascript, */*',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    credentials: 'include',
+                    body: `id=${id}&name=${name}&machinery_id=${machineryValue}&number_part_id=${numberPartValue}`
+                });
+                const data = await response.text(); // Parsear la respuesta como JSON
+                // Llamada a la función para dibujar las filas con los datos recibidos
+                if (data !== false) {
+                    form_modules += data;
+                }else(
+                    console.log("sin modelos maquinaria " )
+                )
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        var exist = await exist_letter(machineryValue,numberPartValue);
+        comment_value ="";
+        if (exist != false) {
+            var comment_value = exist[0].comment;
+            console.log(comment_value);
+        }
+        comment = `<div class="card " style= "width: 40%; margin-bottom: 10px; background-color: rgba(201, 205, 209, 0.212);">
+                        <h3 class=" font-weight-bold" style="align-items: center;position: relative;display: flex;flex-direction: column; border-color: white;">Comentarios </h3>
+                        <div class="card-body">
+                            <textarea style= "width: 100%;" rows="3" class=" form-control form-control-sm" type="text" name="comment" id="comment"  >${comment_value}</textarea>
+                        </div>
+                    </div>`;
+        form_indicator.innerHTML = `<div>
+                                        `+form_modules+`
+                                        `+comment+`
+                                    <div>`;
+    }
+
+    async function exist_letter(machineryValue,numberPartValue){
+            try {
+                const response = await fetch('/dss/process/exist_letter', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json, text/javascript, */*',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    credentials: 'include',
+                    body: `machinery_id=${machineryValue}&number_part_id=${numberPartValue}`
+                });
+                const data = await response.json(); // Parsear la respuesta como JSON
+                // Llamada a la función para dibujar las filas con los datos recibidos
+               return data;
+            } catch (error) {
+                console.error(error);
+            }
+    }
+    formProcess.addEventListener('submit', e => {
+        var guardarButton = document.querySelector('.btn-primary');
+        guardarButton.disabled = true;
+
+        var elementosConClaseW75 = document.querySelectorAll('.w-75');
+        console.log(elementosConClaseW75);
+        // Verifica si se encontraron elementos con esa clase
+        if (elementosConClaseW75.length > 0) {
+            route = '/dss/process/formProcessEdit';
+        } else {
+            route = '/dss/process/formProcess';
+        }
+        e.preventDefault();
+        var formData = new FormData(formProcess);
+        fetch(route, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data === 0) {
+                window.location.href = '/dss/process/number_part';
+            }
+            if (data === 1) {
+                window.location.href = '/dss/process/new_process';
+            }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    });
+
+</script>
+
+{% endblock %}

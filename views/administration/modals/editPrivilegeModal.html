@@ -1,0 +1,32 @@
+<form action="{{ APP_NAME ~ CONTROLLER }}privileges" method="post">
+    <div class="modal-body">
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group col-4">
+                    <label for="">Descripción:</label>
+                    <input type="text" class="form-control" id="description" name="description" value="{{ permission.description | title }}">
+                </div>
+                <div class="form-group col-4">
+                    <label for="">Departamento:</label>
+                    <select class="form-control selectpicker border" id="department_id" name="department_id" data-live-search="true" title="Seleccione el departamento" required>
+                        {% for dep in departments %}
+                        <option value="{{ dep.id }}" {{ ( permission.department_id == dep.id ) ? 'selected' : '' }}>{{ dep.department_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group col-4">
+                    <label for="">Status:</label>
+                    <select class="form-control selectpicker border" id="status" name="status" data-live-search="true" title="Seleccione el status" required>
+                        <option value="1" {{ ( permission.status == 1) ? 'selected' : '' }}>Activo</option>
+                        <option value="0" {{ ( permission.status == 0 ) ? 'selected' : '' }}>Inactivo</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="permission_id" value="{{ permission.id }}">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>

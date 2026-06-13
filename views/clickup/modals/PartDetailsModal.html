@@ -1,0 +1,467 @@
+{% if part.type == 0 %}
+    <div class="row">
+        <div class="card-body col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="client_id" class="col-form-label-sm">Cliente</label>
+                            <input type="text" class="form-control form-control-sm" id="client" name="client" value="{{part.client}}"  readonly>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                            <input type="text" class="form-control form-control-sm" id="number_part" name="number_part" value="{{part.number_part}}"  readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Razon social</label>
+                            <input type="text" class="form-control form-control-sm" value="{{part.client_type}}"  readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="cost_mp" class="col-form-label-sm">Precio</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="cost_mp" name="cost_mp"  value="{{part.cost_mp}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volume" name="volume"  value="{{part.volume}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen Mensual</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volumen_mounth" name="volumen_mounth"  value="{{part.volumen_mounth}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Estilo</label>
+                            <input type="text" class="form-control form-control-sm" id="style" name="style"  value="{{part.style}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Clase</label>
+                            <input type="text" class="form-control form-control-sm" value="{{part.fsc}}" readonly>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="date_promise" class="col-form-label-sm">Fecha promesa</label>
+                            <input type="date" class="form-control form-control-sm" id="date_promise" name="date_promise"  value="{{part.date_promise}}" readonly>
+                        </div>
+                    </div>
+                    <label for="cost_mp" class="col-form-label-sm">Medidas Internas</label>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_length" name="Internal_measures_length" value="{{part.Internal_measures_length}}" readonly  >
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_width" name="Internal_measures_width" value="{{part.Internal_measures_width}}" readonly >
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_high" name="Internal_measures_high" value="{{part.Internal_measures_high}}" readonly  >
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="assemble" class="col-form-label-sm">Ensamble</label>
+                            <input type="text" min="0" step="0.0001" class="form-control form-control-sm"  value="{{part.assemble}}" readonly  >
+
+                        </div>
+                        <div class="form-group col-1">
+                            <label for="print" class="col-form-label-sm">Impresión</label>
+                            <input type="text" class="form-control form-control-sm"  value="{{part.print_state}}" readonly>
+
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Tinta</label>
+                            <input type="text" class="form-control form-control-sm" id="ink" value="{{part.ink}}"  readonly>
+                        </div>
+
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Cavidades</label>
+                            <input type="text" class="form-control form-control-sm" id="cavity" name="cavity"value="{{part.cavity}}" readonly>
+                        </div>
+                        <div class="form-group col-5">
+                            <label for="route" class="col-form-label-sm">Ruta</label>
+                            <input type="text"  class="form-control form-control-sm" id="route" name="route" value="{{part.route}}" readonly >
+                        </div>
+                    </div>
+
+                    <label for="cost_mp" class="col-form-label-sm">Material</label>
+                    <div class="form-row">
+                        <div class="form-group col-3">
+                            <label for="" class="col-form-label-sm">Resistencia </label>
+                            <input type="text" class="form-control form-control-sm" id="cavity" name="cavity" value="{{part.resistance}}" readonly>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="" class="col-form-label-sm">Flauta </label>
+                            <input type="text" class="form-control form-control-sm" id="flute" name="flute"  placeholder="Flauta"  value="{{part.flute}}" readonly>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="" class="col-form-label-sm">Especial</label>
+                            <input type="text"  class="form-control form-control-sm" id="special" name="special" placeholder="Especial" value="{{part.special}}" readonly>
+                            <small class="text-danger">Características como color, status, notas especiales, etc.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Standar pack</label>
+                            <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="std_pack" name="std_pack" value="{{part.std_pack}}" readonly >
+                        </div>
+
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Altura de tarima</label>
+                            <input type="number" step="0.0001" min="0.0001" class="form-control form-control-sm" id="pallet_height" name="pallet_height" value="{{part.pallet_height}}" readonly >
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="pallet_size" class="col-form-label-sm">Medida tarima</label>
+                            <input type="text" class="form-control form-control-sm" id="pallet_size" name="pallet_size" value="{{part.pallet_size}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="pallet_type" class="col-form-label-sm">Tipo de tarima</label>
+                            <input type="text"  class="form-control form-control-sm" id="pallet_type" name="pallet_type" value="{{part.pallet_type}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="pallet_columns" class="col-form-label-sm">Columnas por tarima</label>
+                            <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="pallet_columns" name="pallet_columns" value="{{part.pallet_columns}}" readonly >
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="tied_up" class="col-form-label-sm">Atados</label>
+                            <input type="number" class="form-control form-control-sm"   value="{{part.tied_up}}" readonly>
+                        </div>
+                        {% if part.protection_bell == 0 %}
+                            {% set protection_bell  = 'Sin Campana' %}
+                        {% endif %}
+                        {% if part.protection_bell == 1 %}
+                            {% set protection_bell  = 'Completa' %}
+                        {% endif %}
+                        {% if part.protection_bell == 2 %}
+                            {% set protection_bell  = 'Media' %}
+                        {% endif %}
+                        <div class="form-group col-3">
+                            <label for="protection_bell" class="col-form-label-sm">Proteccion campana</label>
+                            <input type="text" class="form-control form-control-sm" value="{{protection_bell}}" readonly>
+                        </div>
+                        {% if part.movie_plastic == 0 %}
+                            {% set movie_plastic  = 'NO' %}
+                        {% endif %}
+                        {% if part.movie_plastic == 1 %}
+                            {% set movie_plastic  = 'SI' %}
+                        {% endif %}
+                        <div class="form-group col-2">
+                            <label for="movie_plastic" class="col-form-label-sm">Pelicula plastica</label>
+                            <input type="text" class="form-control form-control-sm"  value="{{movie_plastic}}" readonly>
+                        </div>
+                        {% if part.belt == 0 %}
+                            {% set belt  = 'NO' %}
+                        {% endif %}
+                        {% if part.belt == 1 %}
+                            {% set belt  = 'SI' %}
+                        {% endif %}
+                        <div class="form-group col-2">
+                            <label for="belt" class="col-form-label-sm">Sincho</label>
+                            <input type="text" class="form-control form-control-sm"  id="belt" value="{{belt}}" readonly>
+                        </div>
+                         {% if part.tooling == 0 %}
+                        {% set tooling  = 'Daylight' %}
+                        {% endif %}
+                        {% if part.tooling == 1 %}
+                            {% set tooling  = 'Cliente' %}
+                        {% endif %}
+                        <div class="form-group col-3">
+                            <label for="tooling	" class="col-form-label-sm">Herramental</label>
+                            <input type="text" class="form-control form-control-sm"  value="{{tooling}}" id="tooling" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-3">
+                            <label for="speed_first" class="col-form-label-sm">Vel. cotizada 1ros procesos <small class="text-danger">Golpes/hora</small></label>
+                            <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="speed_first" name="speed_first" value="{{part.speed_first}}" readonly  >
+
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="person_first" class="col-form-label-sm">Personal cotizada 1ros procesos</label>
+                            <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="person_first" name="person_first" value="{{part.person_first}}" readonly  >
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="speed_second" class="col-form-label-sm">Vel. cotizada 2dos procesos <small class="text-danger">Pzs*hora</small></label>
+                            <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="speed_second" name="speed_second" value="{{part.speed_second}}" readonly  >
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="person_second" class="col-form-label-sm">Personal cotizada 2dos procesos</label>
+                            <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="person_second" name="person_second" value="{{part.person_second}}" readonly  >
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-9">
+                            <label for="comments" class="col-form-label-sm">Comentarios</label>
+                            <input type="text"  class="form-control form-control-sm" id="comments" name="comments" value="{{part.comments}}" readonly  >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% if part.type == 1 %}
+    <div class="row">
+        <div class="card-body col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="client_id" class="col-form-label-sm">Cliente</label>
+                            <input type="text" class="form-control form-control-sm" name="client" value="{{part.client}}"  readonly>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                            <input type="text" class="form-control form-control-sm" id="number_part" name="number_part" value="{{part.number_part}}"  readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Razon social</label>
+                            <input type="text" class="form-control form-control-sm" value="{{part.client_type}}"  readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="cost_mp" class="col-form-label-sm">Precio</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="cost_mp" name="cost_mp"  value="{{part.cost_mp}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volume" name="volume"  value="{{part.volume}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen Mensual</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volumen_mounth" name="volumen_mounth"  value="{{part.volumen_mounth}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Estilo</label>
+                            <input type="text" class="form-control form-control-sm" id="style" name="style"  value="{{part.style}}" readonly>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="date_promise" class="col-form-label-sm">Fecha promesa</label>
+                            <input type="date" class="form-control form-control-sm" id="date_promise" name="date_promise"  value="{{part.date_promise}}" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_length" name="Internal_measures_length" value="{{part.Internal_measures_length}}" readonly  >
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_width" name="Internal_measures_width" value="{{part.Internal_measures_width}}" readonly >
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_high" name="Internal_measures_high" value="{{part.Internal_measures_high}}" readonly  >
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="description" class="col-form-label-sm">Descripcion</label>
+                            <input type="text"  class="form-control form-control-sm" id="description" name="description" value="{{part.description}}" readonly  >
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="comments" class="col-form-label-sm">Comentarios</label>
+                            <input type="text"  class="form-control form-control-sm" id="comments" name="comments" value="{{part.comments}}" readonly  >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% if part.type == 2 %}
+    <div class="row">
+        <div class="card-body col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="client_id" class="col-form-label-sm">Cliente</label>
+                            <input type="text" class="form-control form-control-sm" name="client" value="{{part.client}}"  readonly>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                            <input type="text" class="form-control form-control-sm" id="number_part" name="number_part" value="{{part.number_part}}"  readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Razon social</label>
+                            <input type="text" class="form-control form-control-sm" value="{{part.client_type}}"  readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="cost_mp" class="col-form-label-sm">Precio</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="cost_mp" name="cost_mp"  value="{{part.cost_mp}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volume" name="volume"  value="{{part.volume}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen Mensual</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volumen_mounth" name="volumen_mounth"  value="{{part.volumen_mounth}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Estilo</label>
+                            <input type="text" class="form-control form-control-sm" id="style" name="style"  value="{{part.style}}" readonly>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Standar pack</label>
+                            <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="std_pack" name="std_pack" value="{{part.std_pack}}" readonly >
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="date_promise" class="col-form-label-sm">Fecha promesa</label>
+                            <input type="date" class="form-control form-control-sm" id="date_promise" name="date_promise"  value="{{part.date_promise}}" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="comments" class="col-form-label-sm">Comentarios</label>
+                            <input type="text"  class="form-control form-control-sm" id="comments" name="comments" value="{{part.comments}}" readonly  >
+                        </div>
+                    </div>
+                    <div>
+                        {% for element in elements %}
+                            {% if element.type == 3 %}
+                                <div class="row">
+                                    <div class="card-body col-12">
+                                        <div class="card shadow">
+                                            <div class="card-body" style=" border:4px solid #0cff0cb9 !important; margin-bottom: 10px; border-radius: 1rem;" >
+                                                <div class="form-row">
+                                                    <div class="form-group col-3">
+                                                        <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                                                        <input type="text" class="form-control form-control-sm" id="number_part" name="number_part" value="{{element.number_part}}"  readonly>
+                                                    </div>
+                                                    <div class="form-group col-2">
+                                                        <label for="" class="col-form-label-sm">Estilo</label>
+                                                        <input type="text" class="form-control form-control-sm" id="style" name="style"  value="{{element.style}}" readonly>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-group col-4">
+                                                        <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                                                        <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_length" name="Internal_measures_length" value="{{element.Internal_measures_length}}" readonly  >
+                                                    </div>
+                                                    <div class="form-group col-4">
+                                                        <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                                                        <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_width" name="Internal_measures_width" value="{{element.Internal_measures_width}}" readonly >
+                                                    </div>
+                                                    <div class="form-group col-4">
+                                                        <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                                                        <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_high" name="Internal_measures_high" value="{{element.Internal_measures_high}}" readonly  >
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-group col-2">
+                                                        <label for="assemble" class="col-form-label-sm">Ensamble</label>
+                                                        <input type="text" min="0" step="0.0001" class="form-control form-control-sm"  value="{{element.assemble}}" readonly  >
+                                                    </div>
+                                                    <div class="form-group col-1">
+                                                        <label for="print" class="col-form-label-sm">Impresión</label>
+                                                        <input type="text" class="form-control form-control-sm"  value="{{element.print_state}}" readonly>
+                                                    </div>
+                                                    <div class="form-group col-2">
+                                                        <label for="" class="col-form-label-sm">Tinta</label>
+                                                        <input type="text" class="form-control form-control-sm" id="ink" value="{{element.ink}}"  readonly>
+                                                    </div>
+                                                    <div class="form-group col-2">
+                                                        <label for="" class="col-form-label-sm">Cavidades</label>
+                                                        <input type="text" class="form-control form-control-sm" id="cavity" name="cavity"value="{{element.cavity}}" readonly>
+                                                    </div>
+                                                    <div class="form-group col-5">
+                                                        <label for="route" class="col-form-label-sm">Ruta</label>
+                                                        <input type="text"  class="form-control form-control-sm" id="route" name="route" value="{{element.route}}" readonly >
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-group col-3">
+                                                        <label for="" class="col-form-label-sm">Resistencia </label>
+                                                        <input type="text" class="form-control form-control-sm" id="cavity" name="cavity" value="{{element.resistance}}" readonly>
+                                                    </div>
+                                                    <div class="form-group col-3">
+                                                        <label for="" class="col-form-label-sm">Flauta </label>
+                                                        <input type="text" class="form-control form-control-sm" id="flute" name="flute"  placeholder="Flauta"  value="{{element.flute}}" readonly>
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <label for="" class="col-form-label-sm">Especial</label>
+                                                        <input type="text"  class="form-control form-control-sm" id="special" name="special" placeholder="Especial" value="{{element.special}}" readonly>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-row">
+                                                    <div class="form-group col-3">
+                                                        <label for="tooling	" class="col-form-label-sm">Herramental</label>
+                                                        <input type="text" class="form-control form-control-sm"  value="{{tooling}}" id="tooling" readonly>
+                                                    </div>
+                                                    <div class="form-group col-9">
+                                                        <label for="comments" class="col-form-label-sm">Comentarios</label>
+                                                        <input type="text"  class="form-control form-control-sm" id="comments" name="comments" value="{{element.comments}}" readonly  >
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if element.type == 4 %}
+                                <div class="row">
+                                    <div class="card-body col-12">
+                                        <div class="card shadow">
+                                            <div class="card-body" style=" border:4px solid #fbff0cb9 !important; margin-bottom: 10px; border-radius: 1rem;" >
+                                                <div class="form-row">
+                                                    <div class="form-group col-3">
+                                                        <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                                                        <input type="text" class="form-control form-control-sm" id="number_part" name="number_part" value="{{element.number_part}}"  readonly>
+                                                    </div>
+                                                    <div class="form-group col-2">
+                                                        <label for="" class="col-form-label-sm">Estilo</label>
+                                                        <input type="text" class="form-control form-control-sm" id="style" name="style"  value="{{element.style}}" readonly>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-group col-4">
+                                                        <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                                                        <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_length" name="Internal_measures_length" value="{{element.Internal_measures_length}}" readonly  >
+                                                    </div>
+                                                    <div class="form-group col-4">
+                                                        <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                                                        <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_width" name="Internal_measures_width" value="{{element.Internal_measures_width}}" readonly >
+                                                    </div>
+                                                    <div class="form-group col-4">
+                                                        <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                                                        <input type="number" min="0" step="0.0001" class="form-control form-control-sm" id="Internal_measures_high" name="Internal_measures_high" value="{{element.Internal_measures_high}}" readonly  >
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-group col-6">
+                                                        <label for="description" class="col-form-label-sm">Descripcion</label>
+                                                        <input type="text"  class="form-control form-control-sm" id="description" name="description" value="{{element.description}}" readonly  >
+                                                    </div>
+                                                    <div class="form-group col-6">
+                                                        <label for="comments" class="col-form-label-sm">Comentarios</label>
+                                                        <input type="text"  class="form-control form-control-sm" id="comments" name="comments" value="{{element.comments}}" readonly  >
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<script>
+
+    var data = {{ changes | json_encode()|raw }};
+    data.forEach(function(change){
+        var field = change.field
+        var campo = document.getElementById(field);
+        //campo.classList.add('bg-warning');
+        campo.style.background = 'rgb(255,255,153)';
+    })
+
+</script>
+

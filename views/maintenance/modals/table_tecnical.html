@@ -1,0 +1,69 @@
+<div class="col-12" style="margin: 20px;">
+    <div class="header" style="margin-bottom: 15px;">
+        <h5>{{name}}  <a style="color:#007bff;"><i class="nav-icon fas fa-print "  onclick="imprimirTabla({{id_tecnical}})" ></i></a></h5>
+    </div>
+    <table class="table-hover table-sm  w-100 table-striped cell-border border-left-dark" id="{{id_tecnical}}" >
+        <thead>
+            <tr>
+                <th>Prio</th>
+                <th>Descripcion</th>
+                <th>Comentarios</th>
+                <th>Acciones</th>
+                <th>Status</th>
+                <th>Creacion</th>
+                <th>Transcurrido</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+                {% if order.upload_img_before is null  and order.upload_img_old is null %}
+                    {% set html_before = '' %}
+                {% else %}
+                    {% set html_before %}
+                        <a  style="color:green;" href="javascript:void(0);" onclick="ShowImgRepBefore({{order.id }} )"><i class="text-center fas fa-file-image"></i></a>
+                    {% endset %}
+                {% endif %}
+
+                {% if order.upload_img_after is null %}
+                        {% set html_after = '' %}
+                {% else %}
+                    {% set html_after %}
+                        <a  style="color:green;" href="javascript:void(0);" onclick="ShowImgRepAfter({{order.id }} )"><i class="text-center fas fa-file-image"></i></a>
+                    {% endset %}
+                {% endif %}
+                <tr >
+                    <td style="width: 5%;">{{ order.priority }}</td>
+                    <td class="col-3 ">{{ order.description}}  {{html_before}}</td>
+                    <td class="col-2">{{ order.comment}} </td>
+                    <td class="col-3">{{ order.corrective_actions}} {{html_after}}</td>
+                    <td class=" {{ (order.status == 3)  ? 'attent_order' : '' }} col-1">{{ order.status_name}} </td>
+                    <td class="col-1">{{ order.date_added}} </td>
+                    <td class="col-1" style="color:red">{{( order.time_out is null )  ? order.time_lapset    : order.time_out    }} </td>
+                    <td class="col-1">
+                        <div class="btn-group dropleft">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">Opciones</button>
+                            <div class="dropdown-menu">
+                             {% if '9' in PRIVILEGES %}
+                                <a class="dropdown-item-text" href="javascript:void(0);" onclick="PictureRepBefore( {{order.id }} )"><i class="text-center fas fa-camera" style="min-width: 20px"></i>Foto Desc</a>
+                            {% endif %}
+                            {% if '10' in PRIVILEGES or dss_user.id == order.asigned_id %}
+                                <a class="dropdown-item-text" href="javascript:void(0);" onclick="CommentRep( {{order.id}})"><i class="text-center fas fa-comments" style="min-width:20px"></i> Comentario</a>
+                                <a class="dropdown-item-text" href="javascript:void(0);" onclick="AttendOrder({{order.id }})"><i class="text-center fas fa-tools" style="min-width: 20px"></i> Atender</a>
+                                <a class="dropdown-item-text" href="javascript:void(0);" onclick="PictureRepAfter({{order.id }})"><i class="text-center fas fa-camera" style="min-width: 20px"></i>Foto Atendido</a>
+                            {% endif %}
+                            {% if '9' in PRIVILEGES %}
+                                {% if  order.corrective_actions != '' %}
+                                    <a class="dropdown-item-text" href="javascript:void(0);" onclick="RefuseOrderTecnical({{order.id }} )"><i class="text-center far fa-times-circle" style="min-width: 20px"></i> Rechazar</a>
+                                    <a class="dropdown-item-text" href="javascript:void(0);" onclick="CloseOrderTecnical( {{order.id }} )"><i class="text-center far fa-times-circle" style="min-width: 20px"></i> Cerrar</a>
+                                {% endif %}
+                            {% endif %}
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+

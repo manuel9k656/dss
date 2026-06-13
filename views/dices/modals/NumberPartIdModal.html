@@ -1,0 +1,53 @@
+<form action="{{APP_NAME ~ CONTROLLER}}update_npdos" method="post">
+    <div class="card">
+        <div class="card-body" id="card_body_dos">
+            {% for dice_relation in dice_relations %}
+                <div class="form-row">
+                    <li class="list-group-item " style="padding: 0px;"  >
+                        <div class="alert alert-dismissible fade show" style="padding-right: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">
+                            <div class="form-group row">
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span aria-hidden="true">&times;</span></button>
+                            </div>
+                            <div class="form-row col" style="padding: 10px;">
+                                <div class="col">
+                                    <input type="number" class="form-control" max="1000000"   step="1" name="number_part_id[]" value="{{dice_relation.number_part_id}}">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+     <div class="modal-footer">
+        <input type="text" value="{{id}}" name="id" id="id" hidden>
+        <a class="btn btn-success" id="add_np_dos">Agregar</a>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+<script>
+    var button_np_dos = document.getElementById("add_np_dos");
+    var card_body_dos = document.getElementById("card_body_dos");
+
+
+    button_np_dos.addEventListener("click",function(){
+        var input_npdos =  '<div class="form-row">'+
+                                '<li class="list-group-item " style="padding: 0px;"  >'+
+                                    '<div class="alert alert-dismissible fade show" style="padding-right: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">'+
+                                        '<div class="form-group row">'+
+                                            '<button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span aria-hidden="true">&times;</span></button>'+
+                                        '</div>'+
+                                        '<div class="form-row" style="padding: 10px;">'+
+                                            '<div class="col">'+
+                                                '<input type="number" class="form-control"  max="1000000"   step="1"  name="number_part_id[]">'+
+                                            '</div>'+
+                                    '</div>'+
+                                '</li>'+
+                            '</div>';
+        $(card_body_dos).append(input_npdos);
+    });
+
+
+</script>

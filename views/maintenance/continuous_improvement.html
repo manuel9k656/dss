@@ -1,0 +1,357 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Mejora Continua{% endblock %}
+
+{% block content_title %}Mejora Continua{% endblock %}
+{% block cont %}Mantenimiento{% endblock %}
+{% block subcon %}Mejora{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<style>
+    .selected{
+        background-color:#007bff;
+    }
+    .close_order {
+        background-color: rgba(69, 204, 76, 0.384);
+    }
+    .attent_order{
+        background-color: #2cfc3d50 !important;
+    }
+
+    @media print {
+        /* Cambiar la orientación de la página a horizontal */
+        @page {
+            size: landscape;
+        }
+        /* Resto de tus estilos de impresión */
+        table {
+            font-size: 10px;
+        }
+    }
+</style>
+
+<div class="container" style="margin-bottom: 20px; margin-left: 0px;">
+    <div class="form-row">
+    {% if '15' in PRIVILEGES %}
+        <a data-toggle="modal" data-target="#NewOrderModal" class="btn btn-primary mt-2" style="color:white">Generar orden</a>
+        <a data-toggle="modal" data-target="#priorityModal" class="btn btn-secondary mt-2" style="color:white;margin-left:10px"><i class="fas fa-sort-amount-down-alt"></i> Prioridad</a>
+    {% endif %}
+    </div>
+</div>
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_order-tab" data-toggle="tab" href="#open_order" role="tab" aria-controls="open_order-tab" aria-selected="true">Abiertas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="finish_order-tab" data-toggle="tab" href="#finish_order" role="tab" aria-controls="finish_order-tab" aria-selected="false">Finalizadas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_order" role="tabpanel" aria-labelledby="open_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body form-row" id="body_maintenance">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="finish_order" role="tabpanel" aria-labelledby="finish_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body" id="body_maintenance_finish">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="priorityModal" tabindex="-1" role="dialog" aria-labelledby="priorityModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="priorityModalLabel">Prioridad</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="priorityModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="NewOrderModal" tabindex="-1" role="dialog" aria-labelledby="NewOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="NewOrderModalLabel">Nueva orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="NewOrderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="CommentRepModal" tabindex="-1" role="dialog" aria-labelledby="CommentRepModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="CommentRepModalLabel">Agregar comentario</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div id="CommentRepModalContent">
+				<div class="d-flex justify-content-center my-5">
+					<div class="spinner-border text-success" role="status">
+						<span class="sr-only">Loading...</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="AttendOrderModal" tabindex="-1" role="dialog" aria-labelledby="AttendOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AttendOrderModalLabel">Atender Orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AttendOrderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="PictureRepModal" tabindex="-1" role="dialog" aria-labelledby="PictureRepModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PictureRepModalLabel">Agregar Fotografia</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="PictureRepModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="ShowImgRepModal" tabindex="-1" role="dialog" aria-labelledby="ShowImgRepModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="ShowImgRepModalLabel">Mostrar foto</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="ShowImgRepModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="PictureRepAfterModal" tabindex="-1" role="dialog" aria-labelledby="PictureRepAfterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PictureRepAfterModalLabel">Fotogracia Reparacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="PictureRepAfterModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="PictureRepBeforeModal" tabindex="-1" role="dialog" aria-labelledby="PictureRepBeforeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PictureRepBeforeModalLabel">Fotografia Descripcion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="PictureRepBeforeModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block myjs %}
+
+<script>
+
+    function imprimirTabla(tablaId) {
+        var tabla = document.getElementById(tablaId);
+        // Clonar la tabla y eliminar la última columna (td) de cada fila
+        var tablaParaImprimir = tabla.cloneNode(true);
+        var filas = tablaParaImprimir.getElementsByTagName('tr');
+        for (var i = 0; i < filas.length; i++) {
+            var fila = filas[i];
+            var ultimaColumna = fila.lastElementChild;
+            if (ultimaColumna) {
+                fila.removeChild(ultimaColumna);
+            }
+        }
+        var ventanaImpresion = window.open('', '');
+        ventanaImpresion.document.open();
+        ventanaImpresion.document.write('<html><head><title>Tabla de impresión</title>');
+        ventanaImpresion.document.write('<style>@media print { @page {size: vertical;} body { visibility: hidden; } .print-table { visibility: visible; }  table {font-size: 15px;} }</style>');
+        ventanaImpresion.document.write('</head><body>');
+        ventanaImpresion.document.write('<div class="print-table">');
+        ventanaImpresion.document.write(tablaParaImprimir.outerHTML);
+        ventanaImpresion.document.write('</div>');
+        ventanaImpresion.document.write('</body></html>');
+        ventanaImpresion.document.close();
+        ventanaImpresion.print();
+        ventanaImpresion.close();
+    }
+
+    const body_maintenance = document.getElementById('body_maintenance');
+    const body_maintenance_finish = document.getElementById('body_maintenance_finish');
+    var table = '';
+
+    async function table_tecnical(element){
+        var row_line='';
+        var tbody ='';
+        try {
+            var response = await fetch('/dss/maintenance/table_tecnical', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+                body: `id=${element.asigned_id}&name=${element.name}&last_name=${element.last_name}`
+            });
+            // var content = await response.json();
+            var content = await response.text();
+
+            body_maintenance.innerHTML+=content;
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    async function total_tecnicals(){
+        try {
+            var response = await fetch('/dss/maintenance/total_tecnicals', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+            });
+            var content = await response.json();
+            for (const key in content) {
+                if (content.hasOwnProperty.call(content, key)) {
+                    const element = content[key];
+                    await table_tecnical(element);
+                }
+            }
+        } catch (error) {
+            console.error(error);
+        }
+
+    }
+
+    ////////////////////////////////////////////////////finish/////////////////////
+    async function table_tecnical_finish(element){
+        var row_line='';
+        var tbody ='';
+        try {
+            var response = await fetch('/dss/maintenance/table_tecnical_finish', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+                body: `id=${element.asigned_id}&name=${element.name}&last_name=${element.last_name}`
+            });
+            // var content = await response.json();
+            var content = await response.text();
+
+            body_maintenance_finish.innerHTML+=content;
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    async function total_tecnicals_finish(){
+        console.log('finish');
+        try {
+            var response = await fetch('/dss/maintenance/total_tecnicals_finish', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+            });
+            var content = await response.json();
+            for (const key in content) {
+                if (content.hasOwnProperty.call(content, key)) {
+                    const element = content[key];
+                    await table_tecnical_finish(element);
+                }
+            }
+        } catch (error) {
+            console.error(error);
+        }
+
+    }
+
+    total_tecnicals();
+    total_tecnicals_finish();
+
+
+
+
+
+</script>
+<script src="{{ JS }}maintenance.js"></script>
+
+
+
+
+{% endblock %}

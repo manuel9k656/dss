@@ -1,0 +1,166 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Proveedores{% endblock %}
+
+{% block content_title %}Proveedores{% endblock %}
+{% block cont %}Proveedores{% endblock %}
+{% block subcon %}{% endblock %}
+
+{% block header %}{% endblock %}
+{% block content %}
+<nav>
+    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+      <a class="nav-link active" id="active_prividers-tab" data-toggle="tab" href="#active_prividers" role="tab" aria-controls="active_prividers" aria-selected="true">Activos</a>
+      <a class="nav-link" id="inactive_prividers-tab" data-toggle="tab" href="#inactive_prividers" role="tab" aria-controls="inactive_prividers" aria-selected="false">Inactivos</a>
+    </div>
+  </nav>
+  <div class="tab-content" id="nav-tabContent">
+    <div class="tab-pane fade show active" id="active_prividers" role="tabpanel" aria-labelledby="active_prividers-tab">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="active_providers_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="active_providers_table" data-add="{{ '42' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Compañia</th>
+                                        <th>Teléfono 1</th>
+                                        <th>Teléfono 2</th>
+                                        <th>Contacto 1</th>
+                                        <th>Contacto 2</th>
+                                        <th>Email 1</th>
+                                        <th>Email 2</th>
+                                        <th>Razón social</th>
+                                        <th>Dirección</th>
+                                        <th>Código postal</th>
+                                        <th>Ciudad</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Compañia</th>
+                                        <th>Teléfono 1</th>
+                                        <th>Teléfono 2</th>
+                                        <th>Contacto 1</th>
+                                        <th>Contacto 2</th>
+                                        <th>Email 1</th>
+                                        <th>Email 2</th>
+                                        <th>Razón social</th>
+                                        <th>Dirección</th>
+                                        <th>Código postal</th>
+                                        <th>Ciudad</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="inactive_prividers" role="tabpanel" aria-labelledby="inactive_prividers-tab">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="inactive_providers_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="inactive_providers_table" data-add="{{ '42' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Compañia</th>
+                                        <th>Teléfono 1</th>
+                                        <th>Teléfono 2</th>
+                                        <th>Contacto 1</th>
+                                        <th>Contacto 2</th>
+                                        <th>Email 1</th>
+                                        <th>Email 2</th>
+                                        <th>Razón social</th>
+                                        <th>Dirección</th>
+                                        <th>Código postal</th>
+                                        <th>Ciudad</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Compañia</th>
+                                        <th>Teléfono 1</th>
+                                        <th>Teléfono 2</th>
+                                        <th>Contacto 1</th>
+                                        <th>Contacto 2</th>
+                                        <th>Email 1</th>
+                                        <th>Email 2</th>
+                                        <th>Razón social</th>
+                                        <th>Dirección</th>
+                                        <th>Código postal</th>
+                                        <th>Ciudad</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="addProviderModal" tabindex="-1" role="dialog" aria-labelledby="addProviderModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addProviderModalLabel">Agregar proveedor</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addProviderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="editProviderModal" tabindex="-1" role="dialog" aria-labelledby="editProviderModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editProviderModalLabel">Editar proveedor</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="editProviderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}purchase.js"></script>
+{% endblock %}

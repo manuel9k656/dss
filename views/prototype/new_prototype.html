@@ -1,0 +1,182 @@
+{% extends "views/layouts/base.html" %}
+
+{% block title %}Diseño - Crear Muestra{% endblock %}
+{% block head %}
+
+{% endblock %}
+{% block content_title %}Crear Muestra{% endblock %}
+{% block controller %}Diseño{% endblock %}
+{% block page %}Muestra{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+<div class="row">
+    <div class="card-body col-9">
+        <form id="form_new_prototype">
+            <div class="card shadow">
+                <div class="card-body ">
+
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="client_id" class="col-form-label-sm">Cliente</label>
+                            <input type="text" class="form-control form-control-sm " id="client" name="client"  required>
+
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                            <input type="text" class="form-control form-control-sm " id="number_part" name="number_part"  required>
+                        </div>
+
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volume" name="volume" required>
+                        </div>
+                         <div class="form-group col-2">
+                            <label for="date_promise" class="col-form-label-sm">Fecha promesa</label>
+                            <input type="date" class="form-control form-control-sm " id="date_promise" name="date_promise"  required>
+                        </div>
+                    </div>
+
+                    <label for="cost_mp" class="col-form-label-sm">Medidas Internas</label>
+                    <div class="form-row">
+
+                        <div class="form-group col-2">
+                            <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_length" name="Internal_measures_length"  placeholder="Largo" >
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_width" name="Internal_measures_width"  placeholder="Ancho" >
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_high" name="Internal_measures_high"  placeholder="Alto" >
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="assemble" class="col-form-label-sm">Ensamble</label>
+                            <select class="form-control form-control-sm selectpicker border" id="assemble" name="assemble" data-live-search="true" title="Seleccione" >
+                                <option value="Armado"> Armado </option>
+                                <option value="Pegado"> Pegado </option>
+                                <option value="Flat"> Flat </option>
+                                <option value="Grapado"> Grapado </option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <label for="" class="col-form-label-sm">Material</label>
+                    <div class="form-row">
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Resistencia</label>
+                            <select class="form-control form-control-sm selectpicker border" id="resistance" name="resistance" data-live-search="true" title="Resistencia" required >
+                                <option value="0"> 0 </option>
+                                <option value="26"> 26 </option>
+                                <option value="29"> 29 </option>
+                                <option value="32"> 32 </option>
+                                <option value="40"> 40 </option>
+                                <option value="42"> 42 </option>
+                                <option value="44"> 44 </option>
+                                <option value="48"> 48 </option>
+                                <option value="51"> 51 </option>
+                                <option value="61"> 61 </option>
+                                <option value="71"> 71 </option>
+                                <option value="125"> 125 </option>
+                                <option value="150"> 150 </option>
+                                <option value="175"> 175 </option>
+                                <option value="200"> 200 </option>
+                                <option value="250"> 250 </option>
+                                <option value="275"> 275 </option>
+                                <option value="350"> 350 </option>
+                                <option value="400"> 400 </option>
+                                <option value="450"> 450 </option>
+                                <option value="500"> 500 </option>
+                            </select>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Flauta </label>
+                            <input type="text" class="form-control form-control-sm" id="flute" name="flute"  placeholder="Flauta" required>
+                        </div>
+                        <div class="form-group col-2">
+                            <label for="" class="col-form-label-sm">Especial</label>
+                            <input type="text"  class="form-control form-control-sm" id="special" name="special" placeholder="Especial" >
+                            <small class="text-danger">Características como color, status, notas especiales, etc.</small>
+                        </div>
+                    </div>
+
+                     <div class="form-row">
+                        <div class="form-group col-9">
+                            <label for="comments" class="col-form-label-sm">Comentarios</label>
+                            <textarea type="text"  class="form-control form-control-sm" id="comments" name="comments"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-body">
+                        <div >
+                            <div class="file-loading"><input id="input-b1" name="image" type="file" class="file" data-browse-on-zone-click="true" accept=".jpg, .pdf, .jpeg, .ARD"></div>
+                        </div>
+                    </div>
+
+
+                   
+                    <button type="submit" class="btn btn-primary mt-2">Guardar nueva parte</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+{% block myjs %}
+<script src="{{JS}}fileinput/fileinput.js"></script>
+
+<script>
+    $("#input-id").fileinput();
+ 
+// with plugin options
+$("#input-id").fileinput(
+    {'showUpload':false,
+    'previewFileType':'any'}
+    );
+</script>
+<script src="{{ JS }}dices.js"></script>
+<script>
+    $('.selectpicker').selectpicker({
+        liveSearch: true
+    });
+
+    var form_new_prototype = document.getElementById('form_new_prototype');
+    form_new_prototype.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_new_prototype);
+        fetch('/dss/prototype/new_prototype', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+            if (data === 0) {
+                window.location.href = '/dss/prototype/prototypes/ok_save';
+              }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    });
+</script>
+{% if result == 'no-save' %}
+<script>
+    alertify.myAlert(
+        `<div class="container text-center text-danger">
+            <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+            <h4 class="mt-2">¡Error!</h4>
+        </div>
+        <div class="text-dark">
+            <p class="text-center">La parte no pudo ser creada. Intente llenar todos los campos del formulario. Sí el error persiste comuníquelo al departamento de sistemas.</p>
+        </div>`
+    );
+</script>
+
+
+{% endif %}
+{% endblock %}

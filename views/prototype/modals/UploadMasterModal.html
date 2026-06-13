@@ -1,0 +1,26 @@
+<form action="{{APP_NAME ~ CONTROLLER}}upload_master" method="post" enctype="multipart/form-data">
+    <div class="modal-body">
+            <div >
+                <div class="file-loading"><input id="input-b1" name="image" type="file" class="file" data-browse-on-zone-click="true"></div>
+            </div>
+            <small class="text-danger">Imagen obligatoria</small>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ id }}">
+        <input type="hidden" name="manager" value="{{ manager }}">
+        <button type="submit" class="btn btn-primary">Cargar Imagen</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+<script src="{{JS}}fileinput/fileinput.js"></script>
+
+<script>
+    $("#input-id").fileinput();
+ 
+// with plugin options
+$("#input-id").fileinput(
+    {'showUpload':false,
+    'previewFileType':'any'}
+    );
+</script>

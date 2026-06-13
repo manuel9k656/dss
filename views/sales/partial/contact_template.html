@@ -1,0 +1,31 @@
+<div class="form-row contact-row"  id="{{contactFieldId}}">
+    <input type="text" id="contact_id_{{contactFieldId}}" data-contact-id hidden value="0">
+
+    <div class="form-group col-md-2">
+        <label for="first_name_{{contactFieldId}}">Nombre</label>
+        <input type="text" class="form-control form-control-sm" id="first_name_{{contactFieldId}}" data-first-name required>
+    </div>
+    <div class="form-group col-md-2">
+        <label for="last_name_{{contactFieldId}}">Apellido</label>
+        <input type="text" class="form-control form-control-sm" id="last_name_{{contactFieldId}}" data-last-name >
+    </div>
+    <div class="form-group col-md-2">
+        <label for="email_{{contactFieldId}}">Correo electrónico</label>
+        <input type="email" class="form-control form-control-sm" id="email_{{contactFieldId}}" data-email >
+    </div>
+    <div class="form-group col-md-2">
+        <label for="phone_{{contactFieldId}}">Teléfono</label>
+        <input type="text" class="form-control form-control-sm" id="phone_{{contactFieldId}}" data-phone >
+    </div>
+    <div class="form-group col-md-2">
+        <label for="position_{{contactFieldId}}">Posición</label>
+        <input type="text" class="form-control form-control-sm" id="position_{{contactFieldId}}" data-position >
+    </div>
+    <div class="form-group col-md-2">
+        <label for="notes_{{contactFieldId}}">Notas</label>
+        <input type="text" class="form-control form-control-sm" id="notes_{{contactFieldId}}" data-notes>
+    </div>
+    <div class="form-group col-md-1">
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeContactField('{{contactFieldId}}')">Eliminar</button>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+{% if task.status == 2 %}
+<li class="list-group-item bg-warning" style="padding-left: 0px; padding-top: 0px;padding-bottom: 0px;"  >
+    <div class="alertify  fade show" style="padding-right: 10px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">
+        <div class="form-group row">
+        </div>
+        <div class="form-group row">
+            <div class="col-5">
+                {% if description != null %}
+                <input type="text"  class="form-control form-control-sm"  value="{{description}}" required readonly>
+                {% else %}
+                <input type="text"  class="form-control form-control-sm"  required>
+                {% endif %}
+            </div>
+
+            <div class="col-3">
+                <select class="form-control custom-select form-control-sm  border show-tick select2" data-size="5" data-live-search="true"  title="Seleccione" readonly  >
+                    {% for departament in departments %}
+                    <option value="{{departament.id}}" {{departament.id == department_asignament ? 'selected': ''}}>{{departament.department_name}} </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-3">
+                <select class="form-control custom-select form-control-sm  border show-tick select2" data-size="5" data-live-search="true" title="Seleccione" readonly >
+                    {% for user in users %}
+                    <option value="{{user.id}}" {{user.id == asignament_users ? 'selected': ''}}>{{user.name}}  {{user.last_name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+</li>
+{% endif %}
+
+
+{% if task.status == 0 or task.status == null or task.status == 1  %}
+<li class="list-group-item " style="padding-left: 0px; padding-top: 0px;padding-bottom: 0px;"  >
+    <div class="alert alert-dismissible fade show" style="padding-right: 10px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">
+        <div class="form-group row">
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="form-group row">
+            <div class="col-5">
+                {% if description != null %}
+                <input type="text"  class="form-control form-control-sm" name="description[]"  value="{{description}}" required>
+                {% else %}
+                <input type="text"  class="form-control form-control-sm" name="description[]"  required>
+                {% endif %}
+            </div>
+
+            <div class="col-3">
+                <select class="form-control custom-select form-control-sm  border show-tick select2" data-size="5" data-live-search="true"   name="department_asignament[]" title="Seleccione"  >
+                    {% for departament in departments %}
+                    <option value="{{departament.id}}" {{departament.id == department_asignament ? 'selected': ''}}>{{departament.department_name}} </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-3">
+                <select class="form-control custom-select form-control-sm  border show-tick select2" data-size="5" data-live-search="true"   name="asignament_users[]" title="Seleccione"  >
+                    {% for user in users %}
+                    <option value="{{user.id}}" {{user.id == asignament_users ? 'selected': ''}}>{{user.name}}  {{user.last_name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+</li>
+{% endif %}
+
+<script>
+    $(document).ready(function() {
+        $('.select2').select2();
+    });
+
+
+</script>
+

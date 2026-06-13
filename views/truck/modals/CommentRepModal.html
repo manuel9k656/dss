@@ -1,0 +1,24 @@
+<form action="{{ APP_NAME ~ CONTROLLER}}comment_rep" method="post" >
+    <div class="modal-body">
+        <div class="form-group row">
+            <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Responsable:</label>
+            <div class="col-sm-9">
+                <input class="form-control form-control-sm d-none " readonly="readonly" value=""><a class="text-capitalize"> {{dss_user.name }} {{dss_user.last_name}}</a>
+                </input>
+            </div>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="comments_rep" class="form-label">Comentarios</label>
+            <input class="form-control" id="comments_rep" name="comments_rep"  rows="3" value="{{order.comments_rep}}"></textarea>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ order.id }}">
+            <div class="modal-footer-center">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            </div>
+    </div>
+</form>

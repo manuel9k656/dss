@@ -1,0 +1,619 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Ventas - Cotizaciones{% endblock %}
+{% block head %}
+{{ parent() }}
+{% endblock %}
+{% block content_title %}Cotizaciones{% endblock %}
+{% block controller %}Ventas{% endblock %}
+{% block page %}Cotizaciones{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+<style>
+    .part{
+        background: #32cd3285;
+    }
+    .comodity{
+        background: #fbff0c85;
+    }
+    .set{
+        background: #00f1e580;
+    }
+    .tooling{
+        background-color: rgba(205, 134, 63, 0.582);
+    }
+</style>
+
+<div class="row">
+    <div class="col-12">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow border-left-info">
+                    <div class="card-body">
+                        <div class="card-body">
+                            <form action="{{APP_NAME ~ CONTROLLER}}quotation_filtered" method="post" onsubmit="return checkSubmit();">
+                                <div class="row">
+                                    <div class="col-2">
+                                        <label class="col-form-label-sm" for="">Desde: </label>
+                                        <input type="date" value="{{ (from != false) ? from : 'now'|date('Y-m-d') }}" class="form-control form-control-sm" name="from" required>
+                                        <small class="text-danger">Campo obligatorio.</small>
+                                    </div>
+                                    <div class="col-2">
+                                        <label class="col-form-label-sm" for="">Hasta: </label>
+                                        <input type="date" class="form-control form-control-sm" value="{{ (until != false) ? until : 'now'|date('Y-m-d') }}" name="until" required>
+                                        <small class="text-danger">Campo obligatorio.</small>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-5 col-xl-4 w-100" style="padding-top: 37px">
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <button type="submit" class="btn btn-sm btn-primary" style="width: 100%; margin-top: auto;">Generar Reporte</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <a href="{{APP_NAME ~ CONTROLLER}}quotation_filtered" class="btn btn-sm btn-danger" style="width: 100%"> Quitar filtros</a>
+                                            </div>
+                                            <div class="col-4">
+                                                <a href="{{APP_NAME ~ CONTROLLER}}add_quote" class="btn btn-sm btn-primary" style="width: 100%"><i class="fas fa-plus"></i> Agregar Cotizacion</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if not from is defined %}
+
+        <div class="form-row justify-content-end">
+            <div class="form-inline" style="border: 1px; margin-right: 10px; padding: 0px;">
+                <span style="margin-right: 15px; " class="font-weight-bold">Infografia: </span>
+                <div class="badge badge-primary text-wrap" style="width: 6rem;margin-right: 15px">Set</div>
+                <div class="badge badge-success text-wrap" style="width: 6rem;margin-right: 15px">Parte</div>
+                <div class="badge badge-warning text-wrap" style="width: 6rem;margin-right: 15px">Comodity</div>
+                <div class="badge tooling text-wrap" style="width: 6rem;margin-right: 15px">Tooling</div>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="process-tab" data-toggle="tab" href="#process" role="tab" aria-controls="process-tab" aria-selected="true">En Proceso</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="win-tab" data-toggle="tab" href="#win" role="tab" aria-controls="win-tab" aria-selected="true">Ganadas</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="lost-tab" data-toggle="tab" href="#lost" role="tab" aria-controls="lost-tab" aria-selected="true">Perdidas</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="nulled-tab" data-toggle="tab" href="#nulled" role="tab" aria-controls="nulled-tab" aria-selected="true">Anuladas</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="process" role="tabpanel" aria-labelledby="process">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_table" class="table table-sm table-hover w-100" data-addQuote="{{ '58' in PRIVILEGES ? 1 : 0 }}">
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade " id="win" role="tabpanel" aria-labelledby="win">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_win_table" class="table table-sm table-hover w-100" >
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+        
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade " id="lost" role="tabpanel" aria-labelledby="lost">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_lost_table" class="table table-sm table-hover w-100" >
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade " id="nulled" role="tabpanel" aria-labelledby="nulled">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_nulled_table" class="table table-sm table-hover w-100" >
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if from is defined %}    
+        <div class="form-row justify-content-end">
+            <div class="form-inline" style="border: 1px; margin-right: 10px; padding: 0px;">
+                <span style="margin-right: 15px; " class="font-weight-bold">Infografia: </span>
+                <div class="badge badge-primary text-wrap" style="width: 6rem;margin-right: 15px">Set</div>
+                <div class="badge badge-success text-wrap" style="width: 6rem;margin-right: 15px">Parte</div>
+                <div class="badge badge-warning text-wrap" style="width: 6rem;margin-right: 15px">Comodity</div>
+                <div class="badge tooling text-wrap" style="width: 6rem;margin-right: 15px">Tooling</div>
+            </div>
+        </div>
+        
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="process-tab" data-toggle="tab" href="#process" role="tab" aria-controls="process-tab" aria-selected="true">En Proceso</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="win-tab" data-toggle="tab" href="#win" role="tab" aria-controls="win-tab" aria-selected="true">Ganadas</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="lost-tab" data-toggle="tab" href="#lost" role="tab" aria-controls="lost-tab" aria-selected="true">Perdidas</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="nulled-tab" data-toggle="tab" href="#nulled" role="tab" aria-controls="nulled-tab" aria-selected="true">Anuladas</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="process" role="tabpanel" aria-labelledby="process">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_table_filtered" class="table table-sm table-hover w-100" data-addQuote="{{ '58' in PRIVILEGES ? 1 : 0 }}" data-from="{{from}}" data-until="{{until}}">
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade " id="win" role="tabpanel" aria-labelledby="win">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_win_table" class="table table-sm table-hover w-100" >
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+        
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade " id="lost" role="tabpanel" aria-labelledby="lost">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_lost_table" class="table table-sm table-hover w-100" >
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade " id="nulled" role="tabpanel" aria-labelledby="nulled">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="quotes_nulled_table" class="table table-sm table-hover w-100" >
+                                        <thead>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th class="w-5">Id</th>
+                                                <th>Usuario</th>
+                                                <th>Cliente</th>
+                                                <th>Requisitor</th>
+                                                <th>Partes</th>
+                                                <th>Tooling</th>
+                                                <th>Valor</th>
+                                                <th>Estatus</th>
+                                                <th>Fecha de creacion</th>
+                                                <th>Fecha de validez</th>
+                                                <th>Comentario</th>
+                                                <th>Fecha de Revisión</th>
+                                                <th>Opciones</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% endif %}
+    </div>
+</div>
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="PrintPdfQuoteModal" tabindex="-1" role="dialog" aria-labelledby="PrintPdfQuoteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PrintPdfQuoteModalLabel">Cotizacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="PrintPdfQuoteModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="QuoteDetailsModal" tabindex="-1" role="dialog" aria-labelledby="QuoteDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="QuoteDetailsModalLabel">Cotizacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="QuoteDetailsModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditQuoteModal" tabindex="-1" role="dialog" aria-labelledby="EditQuoteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditQuoteModalLabel">Editar Cotizacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditQuoteModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="StatusModal" tabindex="-1" role="dialog" aria-labelledby="StatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="StatusModalLabel">Estatus</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="StatusModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}sales.js"></script>
+
+{% endblock %}

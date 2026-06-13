@@ -1,0 +1,117 @@
+<div class="alert alert-light alert-dismissible fade show border-left-dark w-100" role="alert">
+    <div class="card-body" style="padding: 0%;">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <div class="form-row">
+            <input type="text" name="type_son" value="3" hidden>
+            <div class="form-group" style="width: 12%;">
+                <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                <input type="text" class="form-control form-control-sm"  name="part[]"  >
+            </div>
+            <div class="form-group col-2">
+                <label for="" class="col-form-label-sm">Estilo</label>
+                <input type="text" class="form-control form-control-sm" id="style" name="styles[]" >
+            </div>
+            <div class="form-group col-1">
+                <label for="" class="col-form-label-sm">Clase</label>
+                <select class="form-control form-control-sm selectpicker border"  name="is_fsc[]" data-live-search="true" required>
+                    <option value="0">Standar</option>
+                    <option value="1">FSC</option>
+                </select>
+            </div>
+            <div class="form-group col-3" hidden>
+                <label for="" class="col-form-label-sm">Descripción</label>
+                <input type="text" class="form-control form-control-sm"  name="description[]" >
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-1">
+                <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                <input type="number" min="0" step="0.0001" class="form-control form-control-sm" name="Internal_measures_length[]" required placeholder="Largo" >
+            </div>
+            <div class="form-group col-1">
+                <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                <input type="number" min="0" step="0.0001" class="form-control form-control-sm" name="Internal_measures_width[]" required placeholder="Ancho" >
+            </div>
+            <div class="form-group col-1">
+                <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                <input type="number" min="0" step="0.0001" class="form-control form-control-sm"  name="Internal_measures_high[]" required placeholder="Alto" >
+            </div>
+            <div class="form-group col-1">
+                <label for="assemble" class="col-form-label-sm">Ensamble</label>
+                <select class="form-control form-control-sm selectpicker border" name="assemble[]" data-live-search="true" title="Seleccione" required>
+                    <option value="Armado"> Armado </option>
+                    <option value="Pegado"> Pegado </option>
+                    <option value="Flat">   Flat </option>
+                    <option value="Grapado">Grapado </option>
+                </select>
+            </div>
+            <div class="form-group col-1">
+                <label for="print" class="col-form-label-sm">Impresión</label>
+                <select class="form-control form-control-sm selectpicker border" name="print[]" data-live-search="true" title="Seleccione" required >
+                    <option value="1"> Si </option>
+                    <option value="2"> No </option>
+                    <option value="3"> Emboss </option>
+                </select>
+            </div>
+            <div class="form-group col-1">
+                <label for="" class="col-form-label-sm">Tinta</label>
+                <input type="text" class="form-control form-control-sm" name="ink[]"  required>
+            </div>
+            <div class="form-group col-1">
+                <label for="" class="col-form-label-sm">Cavidades</label>
+                <input type="text" class="form-control form-control-sm"  name="cavity[]" required >
+            </div>
+            <div class="form-group col-2">
+                <label for="route" class="col-form-label-sm">Ruta</label>
+                <input type="text"  class="form-control form-control-sm"  name="route[]"  >
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-1">
+                <label for="" class="col-form-label-sm">Resistencia</label>
+                <select class="form-control form-control-sm selectpicker border" name="resistance[]" data-live-search="true" title="Resistencia" required>
+                    <option value="0"> 0 </option>
+                    <option value="26"> 26 </option>
+                    <option value="29"> 29 </option>
+                    <option value="32"> 32 </option>
+                    <option value="40"> 40 </option>
+                    <option value="42"> 42 </option>
+                    <option value="44"> 44 </option>
+                    <option value="48"> 48 </option>
+                    <option value="51"> 51 </option>
+                    <option value="61"> 61 </option>
+                    <option value="71"> 71 </option>
+                    <option value="125"> 125 </option>
+                    <option value="150"> 150 </option>
+                    <option value="175"> 175 </option>
+                    <option value="200"> 200 </option>
+                    <option value="250"> 250 </option>
+                    <option value="275"> 275 </option>
+                    <option value="350"> 350 </option>
+                    <option value="400"> 400 </option>
+                    <option value="450"> 450 </option>
+                    <option value="500"> 500 </option>
+                </select>
+            </div>
+            <div class="form-group col-1">
+                <label for="" class="col-form-label-sm">Flauta </label>
+                <input type="text" class="form-control form-control-sm"  name="flute[]"  placeholder="Flauta" required>
+            </div>
+            <div class="form-group col-2">
+                <label for="" class="col-form-label-sm">Especial</label>
+                <input type="text"  class="form-control form-control-sm"  name="special[]" placeholder="Especial" >
+            </div>
+            <div class="form-group col-3">
+                <label for="tooling	" class="col-form-label-sm">Herramental</label>
+                <select class="form-control form-control-sm selectpicker border" name="tooling[]" data-live-search="true" >
+                    <option value="0">Daylight</option>
+                    <option value="1">Cliente</option>
+                </select>
+            </div>
+            <div class="form-group col-4">
+                <label for="comments" class="col-form-label-sm">Comentarios</label>
+                <input type="text"  class="form-control form-control-sm" name="comments[]"  >
+            </div>
+        </div>
+    </div>
+</div>

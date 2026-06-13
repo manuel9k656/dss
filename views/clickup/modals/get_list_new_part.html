@@ -1,0 +1,154 @@
+<div>
+    <ul class="list-group text-left" >
+        {% if counter == 0 %}
+            <div class="row" style="font-weight:bolder">
+                <div class="col-2">
+                Actividad
+                </div>
+                <div class="col-1">
+                    Departamento
+                </div>
+                <div class="col-1">
+                    Asignado
+                </div>
+                <div class="col-1">
+                    Inicio
+                </div>
+                <div class="col-1">
+
+                </div>
+                <div class="col-1">
+                    Termino
+                </div>
+                <div class="col-1">
+                </div>
+                <div class="col-1">
+                </div>
+                <div class="col-2">
+                    Comentarios
+                </div>
+
+                <div class="col-1">
+                </div>
+            </div>
+        {% endif %}
+        {% if activity.status == 0 %}
+        <li class="list-group-item " style="background-color: rgb(208, 217, 219)" >
+            <div class="row">
+                <div class="col-2">
+                    {{activity.description | capitalize}} &nbsp {{master|raw}}
+                </div>
+
+                <div class="col-1">
+                    {{activity.department_name}}
+                </div>
+
+                <div class="col-1">
+                    {{activity.asignament_user}}
+                </div>
+
+                <div class="col-1 text-danger" >
+                    {{activity.data_start}}
+                </div>
+
+                <div class="col-1">
+                    {{timeout|raw}}
+                </div>
+
+                <div class="col-1">
+                </div>
+
+                <div class="col-1">
+                </div>
+
+                <div class="col-1">
+                </div>
+
+                <div class="col-2">
+                    {{activity.comment}}
+                </div>
+
+                <div class="col-1 text-right">
+                    {{options|raw}}
+                </div>
+            </div>
+        </li>
+        {% elseif activity.status == 1 %}
+         <li class="list-group-item  " style="background-color: rgb(144, 235, 122);">
+            <div class="row">
+                <div class="col-2">
+                    {{activity.description | capitalize}} &nbsp {{master|raw}}
+                </div>
+                <div class="col-1">
+                    {{activity.department_name}}
+                </div>
+                <div class="col-1">
+                    {{activity.asignament_user}}
+                </div>
+                <div class="col-1 text-danger" >
+                    {{activity.data_start}}
+                </div>
+
+                <div class="col-1">
+                    {{timeout|raw}}
+                </div>
+                <div class="col-1">
+                    {{activity.date_pass}}
+                </div>
+
+                <div class="col-1">
+                    {{activity.user_pass_name}}
+                </div>
+
+                <div class="col-1">
+
+                </div>
+                <div class="col-2">
+                    {{activity.comment}}
+                </div>
+                <div class="col-1 text-right">
+                    {{options|raw}}
+                </div>
+            </div>
+        </li> 
+        {% elseif activity.status == 2 %}
+         <li class="list-group-item  " style="background-color:rgb(255,255,153);">
+            <div class="row">
+                <div class="col-2">
+                    {{activity.description}} &nbsp {{master|raw}}
+                </div>
+                <div class="col-1">
+                    {{activity.department_name}}
+                </div>
+                <div class="col-1">
+                    {{activity.asignament_user}}
+                </div>
+                <div class="col-1" >
+                    {{activity.data_start}}
+                </div>
+
+                <div class="col-1">
+                    {{timeout|raw}}
+                </div>
+                <div class="col-1">
+                    {{activity.date_pass}}
+                </div>
+
+                <div class="col-1">
+                    {{activity.user_pass_name}}
+                </div>
+
+                <div class="col-1">
+
+                </div>
+                <div class="col-2">
+                    {{activity.comment}}
+                </div>
+                <div class="col-1 text-right">
+                    {{options|raw}}
+                </div>
+            </div>
+        </li> 
+        {% endif %}
+    </ul>
+</div>

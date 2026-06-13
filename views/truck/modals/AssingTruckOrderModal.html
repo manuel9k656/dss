@@ -1,0 +1,32 @@
+
+<form action="{{ APP_NAME ~ CONTROLLER}}assign_truck_order" method="post">
+    <div class="modal-body">
+        <div class="form-group row">
+            <label for="responsable" class="col-sm-3 col-form-label col-form-label-sm">Responsable: </label>
+            <div class="col-sm-9">
+                <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" name="responsable_id" id="responsable_id" title="Seleccionar" required>
+                    {% for user in users %}
+                        {% if user.outsorsing == 1 %}
+                        <option value="{{ user.id }}">{{ user.name | title ~ ' ' ~  user.last_name | title }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" id="id" value="{{ order.id }}">
+        <input type="hidden" name="description" id="description" value="{{ order.description }}">
+        <input type="hidden" name="type" id="type" value="{{ order.type }}">
+        <input type="hidden" name="truck_id" id="truck_id" value="{{ order.truck_id }}">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+<script>
+    $('.selectpicker').selectpicker({
+    liveSearch: true
+    });
+
+</script>

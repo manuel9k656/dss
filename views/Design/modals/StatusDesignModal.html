@@ -1,0 +1,59 @@
+
+
+
+<form class="form_state_activiti">
+    <div class="modal-body">
+        <div class="form-group col">
+            <select class="custom-select" id="state" name="state">
+                <option value="0"  {{(order.state == '0' ? 'selected' : '')}} >Nueva</option>
+                <option value="2"  {{(order.state == '2' ? 'selected' : '')}} >Detenido</option>
+                <option value="3"  {{(order.state == '3' ? 'selected' : '')}} >Proceso</option>
+                <option value="4"  {{(order.state == '4' ? 'selected' : '')}} >Espera</option>
+            </select>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="text" hidden name="id" id="id" value="{{order.id}}">
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </div>
+</form>
+
+<script>
+
+
+
+    var form_state_activiti = document.querySelector('.form_state_activiti');
+    form_state_activiti.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_state_activiti);
+        fetch('/dss/design/status_activity', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data == 0) {
+                    var design_activities_table = $('#design_activities_table').DataTable();
+                    design_activities_table.clear().draw();
+                    design_activities_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#StatusDesignModal').modal('hide');
+
+
+
+                    var design_activities_inactive_table = $('#design_activities_inactive_table').DataTable();
+                    design_activities_inactive_table.clear().draw();
+                    design_activities_inactive_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#StatusDesignModal').modal('hide');
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    });
+</script>

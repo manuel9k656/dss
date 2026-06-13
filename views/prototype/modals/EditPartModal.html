@@ -1,0 +1,98 @@
+<form action="{{APP_NAME ~ CONTROLLER}}edit_part" method="post" onsubmit="return checkSubmit();">
+    <div class="row">
+        <div class="card-body col-12">
+            <div class="card shadow">
+                <div class="card-body ">
+
+                    <div class="form-row">
+                        <div class="form-group col-3">
+                            <label for="client_id" class="col-form-label-sm">Cliente</label>
+                            <input type="text" class="form-control form-control-sm " id="client" name="client" value="{{part.client}}"  required>
+
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                            <input type="text" class="form-control form-control-sm " id="number_part" name="number_part" value="{{part.number_part}}"  required>
+                        </div>
+
+                        <div class="form-group col-2">
+                            <label for="volume" class="col-form-label-sm">Volumen</label>
+                            <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volume" name="volume"  value="{{part.volume}}" required>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="date_promise" class="col-form-label-sm">Fecha promesa</label>
+                            <input type="date" class="form-control form-control-sm " id="date_promise" name="date_promise"  value="{{part.date_promise}}" required>
+                        </div>
+                    </div>
+
+                    <label for="cost_mp" class="col-form-label-sm">Medidas Internas</label>
+                    <div class="form-row">
+
+                        <div class="form-group col-3">
+                            <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_length" name="Internal_measures_length" value="{{part.Internal_measures_length}}"  >
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_width" name="Internal_measures_width" value="{{part.Internal_measures_width}}" >
+                        </div>
+
+                        <div class="form-group col-3">
+                            <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                            <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_high" name="Internal_measures_high" value="{{part.Internal_measures_high}}"  >
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="assemble" class="col-form-label-sm">Ensamble</label>
+                            <select class="form-control form-control-sm selectpicker border" id="assemble" name="assemble" data-live-search="true" title="Seleccione" required>
+                                <option {{part.assemble == "Armado"  ? 'selected' : ''}} value="Armado"> Armado </option>
+                                <option {{part.assemble == "Pegado"  ? 'selected' : ''}} value="Pegado"> Pegado </option>
+                                <option {{part.assemble == "Flat"    ? 'selected' : ''}} value="Flat"> Flat </option>
+                                <option {{part.assemble == "Grapado" ? 'selected' : ''}} value="Grapado"> Grapado </option>
+                            </select>
+
+                        </div>
+                    </div>
+
+                    <label for="cost_mp" class="col-form-label-sm">Material</label>
+                    <div class="form-row">
+                        <div class="form-group col-3">
+                            <label for="" class="col-form-label-sm">Resistencia</label>
+                                <select class="form-control form-control-sm selectpicker border" id="resistance" name="resistance" data-live-search="true" title="Resistencia" required>
+                                    {% for resistance in resistances %}
+                                    <option value={{resistance}} {{(part.resistance == resistance ? 'selected':'' )}}> {{resistance}} </option>
+                                    {% endfor %}
+                                </select>
+                        </div>
+                        <div class="form-group col-3">
+                            <label for="" class="col-form-label-sm">Flauta </label>
+                            <input type="text" class="form-control form-control-sm" id="flute" name="flute"  placeholder="Flauta"  value="{{part.flute}}" required>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="" class="col-form-label-sm">Especial</label>
+                            <input type="text"  class="form-control form-control-sm" id="special" name="special" placeholder="Especial" value="{{part.special}}" >
+                            <small class="text-danger">Características como color, status, notas especiales, etc.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-9">
+                            <label for="comments" class="col-form-label-sm">Comentarios</label>
+                            <input type="text"  class="form-control form-control-sm" id="comments" name="comments" value="{{part.comments}}">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="text" value="{{part.id}}" name="id" id="id" hidden>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    $('.selectpicker').selectpicker({
+        liveSearch: true
+    });
+</script>

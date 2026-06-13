@@ -1,0 +1,30 @@
+<div class="form-group">
+    <label for="asigned_id">Técnico:</label>
+    <select class="form-control custom-select border col-6"  name="asigned_id" required>
+        <option value="" disabled selected>Seleccione</option>
+        {% for tecnical in tecnicals %}
+            <option value="{{tecnical.asigned_id}}">{{tecnical.name}} {{tecnical.last_name}} </option>
+        {% endfor %}
+    </select>
+</div>
+<div class="form-group">
+
+   <ul class="list-group" id="maintenanceList">
+          {% for maintenance in maintenances %}
+            <li class="list-group-item" onclick="selectMaintenance(this)" style="cursor: pointer;">
+                <div class="form-row">
+                    <div class="col-6">{{maintenance.description}}</div> 
+                    <div class="col-2">{{maintenance.machinery_description}}</div> 
+                    <div class="col-2">{{maintenance.requester}}</div>
+                    <div class="col-2">{{maintenance.date_added_format}}</div>
+                <div>
+                    <input type="number" hidden value="{{maintenance.id}}" id="maintenance_id_{{maintenance.id}}">
+                </li>
+        {% endfor %}
+    </ul>
+</div>
+<input hidden type="number" id="type" name="type" value='2'>
+
+<script>
+
+</script>

@@ -1,0 +1,23 @@
+
+<form action="{{ APP_NAME ~ CONTROLLER}}assign_responsable" method="post">
+    <div class="modal-body">
+        <div class="form-group row">
+            <label for="responsable" class="col-sm-3 col-form-label col-form-label-sm">Responsable: </label>
+            <div class="col-sm-9">
+                <select class="form-control" name="responsable">
+                    {% for user in users %}
+                        {% if user.department_id == 1 %}
+                        <option value="{{ user.id }}">{{ user.name | title ~ ' ' ~  user.last_name | title }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ id }}">
+        <input type="hidden" name="status" id ="status" value="2">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>

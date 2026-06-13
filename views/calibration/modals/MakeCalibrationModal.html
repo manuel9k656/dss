@@ -1,0 +1,172 @@
+{% if (device.type_verification != 1) and  (device.type_verification != 3) %}
+    {% if params == null %}
+    <div class="alert alert-warning" role="alert">
+        <h4 class="alert-heading">Faltan datos!</h4>
+        <p>Asegurate que esten guardados los datos de los parametros a verificar.</p>
+        <hr>
+    </div>
+    {% else %}
+        <form id="form_MakeCalibration">
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-4">
+                            <label for="date_calibration" >Fecha Calibracion: </label>
+                            <input type="date" class="form-control form-control-sm" id="date_calibration" name="date_calibration" required>
+                        </div>
+                    </div>
+                    <div id="div_param">
+                        <div class="form-row " style="padding-left: 20px;">
+                            <div class="col">
+                                <label for="udm">Unidad de medida</label>
+                            </div>
+                            <div class="col">
+                                <label for="value"  style="padding-left: 20px;">Valor Base</label>
+                            </div>
+                            <div class="col">
+                                <label for="udm">Tolerancia</label>
+                            </div>
+                            <div class="col">
+                                <label for="udm">Medicion</label>
+                            </div>
+                            <div class="col">
+                                <label for="udm">Estado</label>
+                            </div>
+                        </div>
+                        {% for param in params %}
+                        <li class="list-group-item " style="padding: 0px;"  >
+                        <div class="alert alert-dismissible fade show" style="padding-right: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">
+                                <div class="form-row col" style="padding: 10px;">
+                                    <div class="col">
+                                        <input type="text" class="form-control"  name="udm[]" value="{{param.udm}}" readonly>
+                                    </div>
+                                    <div class="col">
+                                        <input type="number"  min="0" max="100000" step="0.000001"  class="form-control" id="value_{{param.id}}"  name="value[]" value="{{param.value}}" readonly>
+                                    </div>
+                                    <div class="col">
+                                        <input type="number"  min="0" max="100000" step="0.000001"  class="form-control" id="tolerance_{{param.id}}" name="tolerance[]" value="{{param.tolerance}}" readonly>
+                                    </div>
+                                    <div class="col">
+                                        <input type="number"  min="0" max="100000" step="0.000001"  class="form-control" id="value_calibration_{{param.id}}"  name="value_calibration[]" required>
+                                    </div>
+                                    <div class="col">
+                                        <input type="text" class="form-control" id="status_{{param.id}}"  required readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <input type="hidden" name="id" value="{{ id }}">
+                <input type="hidden" name="type_verification" value="{{ device.type_verification }}">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            </div>
+        </form>
+    {% endif %}
+{% else %}
+    <form id="form_MakeCalibration">
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="col-4">
+                    <label for="date_calibration" >Fecha Calibracion: </label>
+                    <input type="date" class="form-control form-control-sm" id="date_calibration" name="date_calibration" required>
+                </div>
+                <div class="col-4">
+                    <label for="date_calibration">Estatus: </label>
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="status" name="status" required>
+                        <option disabled selected>Seleccione</option>
+                        <option value="0" class="text-danger"> Rechazado</option>
+                        <option value="1" class="text-success"> Aprovado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-sm-9">
+                    <div class="form-group">
+                        <div class="file-loading">
+                            <input id="input-b1" name="image" type="file" class="file" data-browse-on-zone-click="true" required>
+                        </div>
+                        <small class="text-danger">Imagen obligatoria. La imagen debe tener extensión PDF.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <input type="hidden" name="id" value="{{ id }}">
+            <input type="hidden" name="type_verification" value="{{ device.type_verification }}">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+        </div>
+    </form>
+
+    <script src="{{JS}}fileinput/fileinput.js"></script>
+{% endif %}
+
+
+<script>
+    var form = document.getElementById('form_MakeCalibration');
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form);
+        fetch('/dss/calibration/make_calibration', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data === 0) {
+                $('#MakeCalibrationModal').modal('hide');
+                device_table.ajax.reload();
+                $('div#loader').addClass('d-none');
+              }else{
+                console.log('error');
+              }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    });
+
+
+    var valueCalibrationInputs = document.querySelectorAll('input[name="value_calibration[]"]');
+    // Agrega un evento change a cada input
+    valueCalibrationInputs.forEach((input) => {
+      input.addEventListener('change', (event) => {
+        // Obtiene el id del elemento que disparó el evento
+        var id = event.target.id.split('_')[2];
+
+        // Obtiene el nuevo valor del input value_calibration
+        var newValue = event.target.value;
+
+        // Obtiene el valor del input value correspondiente
+        var valueInput = document.querySelector(`#value_${id}`);
+        var value = valueInput.value;
+
+        // Obtiene el valor de la tolerancia del input value correspondiente
+        var toleranceInput = document.querySelector(`#tolerance_${id}`);
+        var tolerance = toleranceInput.value;
+
+        // Muestra el valor de la tolerancia en la consola
+        var max = parseFloat(value) + parseFloat(tolerance);
+        var min = parseFloat(value) - parseFloat(tolerance);
+        var newValue = parseFloat(newValue);
+        // Compara los dos valores
+        if (newValue >= min && newValue <= max) {
+          // El valor es válido
+          var statusInput = document.querySelector(`#status_${id}`);
+          statusInput.value = "aprobado";
+          statusInput.style.color = "green";
+
+        } else {
+          // El valor no es válido
+          var statusInput = document.querySelector(`#status_${id}`);
+          statusInput.value = "Rechazado";
+          statusInput.style.color = "red";
+        }
+      });
+    });
+</script>

@@ -1,0 +1,238 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Mantenimientos Montacargas{% endblock %}
+
+{% block content_title %}Ordenes de trabajo{% endblock %}
+{% block cont %}Mantenimiento{% endblock %}
+{% block subcon %}Montacargas{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_order-tab" data-toggle="tab" href="#open_order" role="tab" aria-controls="open_order-tab" aria-selected="true">Abiertas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="finish_order-tab" data-toggle="tab" href="#finish_order" role="tab" aria-controls="finish_order-tab" aria-selected="false">Finalizadas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_order" role="tabpanel" aria-labelledby="open_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="order_trucks_table_tools">
+                    Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="order_trucks_table" data-add="{{ '29' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Comentarios Rep</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Comentarios Rep</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="finish_order" role="tabpanel" aria-labelledby="finish_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="truck_finish_table_tools">Ocultar/mostrar:
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="truck_finish_table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Tipo de Falla</th>
+                                        <th>Descripcion de Reparacion</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Comentarios Rep</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Tipo de Falla</th>
+                                        <th>Descripcion de Reparacion</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Comentarios Rep</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="addNewOrdermodal" tabindex="-1" role="dialog" aria-labelledby="addNewOrdermodalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addNewOrdermodalLabel">Agregar Orden De Trabajo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addNewOrdermodalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="AtendTruckModal" tabindex="-1" role="dialog" aria-labelledby="AtendTruckModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AtendTruckModalLabel">Atender Reparacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AtendTruckModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="processTruckOrderModal" tabindex="-1" role="dialog" aria-labelledby="processTruckOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="processTruckOrderModalLabel">Finalizar orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="processTruckOrderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="AssingTruckOrderModal" tabindex="-1" role="dialog" aria-labelledby="AssingTruckOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AssingTruckOrderModalLabel">Asignar Orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AssingTruckOrderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="CommentRepModal" tabindex="-1" role="dialog" aria-labelledby="CommentRepModalLabel"    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="CommentRepModalLabel">Agregar Comentario</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="CommentRepModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}truck.js"></script>
+{% endblock %}

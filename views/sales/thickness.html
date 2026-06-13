@@ -1,0 +1,84 @@
+{% extends "views/layouts/base.html" %}
+
+{% block title %}Ventas - Espesor{% endblock %}
+{% block head %}
+{{ parent() }}
+{% endblock %}
+{% block content_title %}Espesor{% endblock %}
+{% block controller %}Ventas{% endblock %}
+{% block page %}Espesor{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+<div class="row">
+    <div class="col-12">
+        <div class="border-left-primary shadow mb-2 pl-2 py-1" id="flute_thickness_tools">Ocultar/mostrar: </div>
+        <div class="card-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="flute_thickness" class="table table-sm table-hover w-100">
+                        <thead>
+                            <tr>
+                                <th class="w-5">Id</th>
+                                <th>Flauta</th>
+                                <th>Espesor</th>
+                                <th class="text-right">Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th class="w-5">Id</th>
+                                <th>Flauta</th>
+                                <th>Espesor</th>
+                                <th class="text-right">Opciones</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="NewFluteModal" tabindex="-1" role="dialog" aria-labelledby="NewFluteModalLabel"  aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="NewFluteModalLabel">Agregar flauta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="NewFluteModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditFluteModal" tabindex="-1" role="dialog" aria-labelledby="EditFluteModalLabel"  aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditFluteModalLabel">Editar Flauta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditFluteModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}sales.js"></script>
+{% endblock %}

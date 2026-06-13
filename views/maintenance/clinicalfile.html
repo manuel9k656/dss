@@ -1,0 +1,146 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Archivo clinico{% endblock %}
+
+{% block content_title %}Archivo clinico{% endblock %}
+{% block cont %}Mantenimiento{% endblock %}
+{% block subcon %}Archivo{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+  
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="card shadow border-left-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Seleccionar Maquinaria</h5>
+                        <select class="form-control custom-select form-control-sm selectpicker border" id="machinery_id" value ="1" name="machinery_id" data-live-search="true"  required>
+                            <option selected disabled value="">N/A</option>
+                            {% for machinery in machinerys %}
+                            <option value="{{ machinery.id }}">{{ machinery.machinery_description }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="card-footer text-right">
+                        <button class="btn btn-primary text-white" id="seach_machinery" name="seach_machinery" >Buscar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-sm-9 d-none" id="card_table">
+            <div class="card shadow ">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover table-sm w-100" id="search_machinery_table" >
+                                            <thead>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Tipo</th>
+                                                    <th>Descripción</th>
+                                                    <th>Progreso</th>
+                                                    <th>Responsable</th>
+                                                    <th>Acciones de correccion</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Tipo</th>
+                                                    <th>Descripción</th>
+                                                    <th>Progreso</th>
+                                                    <th>Responsable</th>
+                                                    <th>Acciones de correccion</th>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button"  class="close" id="hide_search_machinery_table">X
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="card shadow border-left-primary">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label class="col-form-label-sm" for="">Desde: </label>
+                                <input type="date" value="{{ (from != false) ? from : 'now'|date('Y-m-d') }}" class="form-control form-control-sm" name="from" id="from" required>
+                                <small class="text-danger">Campo obligatorio.</small>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="col-form-label-sm" for="">Hasta: </label>
+                                <input type="date" class="form-control form-control-sm" name="until" value="{{ (until != false) ? until : 'now'|date('Y-m-d') }}" id="until" required>
+                                <small class="text-danger">Campo obligatorio.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-right">
+                        <button class="btn btn-primary text-white" id="seach_fail_time" name="seach_fail_time" >Buscar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-sm-9 d-none" id="card_table_time">
+            <div class="card shadow ">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover table-sm w-100" id="seach_fail_time_table" >
+                                            <thead>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Tipo</th>
+                                                    <th>Descripción</th>
+                                                    <th>Progreso</th>
+                                                    <th>Responsable</th>
+                                                    <th>Acciones de correccion</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Tipo</th>
+                                                    <th>Descripción</th>
+                                                    <th>Progreso</th>
+                                                    <th>Responsable</th>
+                                                    <th>Acciones de correccion</th>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button"  class="close" id="hide_seach_fail_time_table">X
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}maintenance.js"></script>
+{% endblock %}

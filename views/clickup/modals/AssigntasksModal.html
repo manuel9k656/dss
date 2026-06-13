@@ -1,0 +1,139 @@
+<!-- <form action="{{APP_NAME ~ CONTROLLER }}save_task2" method="post" > -->
+    <form id="taskForm" >
+    <div class="row">
+        <button type="button" class="btn btn-primary"  onClick="add_location()" style="margin-left: 2%; margin-top:2%" >Agregar Tarea</button>
+    </div>
+    <ul class="list-group list-group-flush"  id="location_content" style="padding-left: 0px; padding-top: 0px;padding-bottom: 0px;  border-bottom-width: 0;"  >
+        <div class="form-group row" style="padding-left: 20px;">
+
+            <div class="col-5">
+                <label for="qty_po" class="col-form-label col-form-label-sm text-right">Tarea</label>
+            </div>
+            <div class="col-3">
+                <label for="qty_po" class="col-form-label col-form-label-sm text-right">Departamento</label>
+            </div>
+            <div class="col-3">
+                <label for="qty_po" class="col-form-label col-form-label-sm text-right">Asignado</label>
+            </div>
+        </div>
+    </ul>
+    <input type="number" hidden value="{{exist}}" name='exist'>
+    <input type="number" hidden value="{{id}}" id="number_part_id" name='number_part_id'>
+    <div class="modal-footer">
+        <button class="btn btn-success  text-light" type="submit"  style="margin: 1%;" id="btn_save"   > Guardar</button>
+    </div>
+</form>
+
+
+<script>
+    var list = document.getElementById('location_content');
+    var number_part_id = document.getElementById('number_part_id').value;
+    var counter =1;
+    add_tasks_defautl();
+
+    function add_location(){
+        $.ajax({
+          method: "POST",
+          url: "/dss/clickup/add_task",
+          data: {
+            counter: counter
+                   }
+        }).done(function( data ) {
+            $(list).append(data);
+            updateTaskPriority();
+
+        });
+        counter++;
+    }
+    function add_tasks_defautl(){
+            $.ajax({
+            method: "POST",
+            url: "/dss/clickup/add_tasks_defautl",
+            data: {
+                counter:counter,
+                id: number_part_id,
+                    }
+            }).done(function( data ) {
+                $(list).append(data);
+            });
+        counter++;
+    }
+    var form = document.getElementById("taskForm");
+    var list = document.getElementById("location_content");
+
+// Función para actualizar la numeración de prioridades
+function updateTaskPriority() {
+    var items = list.getElementsByTagName("li");
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var priority = i + 1;
+        var priorityInput = item.querySelector(".priority");
+
+        if (priorityInput) {
+            priorityInput.value = priority;
+        } else {
+            console.warn("No se encontró el input de prioridad en el ítem:", item);
+        }
+    }
+}
+
+document.addEventListener("click", function (e) {
+        if (e.target.classList.contains("delete-task")) {
+            var taskItem = e.target.closest("li"); // Encuentra el <li> más cercano
+                console.log(taskItem); //
+            if (taskItem) {
+                taskItem.remove(); // Elimina el elemento del DOM
+                updateTaskPriority(); // Recalcular prioridades después de eliminar
+            }
+        }
+    });
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    updateTaskPriority();
+    var formData = new FormData(form);
+
+    // Recorrer las tareas dinámicas y agregarlas al FormData
+    document.querySelectorAll("#location_content li").forEach((task, index) => {
+        let description = task.querySelector("input[name='description[]']").value;
+        let department = task.querySelector("select[name='department_asignament[]']").value;
+        let user = task.querySelector("select[name='asignament_users[]']").value;
+        let secuence = task.querySelector("input[name='secuence[]']").value;
+        let taskId = task.querySelector("input[name='task_id[]']").value;
+
+        formData.append(`tasks[${index}][description]`, description);
+        formData.append(`tasks[${index}][department]`, department);
+        formData.append(`tasks[${index}][user]`, user);
+        formData.append(`tasks[${index}][secuence]`, secuence);
+        formData.append(`tasks[${index}][task_id]`, taskId);
+    });
+
+    fetch("/dss/clickup/save_task2", {
+        method: "POST",
+        body: formData,
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data == 1) {
+            $("#AssigntasksModal").modal("hide");
+            window.location.reload();
+        }
+    })
+    .catch(error => {
+        console.error("Error en la solicitud:", error);
+    });
+});
+
+
+
+    // var sortable = Sortable.create(list);
+    var sortable = new Sortable(list, {
+        animation: 150,
+        onEnd: function () {
+            updateTaskPriority(); // Recalcular prioridades cuando se reordenen las tareas
+        }
+    });
+             
+    
+   
+</script>

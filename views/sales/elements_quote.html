@@ -1,0 +1,279 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Ventas - Elementos{% endblock %}
+{% block head %}
+{{ parent() }}
+{% endblock %}
+{% block content_title %}Elementos{% endblock %}
+{% block controller %}Ventas{% endblock %}
+{% block page %}Elementos{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+
+<style>
+    .part{
+        background: #32cd3285;
+    }
+    .comodity{
+        background: #fbff0c85;
+    }
+    .set{
+        background: #00f1e580;
+    }
+    .tooling{
+        background-color: rgba(205, 134, 63, 0.582);
+    }
+    .highlight {
+    font-weight: bold;
+    font-style: italic;
+    color: gray;
+
+    }
+</style>
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="active_item-tab" data-toggle="tab" href="#active_item" role="tab" aria-controls="active_item-tab" aria-selected="true">Activas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="inactive_item-tab" data-toggle="tab" href="#inactive_item" role="tab" aria-controls="inactive_item-tab" aria-selected="false">Inactivas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="active_item" role="tabpanel" aria-labelledby="active_item">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="item_quotes_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="item_quotes_table" class="table table-sm table-hover w-100" data-add="{{ '58' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Cliente</th>
+                                        <th>Estilo</th>
+                                        <th>Resistencia</th>
+                                        <th>Flute</th>
+                                        <th>Dado</th>
+                                        <th>Lona</th>
+                                        <th>Precio</th>
+                                        <th>Description</th>
+                                        <th>Especial</th>
+                                        <th>Comentario</th>
+                                        <th>Tipo</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Cliente</th>
+                                        <th>Estilo</th>
+                                        <th>Resistencia</th>
+                                        <th>Flute</th>
+                                        <th>Dado</th>
+                                        <th>Lona</th>
+                                        <th>Precio</th>
+                                        <th>Description</th>
+                                        <th>Especial</th>
+                                        <th>Comentario</th>
+                                        <th>Tipo</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade " id="inactive_item" role="tabpanel" aria-labelledby="inactive_item">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="item_quotes_table_inactive_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="item_quotes_table_inactive" class="table table-sm table-hover w-100" data-add="{{ '58' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Estilo</th>
+                                        <th>Resistencia</th>
+                                        <th>Flute</th>
+                                        <th>Dado</th>
+                                        <th>Lona</th>
+                                        <th>Precio</th>
+                                        <th>Description</th>
+                                        <th>Especial</th>
+                                        <th>Comentario</th>
+                                        <th>Tipo</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Numero de parte</th>
+                                        <th>Estilo</th>
+                                        <th>Resistencia</th>
+                                        <th>Flute</th>
+                                        <th>Dado</th>
+                                        <th>Lona</th>
+                                        <th>Precio</th>
+                                        <th>Description</th>
+                                        <th>Especial</th>
+                                        <th>Comentario</th>
+                                        <th>Tipo</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="EditItemQuoteModal" tabindex="-1" role="dialog" aria-labelledby="EditItemQuoteModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="EditItemQuoteModalLabel">Editar elemento</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<div id="EditItemQuoteModalContent">
+				<div class="d-flex justify-content-center my-5">
+					<div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="ItemDetailsModal" tabindex="-1" role="dialog" aria-labelledby="ItemDetailsModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="ItemDetailsModalLabel">Detalles Elemento</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<div id="ItemDetailsModalContent">
+				<div class="d-flex justify-content-center my-5">
+					<div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="AddItemModal" tabindex="-1" role="dialog" aria-labelledby="AddItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AddItemModalLabel">Agregar Elemento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AddItemModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="QuoteDetailsModal" tabindex="-1" role="dialog" aria-labelledby="QuoteDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="QuoteDetailsModalLabel">Cotizacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="QuoteDetailsModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditQuoteModal" tabindex="-1" role="dialog" aria-labelledby="EditQuoteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditQuoteModalLabel">Editar Cotizacion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditQuoteModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="StatusItemModal" tabindex="-1" role="dialog" aria-labelledby="StatusItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="StatusItemModalLabel">Estatus</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="StatusItemModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="StatusModal" tabindex="-1" role="dialog" aria-labelledby="StatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="StatusModalLabel">Estatus</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="StatusModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}sales.js"></script>
+
+{% endblock %}

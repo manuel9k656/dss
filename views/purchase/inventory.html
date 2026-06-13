@@ -1,0 +1,460 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Inventario{% endblock %}
+
+{% block content_title %}Inventario{% endblock %}
+{% block cont %}Inventario{% endblock %}
+{% block subcon %}MRO{% endblock %}
+
+{% block header %}{% endblock %}
+{% block content %}
+
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="consumable-tab" data-toggle="tab" href="#consumable" role="tab" aria-controls="consumable-tab" aria-selected="true">Consumibles</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="history-tab" data-toggle="tab" href="#history" role="tab" aria-controls="history-tab" aria-selected="false">Historial</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="tool-tab" data-toggle="tab" href="#tool" role="tab" aria-controls="tool-tab" aria-selected="false">Herramientas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="consumable" role="tabpanel" aria-labelledby="consumable">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="inventory_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="inventory_table" data-add="{{ '42' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                        <th>Cantidad</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                        <th>Tipo</th>
+                                        <th>UDM</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                        <th>Cantidad</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                        <th>Tipo</th>
+                                        <th>UDM</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade show " id="history" role="tabpanel" aria-labelledby="history">
+        <div class="row">
+            <div class="col-12">
+                    <div class="border-left-primary shadow mb-2 pl-2 py-1" id="history_table_tools">Ocultar/mostrar: </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <p id="date_filter">
+                                <span id="date-label-from" class="date-label">From: </span><input class="date_range_filter date" type="text" id="datepicker_from" />
+                                <span id="date-label-to" class="date-label">To:<input class="date_range_filter date" type="text" id="datepicker_to" />
+                            </p>
+                            <div class="table-responsive">
+                                <table class="table table-hover table-sm w-100" id="history_table" >
+                                    <thead>
+                                        <tr>
+                                            <th class="w-5">Id</th>
+                                            <th>Numero De parte</th>
+                                            <th class="w-5">Cantidad</th>
+                                            <th>Fecha</th>
+                                            <th>Tipo</th>
+                                            <th>Usuario</th>
+                                            <th>Proveedor</th>
+                                            <th>Costo Unitario</th>
+                                            <th>Subtotal</th>
+                                            <th>IVA</th>
+                                            <th>Costo</th>
+                                            <th>Factura</th>
+                                            <th>Tipo de Pago</th>
+                                            <th>Nombre</th>
+                                            <th>Area</th>
+                                            <th>Maquinaria</th>
+                                            <th>Proyecto</th>
+                                            <th>Comentarios</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th class="w-5">Id</th>
+                                            <th>Numero De parte</th>
+                                            <th class="w-5">Cantidad</th>
+                                            <th>Fecha</th>
+                                            <th>Tipo</th>
+                                            <th>Usuario</th>
+                                            <th>Proveedor</th>
+                                            <th>Costo Unitario</th>
+                                            <th>Subtotal</th>
+                                            <th>IVA</th>
+                                            <th>Costo</th>
+                                            <th>Factura</th>
+                                            <th>Tipo de Pago</th>
+                                            <th>Nombre</th>
+                                            <th>Area</th>
+                                            <th>Maquinaria</th>
+                                            <th>Proyecto</th>
+                                            <th>Comentarios</th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                {# {% endif %} #}
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade show " id="tool" role="tabpanel" aria-labelledby="tool">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="tool_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="tool_table" data-add="{{ '42' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Parte</th>
+                                        <th>Descripción</th>
+                                        <th>Nombre</th>
+                                        <th>Estatus</th>
+                                        <th>Asignado</th>
+                                        <th>UDM</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Parte</th>
+                                        <th>Descripción</th>
+                                        <th>Nombre</th>
+                                        <th>Estatus</th>
+                                        <th>Asignado</th>
+                                        <th>UDM</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </div>
+</div>
+
+
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="AddInventoryModal" tabindex="-1" role="dialog" aria-labelledby="AddInventoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AddInventoryModalLabel">Agregar Numero de parte</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="AddInventoryModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="DeliverConsumableModal" tabindex="-1" role="dialog" aria-labelledby="DeliverConsumableModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="DeliverConsumableModalLabel">Entrega de material</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="DeliverConsumableModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="LendToolModal" tabindex="-1" role="dialog" aria-labelledby="LendToolModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="LendToolModalLabel">Prestamo Herramienta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="LendToolModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="DeleteToolModal" tabindex="-1" role="dialog" aria-labelledby="DeleteToolModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal">
+        <div class="modal-content">
+            <div class="modal-header bg-danger">
+                <h5 class="modal-title" id="DeleteToolModalLabel">Eliminar herramienta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="DeleteToolModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}purchase.js"></script>
+
+
+
+<script>
+
+
+// Setup - add a text input to each footer cell
+$('#history_table thead th').each(function (index, value) {
+    var name = $('#history_table thead').find('th:eq(' + index + ')').html();
+    $("div#history_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
+    if ($(this)[0] != $('#history_table thead th').last()[0]) {
+        $(this).html('<input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" />');
+    }
+});
+$('a.toggle-vis').on('click', function (e) {
+    e.preventDefault();
+    var column = history_table.column($(this).attr('data-column'));
+    column.visible(!column.visible());
+});
+var history_table = $('#history_table').DataTable({
+    colReorder: true,
+    dom: '<"toolbar"><"top"Bf>rt<"bottom"lip>',
+    pageLength: 100,
+    order: [
+        [0, 'desc']
+    ],
+    buttons: [
+        {
+            extend: 'excel',
+            className: 'btn btn-sm btn-success',
+            text: '<i class="fas fa-file-excel"></i> Excel'
+        },
+        {
+            extend: 'pdf',
+            className: 'btn btn-sm btn-info',
+            text: '<i class="fas fa-file-pdf"></i> PDF'
+        },
+        {
+            extend: 'print',
+            className: 'btn btn-sm btn-secondary',
+            text: '<i class="fas fa-print"></i> Print'
+        },
+        {
+            extend: 'copy',
+            className: 'btn btn-sm btn-warning',
+            text: '<i class="fas fa-print"></i> Copiar'
+        },
+        {
+            text: '<i class="fas fa-sync"></i>',
+            className: 'btn-sm btn-success',
+            action: function (e, dt, node, config) {
+                history_table.clear().draw();
+                history_table.ajax.reload();
+                $('div#loader').addClass('d-none');
+            }
+        }
+    ],
+    ajax: {
+        method: 'POST',
+       
+        url: '/dss/purchase/history_table',
+        error: function() {
+            $('div#loader').addClass('d-none');
+            alertify.myAlert(
+                `<div class="container text-center text-danger">
+                    <p><i class="fa-3x fas fa-search ball"></i></p>
+                    <h4 class="mt-2">¡Error!</h4>
+                </div>
+                <div class="text-dark">
+                    <p class="text-center">No existen registros con los parametros dados. Intentelo nuevamente.</p>
+                </div>`
+            );
+        },
+        beforeSend: function() {
+            $('div#loader').removeClass('d-none');
+        }
+    },
+    rowId: 'id',
+    columns: [
+        {'data': 'id'},
+        {'data': 'item_name'},
+        {'data': 'qty'},
+        {'data': 'date_added'},
+        {'data': 'type'},
+        {'data': 'staff_name'},
+        {'data': 'provider_name'},
+        {'data': 'cost_unitary'},
+        {'data': 'subtotal'},
+        {'data': 'porcent_iva'},
+        {'data': 'cost'},
+        {'data': 'invoice'},
+        {'data': 'payment_type'},
+        {'data': 'deliver_name'},
+        {'data': 'deliver_area'},
+        {'data': 'machinery'},
+        {'data': 'deliver_proyect'},
+        {'data': 'comments'}
+    ],
+    createdRow: function (row, data, dataIndex) {
+        // Condiciones especiales aqui
+        $('td', row).eq(2).addClass('text-center');
+        if (data.type_item == '1' || data.type_item == '3') {
+            $('td', row).eq(2).addClass('bg-success');
+        }
+        if (data.type_item == '2' || data.type_item == '4') {
+            $('td', row).eq(2).addClass('bg-danger');
+        }
+
+    },
+    initComplete: function () {
+        $('div#loader').addClass('d-none');
+        this.api().columns().every(function () {
+            var that = this;
+            $('input', this.header()).on('keyup change clear', function () {
+                if (that.search() !== this.value) {
+                    that
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+    }
+});
+
+$(function() {
+
+    $("#datepicker_from").datepicker({
+     
+      changeMonth: true,
+      changeYear: true,
+      "onSelect": function(date) {
+        minDateFilter = new Date(date).getTime();
+       
+        history_table.ajax.reload();
+        $('div#loader').addClass('d-none');
+
+      }
+    }).keyup(function() {
+      minDateFilter = new Date(this.value).getTime();
+     
+      history_table.ajax.reload();
+      $('div#loader').addClass('d-none');
+
+    });
+  
+    $("#datepicker_to").datepicker({
+      
+      changeMonth: true,
+      changeYear: true,
+      "onSelect": function(date) {
+        maxDateFilter = new Date(date).getTime();
+       
+        history_table.ajax.reload();
+        $('div#loader').addClass('d-none');
+
+      }
+    }).keyup(function() {
+      maxDateFilter = new Date(this.value).getTime();
+     
+      history_table.ajax.reload();
+      $('div#loader').addClass('d-none');
+
+    });
+  
+  });
+  
+  // Date range filter
+  minDateFilter = "";
+  maxDateFilter = "";
+  
+  $.fn.dataTableExt.afnFiltering.push(
+    function(oSettings, aData, iDataIndex) {
+      if (typeof aData._date == 'undefined') {
+        aData._date = new Date(aData[3]).getTime();
+      }
+  
+      if (minDateFilter && !isNaN(minDateFilter)) {
+        if (aData._date < minDateFilter) {
+          return false;
+        }
+      }
+  
+      if (maxDateFilter && !isNaN(maxDateFilter)) {
+        if (aData._date > maxDateFilter) {
+          return false;
+        }
+      }
+  
+      return true;
+    }
+  );
+    
+</script>
+
+{# <script src="http://code.jquery.com/jquery-2.0.3.min.js" data-semver="2.0.3" data-require="jquery"></script> #}
+<link href="//cdnjs.cloudflare.com/ajax/libs/datatables/1.9.4/css/jquery.dataTables_themeroller.css" rel="stylesheet" data-semver="1.9.4" data-require="datatables@*" />
+<link href="//cdnjs.cloudflare.com/ajax/libs/datatables/1.9.4/css/jquery.dataTables.css" rel="stylesheet" data-semver="1.9.4" data-require="datatables@*" />
+<link href="//cdnjs.cloudflare.com/ajax/libs/datatables/1.9.4/css/demo_table_jui.css" rel="stylesheet" data-semver="1.9.4" data-require="datatables@*" />
+<link href="//cdnjs.cloudflare.com/ajax/libs/datatables/1.9.4/css/demo_table.css" rel="stylesheet" data-semver="1.9.4" data-require="datatables@*" />
+<link href="//cdnjs.cloudflare.com/ajax/libs/datatables/1.9.4/css/demo_page.css" rel="stylesheet" data-semver="1.9.4" data-require="datatables@*" />
+<link data-require="jqueryui@*" data-semver="1.10.0" rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.10.0/css/smoothness/jquery-ui-1.10.0.custom.min.css" />
+<script data-require="jqueryui@*" data-semver="1.10.0" src="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.10.0/jquery-ui.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/datatables/1.9.4/jquery.dataTables.js" data-semver="1.9.4" data-require="datatables@*"></script>
+{% endblock %}

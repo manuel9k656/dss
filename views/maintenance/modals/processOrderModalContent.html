@@ -1,0 +1,24 @@
+    <!-- <form action="{{APP_NAME ~ CONTROLLER}}end_order" method="post">
+        <div class="modal-body">
+            <div>
+                <p class="text-center font-weight-bolder">Esta usted conforme con la orden de trabajo
+                </p>
+            </div>
+        </div>
+        <div class="modal-footer-center">
+            <input type="hidden" name="id" id="id" value="{{ id }}">
+            <input type="hidden" name="machinery_id" id="machinery_id" value="{{ maintenances.machinery_id }}">
+            {% if dss_user.id == maintenances.requester_id and maintenances.status == 3 or dss_user.id == 30 or dss_user.id == 13   or dss_user.id == 35 dss_user.id == 24 %}
+                <button type="submit" class="btn btn-primary">Finalizar</button>
+                <button type="button" href="javascript:void(0);" onclick="refuseOrder('{{ id }}')" class="btn btn-danger">Rechazar</button>
+            {% else %}
+            <i class="fas fa-exclamation-triangle ball fa-3x text-warning"></i>
+            <div class="alert alert-warning alert-dismissible fade show text-center" role="alert">
+                <strong >Atencion!</strong>
+                <p>
+                Asegurese que la orden tiene estutus de atendida y ser la persona que la requirio
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </form> -->

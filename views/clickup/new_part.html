@@ -1,0 +1,281 @@
+{% extends "views/layouts/base.html" %}
+
+{% block title %}Diseño - Crear número de parte{% endblock %}
+{% block head %}
+
+{% endblock %}
+{% block content_title %}Crear número de parte{% endblock %}
+{% block controller %}Diseño{% endblock %}
+{% block page %}Nueva parte{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+<style>
+    .bg_corrugated {
+        background-image: url('http://192.168.100.190/dss/_assets/images/fondo.jpeg');
+        background-size: cover;
+    }
+</style>
+<div>
+    <form action="{{APP_NAME ~ CONTROLLER}}save_new_part" method="post" enctype="multipart/form-data">
+        <div class="row">
+            <div class="card-body col-8">
+                <div class="card shadow">
+                    <div class="card-body ">
+                        <div class="form-row">
+                            <div class="form-group col-2">
+                                <label for="client_id" class="col-form-label-sm">Cliente</label>
+                                <input type="text" class="form-control form-control-sm " id="client" name="client"  required>
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                                <input type="text" class="form-control form-control-sm " id="number_part" name="number_part"  required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="" class="col-form-label-sm">Razon social</label>
+                                <select class="form-control form-control-sm selectpicker border" id="client_type" name="client_type" data-live-search="true" title="Seleccione la Razon social" required>
+                                    <option value="Daylight"> Daylight </option>
+                                    <option value="Diproin"> Diproin </option>
+                                    <option value="DaylightInc"> DaylightInc </option>
+                                </select>
+                            </div>
+                            <div class="form-group col-1">
+                                <label for="cost_mp" class="col-form-label-sm">Precio</label>
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="cost_mp" name="cost_mp"  required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="volume" class="col-form-label-sm">Volumen</label>
+                                <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volume" name="volume" required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="volumen_mounth" class="col-form-label-sm">Volumen Mensual</label>
+                                <input type="number" step="0.0001" min="0.000" class="form-control form-control-sm" id="volumen_mounth" name="volumen_mounth" required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="" class="col-form-label-sm">Estilo</label>
+                                <input type="text" class="form-control form-control-sm" id="style" name="style"  required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="" class="col-form-label-sm">Clase</label>
+                                <select class="form-control form-control-sm selectpicker border" id="is_fsc" name="is_fsc" data-live-search="true" required>
+                                    <option value="0">Standar</option>
+                                    <option value="1">FSC</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="date_promise" class="col-form-label-sm">Fecha promesa</label>
+                                <input type="date" class="form-control form-control-sm " id="date_promise" name="date_promise"  required>
+                            </div>
+                        </div>
+                        <label for="" class="col-form-label">Medidas Internas</label>
+                        <div class="form-row">
+                            <div class="form-group col-4">
+                                <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_length" name="Internal_measures_length" required placeholder="Largo" >
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_width" name="Internal_measures_width" required placeholder="Ancho" >
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                                <input type="number" min="0" step="0.0001" class="form-control form-control-sm " id="Internal_measures_high" name="Internal_measures_high" required placeholder="Alto" >
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-2">
+                                <label for="assemble" class="col-form-label-sm">Ensamble</label>
+                                <select class="form-control form-control-sm selectpicker border" id="assemble" name="assemble" data-live-search="true" title="Seleccione" required>
+                                    <option value="Armado"> Armado </option>
+                                    <option value="Pegado"> Pegado </option>
+                                    <option value="Flat"> Flat </option>
+                                    <option value="Grapado"> Grapado </option>
+                                </select>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="print" class="col-form-label-sm">Impresión</label>
+                                <select class="form-control form-control-sm selectpicker border" id="print" name="print" data-live-search="true" title="Seleccione" required >
+                                    <option value="1"> Si </option>
+                                    <option value="2"> No </option>
+                                    <option value="3"> Emboss </option>
+                                </select>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="" class="col-form-label-sm">Tinta</label>
+                                <input type="text" class="form-control form-control-sm" id="ink" name="ink"  required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="" class="col-form-label-sm">Cavidades</label>
+                                <input type="text" class="form-control form-control-sm" id="cavity" name="cavity" required >
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="route" class="col-form-label-sm">Ruta</label>
+                                <input type="text"  class="form-control form-control-sm" id="route" name="route"  >
+                            </div>
+                        </div>
+                        <label for="" class="col-form-label">Material</label>
+                        <div class="form-row">
+                            <div class="form-group col-3">
+                                <label for="" class="col-form-label-sm">Resistencia</label>
+                                <select class="form-control form-control-sm selectpicker border" id="resistance" name="resistance" data-live-search="true" title="Resistencia" required>
+                                    <option value="0"> 0 </option>
+                                    <option value="26"> 26 </option>
+                                    <option value="29"> 29 </option>
+                                    <option value="32"> 32 </option>
+                                    <option value="40"> 40 </option>
+                                    <option value="42"> 42 </option>
+                                    <option value="44"> 44 </option>
+                                    <option value="48"> 48 </option>
+                                    <option value="51"> 51 </option>
+                                    <option value="61"> 61 </option>
+                                    <option value="71"> 71 </option>
+                                    <option value="125"> 125 </option>
+                                    <option value="150"> 150 </option>
+                                    <option value="175"> 175 </option>
+                                    <option value="200"> 200 </option>
+                                    <option value="250"> 250 </option>
+                                    <option value="275"> 275 </option>
+                                    <option value="350"> 350 </option>
+                                    <option value="400"> 400 </option>
+                                    <option value="450"> 450 </option>
+                                    <option value="500"> 500 </option>
+                                </select>
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="" class="col-form-label-sm">Flauta </label>
+                                <input type="text" class="form-control form-control-sm" id="flute" name="flute"  placeholder="Flauta" required>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="" class="col-form-label-sm">Especial</label>
+                                <input type="text"  class="form-control form-control-sm" id="special" name="special" placeholder="Especial" >
+                                <small class="text-danger">Características como color, status, notas especiales, etc.</small>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-2">
+                                <label for="" class="col-form-label-sm">Standar pack</label>
+                                <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="std_pack" name="std_pack" required  >
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="" class="col-form-label-sm">Altura de tarima  </label>  <small class="text-danger">*In</small>
+                                <input type="number" step="0.0001" min="0.0001" class="form-control form-control-sm" id="pallet_height" name="pallet_height"  >
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="pallet_size" class="col-form-label-sm">Medida tarima</label>
+                                <input type="text" class="form-control form-control-sm" id="pallet_size" name="pallet_size"  required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="pallet_type" class="col-form-label-sm">Tipo de tarima</label>
+                                <input type="text"  class="form-control form-control-sm" id="pallet_type" name="pallet_type"  required>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="pallet_columns" class="col-form-label-sm">Columnas por tarima</label>
+                                <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="pallet_columns" name="pallet_columns" required >
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-2">
+                                <label for="tied_up" class="col-form-label-sm">Atados</label>
+                                <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="tied_up" name="tied_up"  >
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="protection_bell" class="col-form-label-sm">Proteccion campana</label>
+                                <select class="form-control form-control-sm selectpicker border" id="protection_bell" name="protection_bell" data-live-search="true" required>
+                                    <option value="0">Sin Campana</option>
+                                    <option value="1">Completa</option>
+                                    <option value="2">Media</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="movie_plastic" class="col-form-label-sm">Pelicula plastica</label>
+                                <select class="form-control form-control-sm selectpicker border" id="movie_plastic" name="movie_plastic" data-live-search="true" required>
+                                    <option value="0">No</option>
+                                    <option value="1">Si</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-2">
+                                <label for="belt" class="col-form-label-sm">Sincho</label>
+                                <select class="form-control form-control-sm selectpicker border" id="belt" name="belt" data-live-search="true" required>
+                                    <option value="0">No</option>
+                                    <option value="1">Si</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="tooling	" class="col-form-label-sm">Herramental</label>
+                                <select class="form-control form-control-sm selectpicker border" id="tooling" name="tooling" data-live-search="true" >
+                                    <option value="0">Daylight</option>
+                                    <option value="1">Cliente</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-3">
+                                <label for="speed_first" class="col-form-label-sm">Vel. cotizada 1ros procesos <small class="text-danger">Golpes/hora</small></label>
+                                <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="speed_first" name="speed_first"  >
+
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="person_first" class="col-form-label-sm">Personal cotizada 1ros procesos</label>
+                                <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="person_first" name="person_first"  >
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="speed_second" class="col-form-label-sm">Vel. cotizada 2dos procesos <small class="text-danger">Pzs*hora</small></label>
+                                <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="speed_second" name="speed_second"  >
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="person_second" class="col-form-label-sm">Personal cotizada 2dos procesos</label>
+                                <input type="number" step="0.0001" min="0.0000" class="form-control form-control-sm" id="person_second" name="person_second"  >
+                            </div>
+                        </div>
+                         <div class="form-row">
+                            <div class="form-group col-9">
+                                <label for="comments" class="col-form-label-sm">Comentarios</label>
+                                <input type="text"  class="form-control form-control-sm" id="comments" name="comments"  >
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-2">Guardar nueva parte</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body col-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div class="file-loading">
+                            <input id="input_master" name="myfiles[]" multiple type="file" class="custom-file-input" data-browse-on-zone-click="true" accept=".jpg, .pdf, .jpeg, .ARD">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}clickup.js"></script>
+<script src="{{JS}}fileinput/fileinput.js"></script>
+
+<script>
+    //$("#input_master").fileinput();
+    // with plugin options
+    $("#input_master").fileinput(
+        {
+        'showUpload':false,
+        'previewFileType':'any'}
+        );
+
+</script>
+{% if result == 'no-save' %}
+<script>
+    alertify.myAlert(
+        `<div class="container text-center text-danger">
+            <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+            <h4 class="mt-2">¡Error!</h4>
+        </div>
+        <div class="text-dark">
+            <p class="text-center">La parte no pudo ser creada. Intente llenar todos los campos del formulario. Sí el error persiste comuníquelo al departamento de sistemas.</p>
+        </div>`
+    );
+</script>
+{% endif %}
+{% endblock %}

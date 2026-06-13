@@ -1,0 +1,350 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Cartas de Proceso{% endblock %}
+
+{% block content_title %}Cartas de Proceso{% endblock %}
+{% block cont %}Proceso{% endblock %}
+{% block subcon %}Cartas{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<style>
+    .icon {
+        width: 20px; /* Ancho deseado */
+        height: 20px; /* Alto deseado */
+    }
+    .comemt_vel{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+    }
+</style>
+
+<div class="row">
+    <div class="col-3">
+        <div class="card shadow border-left-primary">
+            <div class="card-body">
+                <label for="number_part">Seleccionar numero de parte</label>
+                <select class="form-control custom-select form-control-sm selectpicker border" id="number_part"  name="number_part" data-live-search="true"  required>
+                    <option selected disabled value="">N/A</option>
+                    {% for part in number_parts %}
+                    <option value="{{ part.number_part_id }}">{{ part.number_part }} -- {{ part.customer }} </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="card  shadow border-left-success " id="card_machiney" style="display: none;">
+            <div class="card-header">
+                <h3 class="card-title">Maquinas</h3>
+            </div>
+            <div class="card-body" style="padding-bottom: 0px;">
+                <div class="row" id="row_box">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3">
+
+    </div>
+    <div class="col-2 row justify-content-end">
+    {% if '62' in PRIVILEGES %}
+        <button class="btn btn-primary"  href="javascript:void(0);" onclick="new_process()" role="button" style="height: 30%;  font-size: small;"><i class=" fas fa-plus "></i> Nueva/Editar</button>
+    {% endif %}
+    </div>
+</div>
+
+<div class="card shadow border-left-primary" style="overflow: hidden;">
+    <div class="" id="letter_number_part" style="padding-left: 5px; display: flex;flex-direction: column; align-items: center;justify-content: center;width: 100%;height: auto; padding:20px;">
+
+    </div>
+</div>
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}process.js"></script>
+
+
+<script>
+    var number_part        = document.getElementById('number_part');
+    var letter_number_part = document.getElementById('letter_number_part');
+    var card_machiney      = document.getElementById('card_machiney');
+    var row_box            = document.getElementById('row_box');
+
+    function new_process(){
+        window.location.href = '/dss/process/new_process'
+    }
+    number_part.addEventListener('change', async function(event){
+        var NumberPartValue = number_part.value;
+        await get_machinery_np(NumberPartValue);
+    })
+    async function get_machinery_np(NumberPartValue){
+         letter_number_part.innerHTML = "";
+        try {
+            const response = await fetch('/dss/process/get_machinery_np', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+                body: `id=${NumberPartValue}`
+            });
+            const data = await response.json(); // Parsear la respuesta como JSON
+            if (data !== false) {
+                for( machinery of data){
+                    await get_modules_np(machinery,NumberPartValue);
+                }
+               draw_card_box(data);
+            }else(
+                console.log("sin modelos maquinaria " )
+            )
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    async function get_modules_np(machinery,NumberPartValue){
+      try {
+            const response = await fetch('/dss/process/get_modules_np', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json, text/javascript, */*',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                credentials: 'include',
+                body: `id=${machinery.machine_id}&number_part=${NumberPartValue}`
+            });
+            const data = await response.json(); // Parsear la respuesta como JSON
+            if (data !== false) {
+                    await draw_modules(data,machinery);
+            }else(
+                console.log("sin modelos maquinaria " )
+            )
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    async function draw_card_box(machinery){
+        card_machiney.style.display = 'block';
+        var form_col_box = "";
+        for(machin of machinery){
+            form_col_box += ` <div class="col">
+                                <div class="form-group clearfix">
+                                    <div class="icheck-primary d-inline">
+                                        <input type="checkbox"  id="machin_${machin.machine_id}" >
+                                        <label for="machin_${machin.machine_id}">${machin.nom}</label>
+                                    </div>
+                                </div>
+                            </div>`
+        }
+        row_box.innerHTML="";
+        row_box.innerHTML+=form_col_box;
+    }
+
+    card_machiney.addEventListener('change', (event) => {
+        if (event.target.type === 'checkbox') {
+        // Obtén el ID del checkbox que cambió
+            var checkboxId = event.target.id;
+            var numero = checkboxId.replace('machin_', '');
+            // Muestra el ID en la consola
+            //console.log('ID del checkbox:', numero);
+           var card = "card_"+numero;
+           var card = document.getElementById(card);
+            if(event.target.checked){
+                //card.style.display = 'block';
+                card.classList.remove('d-none');
+                card.classList.add('comemt_vel');
+            }else{
+                card.classList.remove('comemt_vel');
+                card.classList.add('d-none');
+            }
+        }
+    });
+
+    async function draw_modules(modules,machinery){
+        var form_modules = "";
+        for(modul of modules){
+            var id             = modul.module_id;
+            var name           = modul.name_module;
+            var number_part_id = modul.number_part_id;
+            try {
+                const response = await fetch('/dss/process/get_indicator_np', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json, text/javascript, */*',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    credentials: 'include',
+                    body: `id=${id}&name=${name}&machinery_id=${machinery.machine_id}&number_part_id=${number_part_id}`
+                });
+                const data = await response.text();
+                if (data !== false) {
+                    form_modules += data;
+                }else(
+                    console.log("sin modelos maquinaria " )
+                )
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        //letter_number_part.innerHTML = "";
+
+        machinery_title =`<div class="card w-80">
+                            <div style="align-items: center;position: relative;display: flex;flex-direction: column; border-color: white;">
+                                <h2>Carta de Proceso  para Maquina ${machinery.nom} <a style="color:#007bff;"><i class="nav-icon fas fa-print" onclick="print_table_process(${machinery.machine_id})" ></i></a></h2>
+                            </div>
+                        </div>`;
+        comment = `<div class="card " style= "width: 40%; margin-bottom: 10px; background-color: rgba(201, 205, 209, 0.212);">
+                        <h3 class=" font-weight-bold" style="align-items: center;position: relative;display: flex;flex-direction: column; border-color: white;">Comentarios </h3>
+                        <div class="card-body">
+                                    <textarea style= "width: 100%;" rows="3" class=" form-control form-control-sm" type="text"  readonly> ${machinery.comment}</textarea>
+                        </div>
+                    </div>`;
+        //letter_number_part.innerHTML += machinery_title;
+        letter_number_part.innerHTML += `<div id="card_${machinery.machine_id}" class="d-none"  >
+                                            `+machinery_title+`
+                                            `+form_modules+`
+                                            `+comment+`
+                                        <div>`;
+    }
+
+
+    function print_table_process(machineId){
+        var divId = 'card_' + machineId;
+        var div_id = document.getElementById(divId);
+        var div_imp = div_id.cloneNode(true);
+        var ventanaImpresion = window.open('', '');
+        ventanaImpresion.document.open();
+        ventanaImpresion.document.write('<html><head><title>Impresión</title>');
+        ventanaImpresion.document.write(`<style>
+                                        @media print {
+                                            @page {size: vertical;}
+                                            body { visibility: hidden; }
+                                            .print-table {
+                                                visibility: visible;
+                                                padding-bottom: 0%;margin-bottom: 0%; padding-top:0%; margin-top:0%;
+                                            }
+                                            table {font-size: 15px;}
+                                            .icon {
+                                                width: 15px;
+                                                height: 15px;
+                                                padding-bottom: 0%;margin-bottom: 0%; padding-top:0%; margin-top:0%;
+                                            }
+                                            p{
+                                                padding-bottom: 0%;margin-bottom: 5px; padding-top:0%; margin-top:0%;
+
+                                            }
+                                            .comemt_vel{
+                                                display: flex;
+                                                flex-wrap: wrap;
+                                                justify-content: center;
+
+                                            }
+                                            .card {
+                                                position: relative;
+                                                display: -ms-flexbox;
+                                                display: flex;
+                                                -ms-flex-direction: column;
+                                                flex-direction: column;
+                                                min-width: 0;
+                                                word-wrap: break-word;
+                                                background-color: #ffffff;
+                                                background-clip: border-box;
+                                                border: 0 solid rgba(0, 0, 0, 0.125);
+                                                border-radius: 0.25rem;}
+                                            .w-100 { width: 100% !important;}
+                                            .card-body {
+                                                -ms-flex: 1 1 auto;
+                                                flex: 1 1 auto;
+                                                min-height: 1px;
+                                                padding: 3px;
+                                            }
+                                            .d-flex {
+                                                display: -ms-flexbox !important;
+                                                display: flex !important;
+                                                }
+                                            .flex-row {
+                                                -ms-flex-direction: row !important;
+                                                flex-direction: row !important;
+                                            }
+                                            h3{
+                                                padding-bottom: 0%;margin-bottom: 0%; padding-top:0%; margin-top:0%;
+                                            }
+                                            h2{
+                                                padding-bottom: 0%;margin-bottom: 0%; padding-top:0%; margin-top:0%;
+                                            }
+                                            input {
+
+                                                padding-bottom: 0%;
+                                                margin-bottom: 0%;
+                                                padding-top: 0%;
+                                                margin-top: 0%;
+                                                font-size: smaller;
+                                                border: none; /* Elimina el borde del input */
+                                                text-align: center;
+                                            }
+
+                                            .underline {
+                                                border-bottom: 1px solid #000; /* Estilo de subrayado */
+                                                padding-bottom: 25px; /* Espacio bajo el subrayado */
+                                            }
+                                            .print-footer {
+                                                position: fixed; /* Fija la sección en la parte inferior de la página */
+                                                bottom: 0; /* Coloca la sección en la parte inferior */
+                                                width: 100%; /* Ocupa todo el ancho de la página */
+                                                background-color: #f0f0f0; /* Color de fondo para distinguir el pie de página */
+                                                padding: 10px; /* Espaciado interno para los campos */
+                                                display: flex; /* Utiliza el modelo de caja flexible para alinear los campos */
+                                                justify-content: space-between; /* Distribuye los campos de forma uniforme en el pie de página */
+                                                font-size: smaller; /* Tamaño de fuente más pequeño para el pie de página */
+                                                border-top: 1px solid #ccc; /* Agrega un borde superior para separar el pie de página del contenido */
+                                                }
+                                        }</style>`);
+        ventanaImpresion.document.write('</head><body>');
+        ventanaImpresion.document.write('<div class="print-table">');
+        ventanaImpresion.document.write(div_imp.outerHTML);
+            var inputs = ventanaImpresion.document.querySelectorAll('input');
+            inputs.forEach(function (input) {
+                var hr = document.createElement('hr');
+                hr.classList.add('underline'); // Aplica el estilo de subrayado
+                input.parentNode.insertBefore(hr, input.nextSibling);
+            });
+        // Agrega un espacio para la fecha
+        ventanaImpresion.document.write('<div class="print-footer">');
+        ventanaImpresion.document.write('<table width="100%">'); // Tabla que ocupa todo el ancho de la página
+        ventanaImpresion.document.write('<tr>'); // Fila de la tabla
+
+        // Columna 1: Fecha
+        ventanaImpresion.document.write('<td>');
+        ventanaImpresion.document.write('<label for="fecha">Fecha:</label>');
+        ventanaImpresion.document.write('<input type="text" id="fecha" name="fecha" />');
+        ventanaImpresion.document.write('</td>');
+
+        // Columna 2: Hora
+        ventanaImpresion.document.write('<td>');
+        ventanaImpresion.document.write('<label for="hora">Hora:</label>');
+        ventanaImpresion.document.write('<input type="text" id="hora" name="hora" />');
+        ventanaImpresion.document.write('</td>');
+
+        // Columna 3: Nombre del técnico
+        ventanaImpresion.document.write('<td>');
+        ventanaImpresion.document.write('<label for="tecnico">Técnico:</label>');
+        ventanaImpresion.document.write('<input type="text" id="tecnico" name="tecnico" />');
+        ventanaImpresion.document.write('</td>');
+
+        ventanaImpresion.document.write('</tr>'); // Fin de la fila
+        ventanaImpresion.document.write('</table>'); // Fin de la tabla
+        ventanaImpresion.document.write('</div>');
+
+        ventanaImpresion.document.write('</body></html>');
+        ventanaImpresion.document.close();
+        ventanaImpresion.print();
+        ventanaImpresion.close();
+    }
+</script>
+
+{% endblock %}

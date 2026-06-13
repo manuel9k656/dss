@@ -1,0 +1,353 @@
+{% extends "views/layouts/base.html" %}
+
+{% block title %}Ventas - Agregar{% endblock %}
+{% block head %}
+{{ parent() }}
+{% endblock %}
+{% block content_title %}Agregar Cotización{% endblock %}
+{% block controller %}Ventas{% endblock %}
+{% block page %}Agregar{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+<div class="row">
+    <div class="col-12">
+
+        <div class="card shadow border-left-primary">
+            <div class="card-body">
+                <form action="{{APP_NAME ~ CONTROLLER }}add_quote" method="post" id="add_quote">
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="client">Cliente:</label>
+                            <input type="text" class="form-control form-control-sm" id="client">
+                        </div>
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="requested_by">Solicitado por:</label>
+                            <input type="text" class="form-control form-control-sm" id="requested_by">
+                        </div>
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="comments">Comentarios:</label>
+                            <input type="text" class="form-control form-control-sm" id="comments">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="card shadow border-left-success" >
+                            <div class="card-body">
+
+
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="col-form-label col-form-label-sm" for="part">Parte:</label>
+                                        <input type="text" class="form-control form-control-sm" name="part" id="part" >
+                                    </div>
+                                    <div class="form-group col">
+                                        <label class="col-form-label col-form-label-sm" for="quantity">Cantidad:</label>
+                                        <input type="text" class="form-control form-control-sm" name="quantity" id="quantity" >
+                                    </div>
+                                    <div class="form-group col">
+                                          <label class="col-form-label col-form-label-sm" for="style">Estilo:</label>
+                                          <input type="text" class="form-control form-control-sm" name="style" id="style">
+                                    </div>
+                                    <div class="form-group col">
+                                          <label class="col-form-label col-form-label-sm" for="box">Caja:</label>
+                                          <select class="form-control" name="box" id="box" required>
+                                              <option selected disabled value="">Seleccione tipo</option>
+                                              <option value="1">SI</option>
+                                              <option value="0">NO</option>
+                                          </select>
+                                    </div>
+                                    <div class="form-group col">
+                                          <label class="col-form-label col-form-label-sm" for="trim">Trim:</label>
+                                          <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" name="trim" id="trim"  required title="Seleccione tipo">
+                                              <option value="1">SI</option>
+                                              <option value="0">NO</option>
+                                          </select>
+                                    </div>
+                                    <div class="form-group col">
+                                        <label class="col-form-label col-form-label-sm" for="resistance">Resistencia:</label>
+                                        <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" name="resistance" id="resistance" title="Seleccione Tipo" required>
+                                          <option value="0">NON-TEST</option>
+                                          <option value="23">23</option>
+                                          <option value="26">26</option>
+                                          <option value="29">29</option>
+                                          <option value="32">32</option>
+                                          <option value="40">40</option>
+                                          <option value="42">42</option>
+                                          <option value="44">44</option>
+                                          <option value="48">48</option>
+                                          <option value="51">51</option>
+                                          <option value="61">61</option>
+                                          <option value="71">71</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col">
+                                        <label class="col-form-label col-form-label-sm" for="trim">flauta:</label>
+                                        <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" name="flute" id="flute"  title="Seleccione">
+                                            {% for flute in flutes %}
+                                            <option value="{{flute.thickness}}" class = "text-uppercase">{{flute.flute}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="form-group col">
+                                          <label class="col-form-label col-form-label-sm" for="liner">Outside Liner:</label>
+                                          <input type="text" class="form-control form-control-sm" name="liner" id="liner" placeholder ="N/A">
+                                    </div>
+                                    <div class="form-group col">
+                                          <label class="col-form-label col-form-label-sm" for="Adder">Adder:</label>
+                                          <input type="text" class="form-control form-control-sm" name="Adder" id="Adder" placeholder ="N/A">
+                                    </div>
+                                    <div class="form-group col">
+                                          <label class="col-form-label col-form-label-sm" for="joint">Pegado/Grapado:</label>
+                                          <select class="form-control" name="joint" id="joint" required>
+                                              <option selected disabled value="">Seleccione tipo</option>
+                                              <option value="1">SI</option>
+                                              <option value="0">NO</option>
+                                          </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group col-1">
+                                        <label class="col-form-label col-form-label-sm" for="type">Tipo:</label>
+                                        <select class="form-control" name="type" id="type" required>
+                                              <option selected disabled value="">Seleccione tipo</option>
+                                              <option value="FSC">FSC</option>
+                                              <option value="STD">STD</option>
+                                          </select>
+                                    </div>
+
+                                    <div class="form-group col-1">
+                                        <label class="col-form-label col-form-label-sm" for="printing">Impresión:</label>
+                                        <input type="text" class="form-control form-control-sm" name="printing" id="printing" placeholder ="N/A">
+                                    </div>
+
+                                    <div class="form-group col-1">
+                                        <label class="col-form-label col-form-label-sm" for="printing_porcent">% Impresión:</label>
+                                        <input type="text" class="form-control form-control-sm" name="printing_porcent" id="printing_porcent" placeholder ="N/A">
+                                    </div>
+
+                                    <div class="form-group col-1">
+                                        <label class="col-form-label col-form-label-sm" for="colors">Colores:</label>
+                                        <input type="text" class="form-control form-control-sm" name="colors" id="colors"placeholder ="N/A">
+                                    </div>
+                                </div>
+
+                                <div class="card-group">
+                                    <div class="card col-4 border ">
+                                        <div class="card-body">
+                                            <div class="form-group">
+                                                <label class="font-weight-bold">Blank Size</label>
+                                            </div>
+                                                <div class="form-row">
+                                                    <div class="form-group col">
+                                                      <label class="col-form-label col-form-label-sm" for="width_blank">Ancho:</label>
+                                                      <input type="number" step="0.001" class="form-control form-control-sm" name="width_blank" id="width_blank" placeholder ="N/A" >
+                                                    </div>
+
+                                                    <div class="form-group col">
+                                                      <label class="col-form-label col-form-label-sm" for="length_blank">Largo:</label>
+                                                      <input type="number" step="0.001" class="form-control form-control-sm" name="length_blank" id="length_blank"placeholder ="N/A" >
+                                                    </div>
+                                                    <div class="form-group col">
+                                                      <label class="col-form-label col-form-label-sm" for="blank_size_sf">Blank Size sf:</label>
+                                                      <input type="number" step="0.001" class="form-control form-control-sm" name="blank_size_sf" id="blank_size_sf"placeholder ="N/A" readonly>
+                                                    </div>
+                                                </div>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body border">
+                                            <div class="form-group col">
+                                                <label class="font-weight-bold"># Outs</label>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="width_out">Ancho:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="width_out" id="width_out" placeholder ="N/A">
+                                                </div>
+
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="length_out">Largo:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="length_out" id="length_out"placeholder ="N/A">
+                                                </div>
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="outs_cut">Total Outs per Cut:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="outs_cut" id="outs_cut"placeholder ="N/A" readonly>
+                                                </div>
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="total_sheets">Total hojas:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="total_sheets" id="total_sheets"placeholder ="N/A" readonly>
+                                                </div>
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="cutting_die">Troquel de corte:</label>
+                                                    <input type="text"  class="form-control form-control-sm" name="cutting_die" id="cutting_die"placeholder ="N/A">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="card-group">
+                                    <div class="card col-4 border">
+                                        <div class="card-body">
+                                            <div class="form-group">
+                                                <label class="font-weight-bold">Sheet Size</label>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="width_sheet">Ancho:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="width_sheet" id="width_sheet" placeholder ="N/A" readonly>
+                                                </div>
+
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="length_sheet">Largo:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="length_sheet" id="length_sheet"placeholder ="N/A" readonly>
+                                                </div>
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="sheet_size_sf">Sheet Size sf:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="sheet_size_sf" id="sheet_size_sf"placeholder ="N/A" readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card col-2 border">
+                                        <div class="card-body">
+                                            <div class="form-group">
+                                                <label class="font-weight-bold"></label>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="total_sf">Total SF:</label>
+                                                    <input type="number"  class="form-control form-control-sm" name="total_sf" id="total_sf" value="" readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="form-group col">
+                                                  <label class="font-weight-bold">Std Pack</label>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="stack"># Stacks:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="stack" id="stack" placeholder ="N/A" >
+                                                </div>
+
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="pieces_Stack">Piezas por stack:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="pieces_Stack" id="pieces_Stack" readonly placeholder ="N/A">
+                                                </div>
+                                                <div class="form-group col">
+                                                    <label class="col-form-label col-form-label-sm" for="pieces_unit">Piezas por unidad:</label>
+                                                    <input type="number" step="0.001" class="form-control form-control-sm" name="pieces_unit" id="pieces_unit"placeholder ="N/A" readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-success">
+                        <button type="submit" class="btn btn-info" id="add_quotitation" disabled>Crear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}sales.js"></script>
+
+<script>
+
+
+
+    
+    const container = document.querySelector('#add_quote');
+    const quantity = container.querySelector('#quantity');
+    const box = container.querySelector('#box');
+    const trim = container.querySelector('#trim');
+    const resistance = container.querySelector('#resistance');
+    const flute = container.querySelector('#flute');
+    ///blank Size
+    const width_blank = container.querySelector('#width_blank');
+    const length_blank = container.querySelector('#length_blank');
+    const blank_size_sf = container.querySelector('#blank_size_sf');
+    ///Outs
+    const width_out = container.querySelector('#width_out');
+    const length_out = container.querySelector('#length_out');
+    const outs_cut = container.querySelector('#outs_cut');
+    const total_sheets = container.querySelector('#total_sheets');
+    ////Sheet size
+    const width_sheet = container.querySelector('#width_sheet');
+    const length_sheet = container.querySelector('#length_sheet');
+    const sheet_size_sf = container.querySelector('#sheet_size_sf');
+    const total_sf = container.querySelector('#total_sf');
+    ////std pack
+    const stack = container.querySelector('#stack');
+    const pieces_Stack = container.querySelector('#pieces_Stack');
+    const pieces_unit = container.querySelector('#pieces_unit');
+
+
+    container.addEventListener('change', (e) =>{
+        var blank_size = (width_blank.value * length_blank.value)/144;
+        blank_size_sf.value =  blank_size ;
+        var outs_cut_input = (width_out.value * length_out.value);
+        outs_cut.value =  outs_cut_input ;
+        stack.value =  outs_cut_input ;
+        if (width_out.value != '' & length_out.value != '' ) {
+            var total_sheets_input = quantity.value / outs_cut_input;
+            total_sheets.value = total_sheets_input.toFixed(1) ;
+        }
+
+        width_sheet_input = width_blank.value * width_out.value;
+        length_sheet_input = length_blank.value * length_out.value;
+        if (trim.value == '' | trim.value == 0) {
+            width_sheet.value = width_sheet_input;
+            length_sheet.value = length_sheet_input;
+        }else{
+            width_sheet.value = (width_sheet_input+.75);
+            length_sheet.value = (length_sheet_input+.75);
+        }
+        if (width_sheet.value != '' & length_sheet.value != '' ) {
+            var sheet_size_sf_input = (width_sheet.value * length_sheet.value)/144;
+            sheet_size_sf.value = sheet_size_sf_input.toFixed(3) ;
+            total_sf.value =  total_sheets.value * sheet_size_sf.value ;
+        }
+        if (flute.value !='') {
+            pieces_Stack_input = 45/flute.value;
+            if (box.value == '' | box.value == 0) {
+                pieces_Stack.value=pieces_Stack_input;
+            }else{
+                pieces_Stack.value=pieces_Stack_input/2;
+            }
+            pieces_unit.value = pieces_Stack.value * stack.value;
+        }
+
+
+
+
+
+
+    });
+
+
+
+
+
+
+
+    $('.selectpicker').selectpicker({
+        liveSearch: true        }
+        );
+
+
+</script>
+{% endblock %}

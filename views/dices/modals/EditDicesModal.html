@@ -1,0 +1,61 @@
+<form action="{{APP_NAME ~ CONTROLLER}}update_inventory" method="post">
+    <div class="card">
+        <div class="card-body">
+
+            <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="number_part">Numero de parte</label>
+                    <input type="text" class="form-control" id="number_part" name="number_part" required value="{{dice.number_part}}">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="type">Tipo</label>
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="type" name="type"  >
+                        <option value="1" {{(dice.type == '1' ? 'selected' : '')}}>Dado</option>
+                        <option value="2" {{(dice.type == '2' ? 'selected' : '')}}>Lona</option>
+                        <option value="3" {{(dice.type == '3' ? 'selected' : '')}}>Lona parcial</option>
+                        <option value="4" {{(dice.type == '4' ? 'selected' : '')}}>Plasta suelta</option>
+                        <option value="5" {{(dice.type == '5' ? 'selected' : '')}}>Master</option>
+                        <option value="6" {{(dice.type == '6' ? 'selected' : '')}}>Emboss</option>
+                    </select>
+                </div>
+               <div class="col-md-4 mb-3">
+                    <label for="number_part">Revisión</label>
+                    <input type="text" class="form-control" id="revision" name="revision" value = "{{dice.revision}}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="client">Cliente</label>
+                    <input type="text" class="form-control" id="client" name = "client" value="{{dice.client}}" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="location">Ubicación</label>
+                    <input type="text" class="form-control" id="location" name="location" value="{{dice.location}}" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="location">Dueño</label>
+                    <input type="text" class="form-control" id="owner" name="owner" value="{{dice.owner}}" placeholder="Daylight/Otro">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-6 mb-3">
+                    <label for="number_part">Comentarios</label>
+                    <input type="text" class="form-control" id="comments" name="comments" value = "{{dice.comments}}">
+                </div>
+            </div>
+
+        </div>
+    </div>
+     <div class="modal-footer">
+        <input type="text" value="{{dice.id}}" name="id" id="id" hidden>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+    <script>
+        $('.selectpicker').selectpicker({
+        liveSearch: true
+        });
+    </script>

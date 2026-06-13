@@ -1,0 +1,95 @@
+    <form action="{{APP_NAME ~ CONTROLLER}}add_order" method="post" >
+
+        <div class="modal-body">
+            {# Etiquetas e input de formulario #}
+            <div class="form-group row">
+                <label for="requester_id" class="col-sm-3 col-form-label col-form-label-sm">Requisitor:</label>
+                <div class="col-sm-9">
+                    <input class="form-control form-control-sm d-none" readonly="readonly" id="requester_id" name="requester_id" value="{{dss_user.id}}"> {{dss_user.name }} {{dss_user.last_name}} </input>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="type" class="col-sm-3 col-form-label col-form-label-sm">Tipo:</label>
+                <div class="col-sm-9">
+                    <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" id="type" onChange="type_fail(this.value)" name="type" data-live-search="true" title="Elige uno" required>
+                        <option selected disabled value="">Seleccione tipo</option>
+                        {% for maintenancetype in maintenancetypes %}
+                        <option class = "text-capitalize" value="{{ maintenancetype.id }}" placeholder="Tipo" >{{ maintenancetype.maintenance_type }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group row d-none" id= "machine">
+                <label for="machinery_id" class="col-sm-3 col-form-label col-form-label-sm">Maquina:</label>
+                <div class="col-sm-9">
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="machinery_id" name="machinery_id" data-live-search="true" >
+                        <option selected disabled value="">N/A</option>
+                        {% for machinery in machinery %}
+                        <option value="{{ machinery.id }}">{{ machinery.machinery_description }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="description" class="col-sm-3 col-form-label col-form-label-sm">Descripción de la falla:</label>
+                <div class="col-sm-9">
+                    <textarea class="form-control" aria-label="With textarea" id="description" name="description" required></textarea>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="coments" class="col-sm-3 col-form-label col-form-label-sm">Comentarios:</label>
+                <div class="col-sm-9">
+                    <input type="coments" class="form-control form-control-sm" id="coments" name="coments">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button  class="btn btn-primary" id="save_button">Guardar</button>
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+        </div>
+    </form>
+
+    <script>
+        $('.selectpicker').selectpicker({
+        liveSearch: true
+        });
+
+        function type_fail(type) {
+            if (type == 1 || type == 4 || type == 5 ) {
+                $('div#machine').removeClass('d-none');
+            } else {
+                $('div#machine').addClass('d-none');
+                $('select#machinery_id').attr("required", false);
+            }
+        }
+
+
+        var button = document.getElementById("save_button");
+        button.addEventListener("click", function(){
+            $("#save_button").prop("disabled", true);
+            var requester_id = $("#requester_id").val();
+            var type         = $("#type").val();
+            var machinery_id = $("#machinery_id").val();
+            var description  = $("#description").val();
+            var coments      = $("#coments").val();
+            $.ajax({
+                method: "POST",
+                url: "/dss/maintenance/add_order",
+                data: { 
+                    requester_id: requester_id,
+                    type        : type,
+                    machinery_id: machinery_id,
+                    description : description,
+                    coments     : coments
+                 }
+            }).done(function( data ) {
+                window.location.reload();
+             });
+        });
+
+
+    </script>

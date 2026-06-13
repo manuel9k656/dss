@@ -1,0 +1,78 @@
+<form action="{{APP_NAME ~ CONTROLLER}}add_inventory" method="post">
+    <div class="card">
+        <div class="card-body">
+
+            <div class="form-row">
+                <div class="col-md-6 mb-3">
+                    <label for="number_part">Numero de parte</label>
+                    <input type="text" class="form-control" id="number_part" name="number_part" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="type">Tipo</label>
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="type" name="type" title="DADO/Lona" required>
+                        <option value="1">Dado</option>
+                        <option value="2">Lona</option>
+                        <option value="3">Lona parcial</option>
+                        <option value="4">Plasta suelta</option>
+                    </select>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="client">Cliente</label>
+                    <input type="text" class="form-control" id="client" name = "client" required>
+                </div>
+                 <div class="col-md-4 mb-3">
+                    <label for="location">Ubicación</label>
+                    <input type="text" class="form-control" id="location" name="location" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="location">Dueño</label>
+                    <input type="text" class="form-control" id="owner" name="owner" placeholder="Daylight/Otro">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-4 mb-3">
+                    <label for="client">Fecha de Llegada</label>
+                    <input type="date" class="form-control" id="date_acquisition" name = "date_acquisition" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="type">Estatus</label>
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="status" name="status" title="Estatus" required>
+                        <option value="1">Reparación</option>
+                        <option value="2">Mejora</option>
+                        <option value="3">Activo</option>
+                        <option value="4">Obsoleto</option>
+                        <option value="5">Validación</option>
+                        <option value="6">Cliente</option>
+                    </select>
+                </div>
+                 <div class="col-md-4 mb-3">
+                    <label for="number_part">Revisión</label>
+                    <input type="text" class="form-control" id="revision" name="revision" >
+                </div>
+            </div>
+
+            <div class="form-row">
+               <div class="col-md-6 mb-3">
+                    <label for="number_part">Comentarios</label>
+                    <input type="text" class="form-control" id="comments" name="comments" >
+                </div>
+            </div>
+        </div>
+    </div>
+     <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+    <script>
+        $('.selectpicker').selectpicker({
+        liveSearch: true
+        });
+    </script>
+
+
+    

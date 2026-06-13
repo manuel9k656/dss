@@ -1,0 +1,140 @@
+{% if page == 'new' %}
+<div class="card border-left-primary border border-dark">
+    <div class="card-body">
+      <div class="row">
+          <div class="col-12">
+              <div class="card">
+                  <div class="card-body">
+                      <div class="table-responsive">
+                          <table class="table table-hover table-sm w-100" id="items_mro_purchase">
+                              <thead>
+                                  <tr>
+                                      <th class="w-5">Id</th>
+                                      <th>Provedor</th>
+                                      <th>Descripción</th>
+                                      <th># Parte </th>
+                                      <th>Comentarios </th>
+                                      <th>Unidad </th>
+                                      <th>Cantidad </th>
+                                      <th class="w-10">Precio Unitario</th>
+                                      <th>Total</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                              {% for purchaseitem in purchaseitems %}
+                              <tr id="{{purchaseitem.id}}">
+                                  <td>{{purchaseitem.id}}</td>
+                                  <td><i class="fas fa-file-invoice text-success"  href="javascript:void(0);" data-toggle="modal" data-target="#view_quotationModal" data-id="{{purchaseitem.id}}"></i>   {{purchaseitem.supplier}} </td>
+                                  <td><i class="far fa-image text-success"  href="javascript:void(0);" data-toggle="modal" data-target="#view_pictureModal" data-id="{{purchaseitem.id}}"></i>  {{purchaseitem.description}}</td>
+                                  <td>{{purchaseitem.part_number}}</td>
+                                  <td>{{purchaseitem.comments}}</td>
+                                  <td>{{purchaseitem.udm}}</td>
+                                  <td>{{purchaseitem.qty}}</td>
+                                  <td style = "text-align:right">{{purchaseitem.unit_price}}</td>
+                                  <td style = "text-align:right">{{purchaseitem.total}}</td>
+                              </tr>
+                              {% endfor %}
+                              </tbody>
+                              <tfoot>
+                                  <tr>
+                                      <th>Id</th>
+                                      <th>Provedor</th>
+                                      <th>Descripción</th>
+                                      <th># Parte </th>
+                                      <th>Comentarios </th>
+                                      <th>Unidad </th>
+                                      <th>Cantidad </th>
+                                      <th>Precio Unitario</th>
+                                      <th>Total </th>
+                                  </tr>
+                              </tfoot>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% if page == 'approve' %}
+<div class="card border-left-primary border border-dark">
+    <div class="card-body">
+      <div class="row">
+          <div class="col-12">
+              <div class="card">
+                  <div class="card-body">
+                      <div class="table-responsive">
+                          <table class="table table-hover table-sm w-100" id="items_mro_purchase">
+                              <thead>
+                                  <tr>
+                                      <th class="w-5">Id</th>
+                                      <th>Provedor</th>
+                                      <th>Descripción</th>
+                                      <th># Parte </th>
+                                      <th>Comentarios </th>
+                                      <th>Unidad </th>
+                                      <th>Cantidad </th>
+                                      <th class="w-10">Precio Unitario</th>
+                                      <th>Total</th>
+                                      <th>Revisión R</th>
+                                      <th>Revisión G</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                              {% for purchaseitem in purchaseitems %}
+                              <tr id="{{purchaseitem.id}}">
+                                  <td>{{purchaseitem.id}}</td>
+                                  <td><i class="fas fa-file-invoice text-success"  href="javascript:void(0);" data-toggle="modal" data-target="#view_quotationModal" data-id="{{purchaseitem.id}}"></i>   {{purchaseitem.supplier}} </td>
+                                  <td><i class="far fa-image text-success"  href="javascript:void(0);" data-toggle="modal" data-target="#view_pictureModal" data-id="{{purchaseitem.id}}"></i>  {{purchaseitem.description}}</td>
+                                  <td>{{purchaseitem.part_number}}</td>
+                                  <td>{{purchaseitem.comments}}</td>
+                                  <td>{{purchaseitem.udm}}</td>
+                                  <td>{{purchaseitem.qty}}</td>
+                                  <td style = "text-align:right">{{purchaseitem.unit_price}}</td>
+                                  <td style = "text-align:right">{{purchaseitem.total}}</td>
+                                  {% if purchaseitem.rev_1 == "1" %}
+                                    <td class="bg-warning text-center">Espera </td>
+                                  {% endif %}
+                                  {% if purchaseitem.rev_1 == "2" %}
+                                    <td class="bg-success text-center ">Aprobada </td>
+                                    {% endif %}
+                                    {% if purchaseitem.rev_1 == "3" %}
+                                    <td class="bg-danger text-center ">Rechazado</td>
+                                      {% endif %}
+                                  {% if purchaseitem.rev_g == "1" %}
+                                      <td class="bg-warning text-center ">Espera </td>
+                                  {% endif %}
+                                  {% if purchaseitem.rev_g == "2" %}
+                                      <td class="bg-success text-center ">Aprobada </td>
+                                  {% endif %}
+                                  {% if purchaseitem.rev_g == "3" %}
+                                    <td class="bg-danger text-center ">Rechazado </td>
+                                  {% endif %}
+                              </tr>
+                              {% endfor %}
+                              </tbody>
+                              <tfoot>
+                                  <tr>
+                                      <th>Id</th>
+                                      <th>Provedor</th>
+                                      <th>Descripción</th>
+                                      <th># Parte </th>
+                                      <th>Comentarios </th>
+                                      <th>Unidad </th>
+                                      <th>Cantidad </th>
+                                      <th>Precio Unitario</th>
+                                      <th>Total </th>
+                                      <th>Revision R</th>
+                                      <th>Revision G</th>
+                                  </tr>
+                              </tfoot>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

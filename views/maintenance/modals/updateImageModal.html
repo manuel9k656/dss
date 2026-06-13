@@ -1,0 +1,10 @@
+<form action="{{ APP_NAME ~ CONTROLLER }}update_image" method="post" enctype="multipart/form-data">
+    <div class="modal-body">
+        <input id="input-b1" name="image" type="file" class="cif-file-picker" data-browse-on-zone-click="true">
+    </div>
+    <div class="modal-footer">
+    <input type="number" hidden value="{{machinery.id}}" name="id_image">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>

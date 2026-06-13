@@ -1,0 +1,166 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Ordenes Nuevas{% endblock %}
+
+{% block content_title %}Ordenes Nuevas{% endblock %}
+{% block cont %}Ordenes{% endblock %}
+{% block subcon %}Nuevas{% endblock %}
+
+{% block header %}{% endblock %}
+{% block content %}
+
+
+<style>
+    td.details-control {
+    background: url("{{IMAGES}}details_open.png") no-repeat center center;
+    cursor: pointer;
+
+    }
+    tr.shown td.details-control {
+        background: url("{{IMAGES}}details_close.png") no-repeat center center;
+    }
+</style>
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="new_order-tab" data-toggle="tab" href="#new_order" role="tab" aria-controls="new_order-tab" aria-selected="true">Nuevas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="pending_order-tab" data-toggle="tab" href="#pending_order" role="tab" aria-controls="pending_order-tab" aria-selected="false">Pendientes</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="close_order-tab" data-toggle="tab" href="#close_order" role="tab" aria-controls="close_order-tab" aria-selected="false">Cerradas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="new_order" role="tabpanel" aria-labelledby="new_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="orders_new_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="orders_new_table" data-add="{{ '15' in PRIVILEGES ? 1 : 0 }}" >
+                                <thead>
+                                    <tr>
+                                        <th class="w-5 text-center">Id</th>
+                                        <th style="width: 2%" ></th>
+                                        <th>Requisitor</th>
+                                        <th>Departamento</th>
+                                        <th>Prioridad </th>
+                                        <th class="text-center">Fecha Limite </th>
+                                        <th>Fecha de creacion </th>
+                                        <th>Acciones </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                       <th>Id</th>
+                                       <th></th>
+                                        <th>Requisitor</th>
+                                        <th>Departamento</th>
+                                        <th>Prioridad </th>
+                                        <th class="text-center">Fecha Limite </th>
+                                        <th>Fecha de creacion </th>
+                                        <th>Acciones </th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade show " id="pending_order" role="tabpanel" aria-labelledby="pending_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="orders_pending_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="orders_pending_table"  >
+                                <thead>
+                                    <tr>
+                                        <th class="w-5 text-center">Id</th>
+                                        <th style="width: 2%" ></th>
+                                        <th>Requisitor</th>
+                                        <th>Departamento</th>
+                                        <th>Prioridad </th>
+                                        <th>Estatus </th>
+                                        <th class="text-center">Fecha Limite </th>
+                                        <th>Fecha de creacion </th>
+                                        <th>Acciones </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                       <th>Id</th>
+                                       <th></th>
+                                        <th>Requisitor</th>
+                                        <th>Departamento</th>
+                                        <th>Prioridad </th>
+                                        <th>Estatus </th>
+                                        <th class="text-center">Fecha Limite </th>
+                                        <th>Fecha de creacion </th>
+                                        <th>Acciones </th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade show active" id="close_order" role="tabpanel" aria-labelledby="close_order">
+
+    </div>
+
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="view_quotationModal" tabindex="-1" role="dialog" aria-labelledby="view_quotationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="view_quotationModalLabel">Cotización</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="view_quotationModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="view_pictureModal" tabindex="-1" role="dialog" aria-labelledby="view_pictureModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered  modal-xl ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="view_pictureModalLabel">Agregar maquinaria</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="view_pictureModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}purchase.js"></script>
+{% endblock %}

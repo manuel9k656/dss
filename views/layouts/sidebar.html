@@ -1,0 +1,377 @@
+ <!-- Main Sidebar Container -->
+ <aside class="main-sidebar sidebar-dark-primary elevation-4">
+   <!-- Brand Logo -->
+   <a href="{{URL}}home/index" class="brand-link bg-blue text-sm">
+     <img src="{{IMAGES}}logo.png" alt="AdminLTE Logo" class="brand-image">
+     <span class="brand-text font-italic"><b>D</b>aylight <b>S</b>upport <b>S</b>ystem</span>
+   </a>
+
+   {% set NOTIFICACIONS = has_notifications(dss_user.department_id) %}
+   {% set NOTIFICACIONS = NOTIFICACIONS.notifications %}
+
+   <!-- Sidebar -->
+   <div class="sidebar">
+     <!-- Sidebar user panel (optional) -->
+     <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+       <div class="image">
+         <i class="fas fa-user fa-2x text-light"></i>
+       </div>
+       <div class="info">
+         <a href="#" class="d-block text-capitalize" >{{dss_user.name}} {{dss_user.last_name}} </a>
+       </div>
+       {% if NOTIFICACIONS != null %}
+       <div class="info">
+        <a class="badge badge-pill badge-primary" href="{{ APP_NAME}}click_up/follow_up">{{NOTIFICACIONS}}</a>
+        </div>
+       {% endif %}
+     </div>
+
+     <!-- Sidebar Menu -->
+     <nav class="mt-2">
+       <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <li class="nav-header">Cartas de Proceso</li>
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}process/number_part" class="nav-link {{ ( '/process/number_part' in URI ? 'active' : '' )}}">
+              <i class="nav-icon fas fa-envelope-open-text"></i><p>Numero de parte</p>
+            </a>
+          </li>
+
+          {% if '72' in PRIVILEGES %}
+          
+          <li class="nav-header">Tiempo Muerto</li>
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}timeout/time_out" class="nav-link {{ ( '/timeout/time_out' in URI ? 'active' : '' )}}">
+              <i class="nav-icon fas fa-hourglass-start"></i><p>Registro</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}timeout/reporter_machin" class="nav-link {{ ( '/timeout/reporter_machin' in URI ? 'active' : '' )}}">
+              <i class="nav-icon fas fa-list-ol"></i><p>Reporte Maquina</p>
+            </a>
+          </li>
+          {% endif %}
+          
+
+
+
+        
+         {% if '1' in PRIVILEGES %}
+         <li class="nav-header">Mantenimiento</li>
+         <li class="nav-item">
+           <a href="{{ APP_NAME}}maintenance/correctives" class="nav-link {{ ( '/maintenance/correctives' in URI ? 'active' : '' )}}">
+             <i class="nav-icon far fa-folder"></i>
+             <p>
+               Ordenes de trabajo
+             </p>
+           </a>
+         </li>
+         <li class="nav-item">
+           <a href="{{ APP_NAME}}maintenance/machinery" class="nav-link {{ ( '/maintenance/machinery' in URI ? 'active' : '' )}}">
+             <i class="nav-icon fas fa-list"></i>
+             <p>
+               Equipos
+             </p>
+           </a>
+         </li>
+         <li class="nav-item has-treeview">
+           <a href="{{ APP_NAME}}maintenance/clinicalfile" class="nav-link {{ ( '/maintenance/clinicalfile' in URI ? 'active' : '' )}}">
+             <i class="nav-icon fas fa-file-archive"></i>
+             <p>
+               Archivo clinico
+             </p>
+           </a>
+         </li>
+         <li class="nav-item has-treeview">
+          <a href="{{ APP_NAME}}maintenance/continuous_improvement" class="nav-link {{ ( '/maintenance/continuous_improvement' in URI ? 'active' : '' )}}">
+            <i class="nav-icon fas fa-tools"></i>
+            <p>
+              Mejora Continua
+            </p>
+          </a>
+        </li>
+         {% endif %}
+         {% if '16' in PRIVILEGES %}
+         <li class="nav-header">Dados y Lonas</li>
+         <li class="nav-item">
+           <a href="{{ APP_NAME}}dices/work_orders" class="nav-link {{ ( '/dices/work_orders' in URI ? 'active' : '' )}}">
+             <i class="nav-icon far fa-folder"></i><p>Ordenes de trabajo</p>
+           </a>
+         </li>
+         <li class="nav-item">
+          <a href="{{ APP_NAME}}dices/inventory" class="nav-link {{ ( '/dices/inventory' in URI ? 'active' : '' )}}">
+             <i class="nav-icon fas fa-list"></i>
+             <p>
+               Inventario
+             </p>
+           </a>
+         </li>
+         {# <li class="nav-item has-treeview">
+           <a href="{{ APP_NAME}}maintenance/clinicalfile" class="nav-link ">
+             <i class="nav-icon fas fa-file-archive"></i>
+             <p>
+               Archivo clinico
+             </p>
+           </a>
+         </li> #}
+         {% endif %}
+         {% if '63' in PRIVILEGES %}
+         <li class="nav-header">Diseño</li>
+         <li class="nav-item">
+           <a href="{{ APP_NAME}}design/activities" class="nav-link {{ ( '/design/activities' in URI ? 'active' : '' )}}">
+            <i class="nav-icon fas fa-list"></i><p>Control de actividades</p>
+           </a>
+         </li>
+         {% endif %}
+         {% if '43' in PRIVILEGES %}
+          <li class="nav-header">New Products Introductory</li>
+          {% if '61' in PRIVILEGES %}
+
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}clickup/follow_up" class="nav-link {{ ( '/clickup/follow_up' in URI ? 'active' : '' )}}">
+              <i class="nav-icon far fa-folder"></i>
+              <p>
+                NPI
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}clickup/task_pending" class="nav-link {{ ( '/clickup/task_pending' in URI ? 'active' : '' )}}">
+              <i class="nav-icon fas fa-tasks"></i>
+              <p>
+              Actividades pendienes
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}clickup/graph" class="nav-link {{ ( '/clickup/graph' in URI ? 'active' : '' )}}">
+            <i class=" nav-icon fas fa-chart-bar"></i>
+              <p>
+              Grafica
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}clickup/calendar" class="nav-link {{ ( '/clickup/calendar' in URI ? 'active' : '' )}}">
+              <i class="nav-icon far fa-calendar-alt"></i>
+              <p>
+              Calendario
+              </p>
+            </a>
+          </li>
+          {% endif %}
+          {% if '60' in PRIVILEGES %}
+          <li class="nav-item">
+            <a href="{{ APP_NAME}}prototype/prototypes" class="nav-link {{ ( '/prototype/prototypes' in URI ? 'active' : '' )}}">
+              <i class="nav-icon fas fa-archive"></i>
+              <p>
+              Muestras
+              </p>
+            </a>
+          </li>
+         {% endif %}
+
+         {% endif %}
+
+
+
+         {% if '27' in PRIVILEGES %}
+         <li class="nav-header">Montacargas y Camiones</li>
+         <li class="nav-item">
+           <a href="{{ APP_NAME}}truck/order_trucks" class="nav-link {{ ( '/truck/order_trucks' in URI ? 'active' : '' )}}">
+             <i class="nav-icon far fa-folder"></i>
+             <p>
+               Ordenes de trabajo
+             </p>
+           </a>
+         </li>
+         <li class="nav-item">
+          <a href="{{ APP_NAME}}truck/inventory_truck" class="nav-link {{ ( '/truck/inventory_truck' in URI ? 'active' : '' )}}">
+             <i class="nav-icon fas fa-truck"></i>
+             <p>
+               Inventario
+             </p>
+           </a>
+         </li>
+
+         {% endif %}
+         {% if '14' in PRIVILEGES %}
+
+         <li class="nav-header">Ventas nuevos productos</li>
+          {% if dss_user.id == 13 %}
+                <li class="nav-item">
+                  <a href="{{ APP_NAME}}sales/quoter" class="nav-link {{ ( '/sales/quoter' in URI or '/sales/add_quote' in URI ? 'active' : '' )}}">
+                    <i class="nav-icon fas fa-calculator "></i><p>Cotizador</p>
+                  </a>
+                </li>
+          {% endif %}
+            <!-- <li class="nav-item">
+              <a href="{{ APP_NAME}}sales/quotation" class="nav-link {{ ( '/sales/quotation' in URI or '/sales/add_quote' in URI ? 'active' : '' )}}">
+                <i class="nav-icon fas fa-file-invoice-dollar "></i><p>Cotización</p>
+              </a>
+            </li> -->
+
+            <li class="nav-item">
+              <a href="{{ APP_NAME}}sales/quotation_filtered" class="nav-link {{ ( '/sales/quotation_filtered' in URI ? 'active' : '' )}}">
+                <i class="nav-icon fas fa-file-invoice-dollar "></i><p>Cotización</p>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="{{ APP_NAME}}sales/elements_quote" class="nav-link {{ ( '/sales/elements_quote' in URI  ? 'active' : '' )}}">
+                <i class="nav-icon fas fa-box-open"></i><p>Elementos</p>
+              </a>
+            </li>
+
+
+
+            <li class="nav-item has-treeview {{ ( '/sales/new_clients' in URI or '/sales/dos_clients' in URI ? 'menu-open' : '' )}}">
+              <a href="#" class="nav-link {{ ( '/sales/new_clients' in URI or '/sales/dos_clients' in URI ? 'active' : '' )}}">
+                <i class="nav-icon fas fa-users"></i>
+                <p>Clientes
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="{{ APP_NAME}}sales/new_clients" class="nav-link {{ ( '/sales/new_clients' in URI ? 'active' : '' )}}">
+                    <i class="far fa-handshake nav-icon text-primary"></i><p>Nuevos</p>
+                  </a>
+                </li>
+              </ul>
+
+              <!-- <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="{{ APP_NAME}}sales/dos_clients" class="nav-link {{ ( '/sales/dos_clients' in URI ? 'active' : '' )}}">
+                    <i class="fas fa-handshake nav-icon text-primary"></i><p>DOS</p>
+                  </a>
+                </li>
+              </ul> -->
+            </li>
+            
+           {% if '23' in PRIVILEGES %}
+           <li class="nav-item has-treeview {{ ( '/sales/thickness' in URI  ? 'menu-open' : '' )}}">
+             <a href="#" class="nav-link {{ ( '/sales/thickness' in URI  ? 'active' : '' )}}">
+               <i class="nav-icon far fa-list-alt"></i>
+               <p>Tablas
+                 <i class="right fas fa-angle-left"></i>
+               </p>
+             </a>
+             <ul class="nav nav-treeview">
+               <li class="nav-item">
+                 <a href="{{ APP_NAME}}sales/thickness" class="nav-link {{ ( '/sales/thickness' in URI ? 'active' : '' )}}">
+                   <i class="far fa-circle nav-icon text-primary"></i>
+                   <p>Flauta/Espesor</p>
+                 </a>
+               </li>
+             </ul>
+           </li>
+           {% endif %}
+          {% endif %}
+
+
+         {% if '3' in PRIVILEGES %}
+         <li class="nav-header">Toolcrip</li>
+         <li class="nav-item">
+            <a href="{{ APP_NAME}}purchase/inventory" class="nav-link {{ ( '/purchase/inventory' in URI ? 'active' : '' )}}">
+            <i class="fas fa-boxes nav-icon"></i>
+            <p>Inventario
+            </p>
+          </a>
+        </li>
+
+         <li class="nav-item">
+          <a href="{{ APP_NAME}}purchase/items" class="nav-link {{ ( '/purchase/items' in URI ? 'active' : '' )}}">
+            <i class="fas fa-toolbox nav-icon"></i>
+             <p>
+              Numeros de parte
+             </p>
+           </a>
+         </li>
+
+         <li class="nav-item">
+          <a href="{{ APP_NAME}}purchase/providers" class="nav-link {{ ( '/purchase/providers' in URI ? 'active' : '' )}}">
+            <i class="fas fa-hands-helping nav-icon"></i>
+            <p>
+              Proveedores
+             </p>
+           </a>
+         </li>
+
+
+         {% endif %}
+
+         {% if '2' in PRIVILEGES %}
+         <li class="nav-header">Calibración</li>
+         <li class="nav-item">
+           <a href="{{ APP_NAME}}calibration/tools" class="nav-link {{ ( '/calibration/tools' in URI ? 'active' : '' )}}">
+             <i class="nav-icon fas fa-ruler"></i><p>Dispositivos</p>
+           </a>
+         </li>
+         {% if '26' in PRIVILEGES %}
+         <li class="nav-item">
+            <a href="{{ APP_NAME}}calibration/code_generator" class="nav-link {{ ( '/calibration/code_generator' in URI ? 'active' : '' )}}">
+              <i class="nav-icon fas fa-qrcode"></i><p>Certificado de Calidad</p>
+            </a>
+          </li>
+          {% endif %}
+         {% endif %}
+
+        {% if '5' in PRIVILEGES %}
+         <li class="nav-header">Pantallas</li>
+         <li class="nav-item">
+           <a href="{{ APP_NAME}}messages/form_save" class="nav-link ">
+             <i class="nav-icon fas fa-desktop"></i><p>Formulario</p>
+           </a>
+         </li>
+         <!-- <li class="nav-item">
+          <a href="{{ APP_NAME}}messages/screensaver" class="nav-link ">
+            <i class="nav-icon fas fa-desktop"></i><p>ScreenSaver</p>
+          </a>
+        </li> -->
+        {% endif %}
+
+        {% if '6' in PRIVILEGES %}
+          <li class="nav-header">Administración</li>
+
+            <li class="nav-item has-treeview menu-close">
+              <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-users-cog"></i>
+                <p>Usuarios
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="{{ APP_NAME}}administration/actives" class="nav-link ">
+                    <i class="far fa-circle nav-icon text-success"></i>
+                    <p>Activos</p>
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a href="{{ APP_NAME}}administration/actives" class="nav-link">
+                    <i class="far fa-circle nav-icon text-danger"></i>
+                    <p>Inactivos</p>
+                  </a>
+                </li>
+
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a href="{{ APP_NAME}}administration/privileges" class="nav-link ">
+                <i class="nav-icon"></i>
+                <i class="fas fa-unlock-alt"></i>
+                <p>
+                  Permisos
+                </p>
+              </a>
+            </li>
+          </li>
+        {% endif %}
+       </ul>
+     </nav>
+     <!-- /.sidebar-menu -->
+   </div>
+   <!-- /.sidebar -->
+ </aside>

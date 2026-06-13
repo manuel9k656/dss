@@ -1,0 +1,222 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Ventas - Cotizaciones{% endblock %}
+{% block head %}
+{{ parent() }}
+{% endblock %}
+{% block content_title %}Cotizaciones{% endblock %}
+{% block controller %}Ventas{% endblock %}
+{% block page %}Cotizaciones{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+<style>
+    .part{
+        background: #32cd3285;
+    }
+    .comodity{
+        background: #fbff0c85;
+    }
+    .set{
+        background: #00f1e580;
+    }
+    .tooling{
+        background-color: rgba(205, 134, 63, 0.582);
+    }
+    .bootstrap-select .dropdown-menu.inner {
+        height: 350px !important;
+        position: static;
+        float: none;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        -webkit-box-shadow: none;
+                box-shadow: none;
+        }
+
+</style>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="form_new_quote">
+                    <div class="form-row justify-content-end">
+                        <div class="form-inline" style="border: 1px; margin-right: 10px; padding: 0px;">
+                            <span style="margin-right: 15px; " class="font-weight-bold">Infografia: </span>
+                            <div class="badge badge-primary text-wrap" style="width: 6rem;margin-right: 15px">Set</div>
+                            <div class="badge badge-success text-wrap" style="width: 6rem;margin-right: 15px">Parte</div>
+                            <div class="badge badge-warning text-wrap" style="width: 6rem;margin-right: 15px">Comodity</div>
+                            <div class="badge tooling text-wrap" style="width: 6rem;margin-right: 15px">Tooling</div>
+                        </div>
+                        <a class="btn btn-info text-light" style="margin-right: 30px;" id="add_element_exist">+ Agregar elemento</a>
+                        <button class="btn btn-primary" type="submit">Guardar</button>
+                    </div>
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="custom-control-input" name="customSwitch1" id="customSwitch1">
+                        <label class="custom-control-label" for="customSwitch1">Cliente Nuevo</label>
+                    <div class="form-row" >
+                    </div>
+                    <div class="form-row" >
+                        <div class="col mb-3 row" hidden id="client_input">
+                            <div class="col">
+                                <label for="client">Cliente</label>
+                                <input type="text" class="form-control" name="client" id="client"  >
+                            </div>
+                            <div class="col-2">
+                                <label for="address">Direccion</label>
+                                <input type="text" class="form-control" name="address" id="address"  >
+                            </div>
+                             <div class="col-1">
+                                <label for="zip_code">Codigo Postal</label>
+                                <input type="text" class="form-control" name="zip_code" id="zip_code"  >
+                            </div>
+                             <div class="col-2">
+                                <label for="city">Ciudad</label>
+                                <input type="text" class="form-control" name="city" id="city"  >
+                            </div>
+                            <div class="col">
+                                <label for="contac">Contacto</label>
+                                <input type="text" class="form-control" name="contac" id="contac"  >
+                            </div>
+                            <div class="col">
+                                <label for="email">Email</label>
+                                <input type="text" class="form-control" name="email" id="email"  >
+                            </div>
+                            <div class="col">
+                                <label for="tel">Telefono</label>
+                                <input type="text" class="form-control" name="tel" id="tel"  >
+                            </div>
+                            <div class="col">
+                                <label for="business_name">Razon Social</label>
+                                <input type="text" class="form-control" name="business_name" id="business_name"  >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row" >
+                        <div class="col-md-2 mb-3" id="client_select">
+                            <label for="client_id">Cliente</label>
+                            <select class="form-control form-control-sm selectpicker " id="client_id" name="client_id" aria-describedby="client_id" required>
+                                <option selected  value="">Choose...</option>
+                                {% for customer in clients %}
+                                <option value="{{ customer.client_id }}"{{ ( customer.client_id == client_id ) ? 'selected' : '' }}>{{ customer.name | upper }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label for="project_name">Project Name:</label>
+                            <input type="text" class="form-control" name="project_name" id="project_name" >
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label for="requisitioner">Solicitado por:</label>
+                            <input type="text" class="form-control" name="requisitioner" id="requisitioner" >
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="comment">Comentarios</label>
+                            <input type="text" class="form-control" name="comment" id="comment" >
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label for="date_created" >Fecha Elaboracion: </label>
+                            <input type="date" class="form-control form-control-sm" id="date_created" name="date_created" required>
+                        </div>
+                    </div>
+                    <div id="div_elements" >
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}sales.js"></script>
+
+<script>
+
+    var div_elements = document.getElementById("div_elements");
+    var form_new_quote = document.getElementById('form_new_quote');
+    var add_element = document.getElementById("add_element");
+    var add_element_exist = document.getElementById("add_element_exist");
+    $('.selectpicker').selectpicker({liveSearch: true});
+
+    
+    if(add_element){
+        add_element.addEventListener("click",function(){
+            fetch('/dss/sales/add_element')
+            .then(response => response.text())
+            .then(content => $(div_elements).append(content))
+            .catch(error => console.error(error));
+        });
+    }
+
+    add_element_exist.addEventListener("click",function(){
+        fetch('/dss/sales/add_element_exist')
+        .then(response => response.text())
+        .then(content => $(div_elements).append(content))
+        .catch(error => console.error(error));
+    });
+    $(document).ready(function() {
+        $('#customSwitch1').change(function() {
+            if ($(this).is(':checked')) {
+                $('#client_input').removeAttr('hidden');
+                $('#client_select').attr('hidden', true);
+
+                $('#client').attr('required', true);
+                $('#client_id').removeAttr('required');
+
+            } else {
+                $('#client_input').attr('hidden', true);
+                $('#client_select').removeAttr('hidden');
+
+                $('#client_id').attr('required', true);
+                $('#client').removeAttr('required');
+            }
+            $('#client_id').val('');
+            $('#client').val('');
+            $('#address').val('');
+            $('#contac').val('');
+            $('#tel').val('');
+            $('#business_name').val('');
+            $('.selectpicker').selectpicker('render');
+            $('.selectpicker').selectpicker('refresh');
+        });
+    });
+    div_elements.addEventListener("change", function(event){
+        var form_row = event.target.parentNode.parentNode.parentNode;
+        var selected          = form_row.querySelector('select option:checked');
+        var price_input       = form_row.querySelector('input[name="price[]"]');
+        var quantity_input    = form_row.querySelector('input[name="qty_per_quote[]"]');
+        var price_total_input = form_row.querySelector('input[name="price_total[]"]');
+        if (event.target.tagName === 'SELECT') {
+            var price = selected.getAttribute('data-price');
+        }else{
+            var price = price_input.value
+        }
+        var quantity = quantity_input.value;
+            price_input.value = price;
+        var price_total = (price * quantity).toFixed(4);
+            price_total_input.value = price_total;
+        //}
+    })
+
+
+
+    form_new_quote.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form_new_quote);
+        fetch('/dss/sales/new_quote', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data === 0) {
+                window.location.href = '/dss/sales/quotation';
+              }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    });
+</script>
+{% endblock %}

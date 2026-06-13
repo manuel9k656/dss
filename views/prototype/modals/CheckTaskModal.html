@@ -1,0 +1,105 @@
+
+{% if pass == 'pass' %}
+<form action="{{APP_NAME ~ CONTROLLER}}finish_task" method="post">
+
+    <div class="modal-body">
+        {# Etiquetas e input de formulario #}
+        <div class="form-group row">
+            <label for="name" class="col-sm-3 col-form-label col-form-label-sm text-right">Actividad:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" value="{{activity.description}}" readonly> 
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="last_name" class="col-sm-3 col-form-label col-form-label-sm text-right">Departamento:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" value="{{activity.department_name}}" readonly>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="comment" class="col-sm-3 col-form-label col-form-label-sm text-right">Comentarios:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" name="comment" value="{{activity.comment}}" >
+            </div>
+        </div>
+        <input type="number" name="id" id="id" value="{{activity.id}}" hidden>
+        <input type="number" name="secuence" id="secuence" value="{{activity.secuence}}" hidden>
+        <input type="number" name="new_part_id" id="new_part_id" value="{{activity.new_part_id}}" hidden>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Finalizar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+{% endif %}
+{% if pass == 'cancel' %}
+<form action="{{APP_NAME ~ CONTROLLER}}cancel_task" method="post">
+
+    <div class="modal-body">
+        {# Etiquetas e input de formulario #}
+        <div class="form-group row">
+            <label for="name" class="col-sm-3 col-form-label col-form-label-sm text-right">Actividad:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" value="{{activity.description}}" readonly> 
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="last_name" class="col-sm-3 col-form-label col-form-label-sm text-right">Departamento:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" value="{{activity.department_name}}" readonly>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="comment" class="col-sm-3 col-form-label col-form-label-sm text-right">Comentarios:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" name="comment_new" required >
+            </div>
+        </div>
+        <input type="number" name="id" id="id" value="{{activity.id}}" hidden>
+        <input type="number" name="secuence" id="secuence" value="{{activity.secuence}}" hidden>
+        <input type="number" name="new_part_id" id="new_part_id" value="{{activity.new_part_id}}" hidden>
+        <input type="text" class="form-control form-control-sm" name="comment" value="{{activity.comment}}" hidden>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Finalizar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+{% endif %}
+
+
+{% if pass == 'comment' %}
+<form action="{{APP_NAME ~ CONTROLLER}}comment_task" method="post">
+
+    <div class="modal-body">
+        {# Etiquetas e input de formulario #}
+        <div class="form-group row">
+            <label for="name" class="col-sm-3 col-form-label col-form-label-sm text-right">Actividad:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" value="{{activity.description}}" readonly> 
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="last_name" class="col-sm-3 col-form-label col-form-label-sm text-right">Departamento:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" value="{{activity.department_name}}" readonly>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="comment" class="col-sm-3 col-form-label col-form-label-sm text-right">Comentarios:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control form-control-sm" name="comment_new" required >
+            </div>
+        </div>
+        <input type="number" name="id" id="id" value="{{activity.id}}" hidden>
+        <input type="number" name="secuence" id="secuence" value="{{activity.secuence}}" hidden>
+        <input type="number" name="new_part_id" id="new_part_id" value="{{activity.new_part_id}}" hidden>
+        <input type="text" class="form-control form-control-sm" name="comment" value="{{activity.comment}}" hidden>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Finalizar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+{% endif %}
+

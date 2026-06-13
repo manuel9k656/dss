@@ -1,0 +1,108 @@
+<form action="{{ APP_NAME ~ CONTROLLER }}Edithtruck" method="post">
+    <div class="modal-body">
+        <div class="form-row">
+            <div class="form-group col">
+                <label for="id_local" >ID Maquina: </label>
+                <div class="col">
+                <input type="text" class="form-control form-control-sm" id="id_local" name="id_local" value="{{truck.id_local}}">
+            </div>
+            </div>
+
+            <div class="form-group col">
+                <label for="description" >Descripcion </label>
+                <div class="col">
+                    <input type="text" class="form-control form-control-sm" id="description" name="description" value="{{truck.description}}">
+                </div>
+            </div>
+
+            <div class="form-group col">
+                <label for="type">Tipo:</label>
+                <select class="form-control custom-select form-control-sm selectpicker border" id="type"  name="type" required value="{{truck.type}}">
+                    <option value="1" {{(truck.type == '1' ? 'selected' : '')}}>Montacargas</option>
+                    <option value="2" {{(truck.type == '2' ? 'selected' : '')}}>Rabon</option>
+                    <option value="3" {{(truck.type == '3' ? 'selected' : '')}}>Tractor</option>
+                    <option value="4" {{(truck.type == '4' ? 'selected' : '')}}>Camion</option>
+                  </select>
+            </div>
+            
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group col-md-2">
+                <label for="model">Modelo:</label>
+                <input type="text" class="form-control form-control-sm" id="model" name="model" value="{{truck.model}}">
+            </div>
+
+            <div class="form-group col-md-2">
+                <label for="trademark">Marca:</label>
+                <input type="text" class="form-control form-control-sm" id="trademark" name="trademark" value="{{truck.trademark}}">
+            </div>
+
+            <div class="form-group col">
+                <label for="serial_number">Numero de serie:</label>
+                <input type="text" class="form-control form-control-sm" id="serial_number" name="serial_number" value="{{truck.serial_number}}">
+            </div>
+            <div class="form-group col-md-2">
+                <label for="serial_number">Placa:</label>
+                <input type="text" class="form-control form-control-sm" id="enrollment" name="enrollment" value="{{truck.enrollment}}" >
+            </div>
+
+        </div>
+
+
+
+        <div class="form-row">
+            <div class="form-group col">
+                <label for="comments">Comentarios:</label>
+                <input type="text" class="form-control form-control-sm" id="comments" name="comments" value="{{truck.comments}}">
+            </div>
+                {% if truck.responsable_id == "" %}
+                <div class="form-group col-md-3">
+                    <label for="responsable" class="col-sm-3 col-form-label col-form-label-sm">Responsable: </label>
+                    <div class="col-sm-9">
+                        <select class="form-control" name="responsable_id">
+                        <option selected disabled value="">Seleccionar...</option>
+                            {% for user in users %}
+                                {% if user.department_id == 4 %}
+                                <option value="{{ user.id }}">{{ user.name | title ~ ' ' ~  user.last_name | title }}</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="form-group colcol-md-3">
+                <label for="responsable" class="col-sm-3 col-form-label col-form-label-sm">Responsable: </label>
+                <div class="col-sm-9">
+                    <select class="form-control" name="responsable_id" value="{{truck.responsable_id}}">
+                        {% for user in users %}
+                            {% if user.department_id == 4 %}
+                            <option value="{{ user.id }}">{{ user.name | title ~ ' ' ~  user.last_name | title }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+
+
+
+
+
+    <div class="modal-footer">
+        <input type="hidden" value="{{truck.id}}" id="id" name = "id">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+
+    <script>
+        $('.selectpicker').selectpicker({
+        liveSearch: true
+        });
+    </script>

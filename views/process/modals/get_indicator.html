@@ -1,0 +1,23 @@
+<div class="card shadow border-left-primary col-md-12"  style="{{ (name=="Velocidad")  ? 'width: 40%;' : 'width: 100%;' }}  margin-bottom: 10px; background-color: rgba(201, 205, 209, 0.212);">
+    <h1 class="card-title font-weight-bold" style="margin-left: 15px; margin-top: 10px; ">{{name}} </h1>
+    <div class="card-body">
+        <div class="row">
+            {% for indicator in indicators %}
+            <div class="form-group col" style="padding-left: 5px; display: flex;flex-direction: column; align-items: center;justify-content: center;width: 100%;height: auto; padding:20px;">
+                <label for="{{indicator.id}}" style="height: 2.5rem;">{{ indicator.name}}</label>
+                {% if indicator.img != null  %}
+                    <p style="align-items: center;position: relative;display: flex;flex-direction: column;">
+                        <img src="{{IMAGES}}icons/{{indicator.img}}.png" class="icon">
+                    </p>
+
+                {% else %}
+                <p style="align-items: center;position: relative;display: flex;flex-direction: column; border-color: rgba(201, 205, 209, 0.212);">
+                    <a class="icon" style="background-color: rgba(201, 205, 209, 0.212); border-color: rgba(201, 205, 209, 0.212); border: 0px;"></a>
+                </p>
+                {% endif %}
+                <input class="form-control form-control-sm" type="text" name="{{ indicator.id}}" id="{{ indicator.id}}"></input>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>

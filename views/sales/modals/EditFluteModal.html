@@ -1,0 +1,22 @@
+
+  <form action="{{ APP_NAME ~ CONTROLLER}}edit_flute" method="post">
+    <div class="modal-body">
+            <div class = "form-group row">
+                <label for="flute">Flauta</label>
+                <input type="text" class="form-control form-control-sm" name="flute" id="flute" value="{{flute.flute}}" required >
+            </div>
+        <div class = "form-group row">
+
+            <label for="thickness">Espesor</label>
+            <input type="number" step="0.0001" min="0.0" class="form-control form-control-sm" name=" thickness" id="thickness" value="{{flute.thickness}}" required>
+        </div>
+    </div>
+    <div class="modal-footer">
+            <div class="modal-footer-center">
+                    <input type="number" hidden value="{{flute.id}}" name="id">
+
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            </div>
+    </div>
+</form>

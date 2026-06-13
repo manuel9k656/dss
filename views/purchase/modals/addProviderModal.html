@@ -1,0 +1,86 @@
+<form action="{{APP_NAME ~ CONTROLLER}}add_provider" method="POST">
+
+        <div class="modal-body">
+            <div class="form-row col-md-12">
+              <div class="form-group col-md-4">
+                  <label for="name" class=" col-form-label col-form-label-sm text-right">Nombre: </label>
+                  <input type="text" class="form-control form-control-sm" id="name" name="name">
+              </div>
+
+              <div class="form-group col-md-4">
+                  <label for="razon_social" class=" col-form-label col-form-label-sm text-right">Razón social: </label>
+                  <input type="text" class="form-control form-control-sm" id="razon_social" name="razon_social">
+              </div>
+            </div>
+
+            <div class="form-row col-md-12">
+                <div class="form-group col-md-6">
+                    <label for="contact" class=" col-form-label col-form-label-sm text-right">Contacto: </label>
+                    <input type="text" class="form-control form-control-sm" id="contact" name="contact">
+                </div>
+  
+                <div class="form-group col-md-6">
+                    <label for="contact_2" class=" col-form-label col-form-label-sm text-right">Contacto 2: </label>
+                    <input type="text" class="form-control form-control-sm" id="contact_2" name="contact_2">
+                </div>
+              </div>
+
+            <div class="form-row col-md-12">
+              <div class="form-group col-md-6">
+                  <label for="phone" class=" col-form-label col-form-label-sm text-right">Telefono: </label>
+                  <input type="text" class="form-control form-control-sm" id="phone" name="phone">
+              </div>
+
+              <div class="form-group col-md-6">
+                  <label for="phone_2" class=" col-form-label col-form-label-sm text-right">Telfono 2: </label>
+                  <input type="text" class="form-control form-control-sm" id="phone_2" name="phone_2">
+              </div>
+            </div>
+
+           
+
+
+            <div class="form-row col-md-12">
+                <div class="form-group col-md-6">
+                    <label for="email" class=" col-form-label col-form-label-sm text-right">Email: </label>
+                    <input type="email" class="form-control form-control-sm" id="email" name="email">
+                </div>
+  
+                <div class="form-group col-md-6">
+                    <label for="email_2" class=" col-form-label col-form-label-sm text-right">Email 2: </label>
+                    <input type="email" class="form-control form-control-sm" id="email_2" name="email_2">
+                </div>
+              </div>
+              <div class="form-row col-md-12">
+                <div class="form-group col-md-4">
+                    <label for="address" class=" col-form-label col-form-label-sm text-right">Direccion: </label>
+                    <input type="text" class="form-control form-control-sm" id="address" name="address">
+                </div>
+  
+                <div class="form-group col-md-2">
+                    <label for="zip_code" class=" col-form-label col-form-label-sm text-right">Codigo Postal: </label>
+                    <input type="text" class="form-control form-control-sm" id="zip_code" name="zip_code">
+                </div>
+                <div class="form-group col-md-3">
+                    <label for="city" class=" col-form-label col-form-label-sm text-right">Ciudad: </label>
+                    <input type="text" class="form-control form-control-sm" id="city" name="city">
+                </div>
+                <div class="form-group col-md-3">
+                    <label for="state" class=" col-form-label col-form-label-sm text-right">Estado: </label>
+                    <input type="text" class="form-control form-control-sm" id="state" name="state">
+                </div>
+              </div>
+        </div>
+    <div  class="modal-footer">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+
+
+</form>
+
+<script>
+  $('.selectpicker').selectpicker({
+     liveSearch: true
+  });
+</script>
+

@@ -1,0 +1,118 @@
+
+    <div class="modal-body">
+        <div class="card shadow border-left-primary">
+            <div class="card-body">
+                <div class="text-l font-weight-bold text-success text-uppercase mb-1">Orden de trabajo {{maintenances.id}} </div>
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label for="inputEmail4">Solicitante</label>
+                        <input type="text" class="form-control" id="inputEmail4" readonly value="{{maintenances.requester}}" >  </input>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label for="inputPassword4">Tipo</label>
+                        <input type="text" class="form-control" id="inputPassword4" readonly value= "{{maintenances.maintenance_type}}">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="inputAddress">Maquina</label>
+                        <input type="text" class="form-control" id="inputAddress" readonly value="{{maintenances.machinery_description}}">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="status"> Estatus</label>
+                        {% if maintenances.status_name == "asignada" %}
+                        <input type="text" class="form-control text-capitalize bg-warning " name="status" id="status"  readonly value= "{{maintenances.status_name}}">
+                        {% endif %}
+                        {% if maintenances.status_name == "atendida" %}
+                        <input type="text" class="form-control text-capitalize bg-orange " name="status" id="status"  readonly value= "{{maintenances.status_name}}">
+                        {% endif %}
+                        {% if maintenances.status_name == "finalizada" %}
+                        <input type="text" class="form-control text-capitalize bg-success " name="status" id="status"  readonly value= "{{maintenances.status_name}}">
+                        {% endif %}
+                        {% if maintenances.status_name == "rechazada" %}
+                        <input type="text" class="form-control text-capitalize bg-danger " name="status" id="status"  readonly value= "{{maintenances.status_name}}">
+                        {% endif %}
+                        {% if maintenances.status_name == "nueva orden" %}
+                        <input type="text" class="form-control text-capitalize " name="status" id="status"  readonly value= "{{maintenances.status_name}}">
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                    <label for="inputAddress2">Descripción</label>
+                    <input type="text" class="form-control" id="inputAddress2" value="{{maintenances.description}}" readonly>
+                    </div>
+                    <div class="form-group col-md-6">
+                    <label for="inputAddress2">Comentarios</label>
+                    <input type="text" class="form-control" id="inputAddress2" value="{{maintenances.comments}}" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-3">
+                        <label for="inputCity">Responsable</label>
+                        <input type="text" class="form-control" id="inputCity" placeholder="n/a" value="{{maintenances.responsable}}" readonly>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label for="inputState">Tipo de reparacion</label>
+                        <input type="text" class="form-control text-capitalize" id="inputCity" placeholder="n/a" value="{{maintenances.repair_type}}" readonly>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="inputState">Descripción</label>
+                        <input type="text" class="form-control text-capitalize" id="inputCity" placeholder="n/a" value="{{maintenances.repair_type_description}}" readonly>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="inputState">Tiempo muerto</label>
+                        {% if maintenances.maintenance_type == "Correctivo" and maintenances.time_out == NULL %}
+                            <input type="text" class="form-control text-danger" id="inputCity" value="{{diff.d}} dias, {{diff.h}}  horas, {{diff.i}} minutos " readonly >
+                            {% endif %}
+                        {% if maintenances.maintenance_type == "Correctivo" and maintenances.time_out != NULL %}
+                            <input type="text" class="form-control text-danger" id="inputCity" value="{{day}} dias {{hour}} horas {{min}} minutos / Cerrado" readonly >
+                            {% endif %}
+                        {% if maintenances.maintenance_type != "Correctivo" %}
+                            <input type="text" class="form-control" id="inputCity" value="" placeholder="N/A" readonly >
+                        {% endif %}
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <label for="inputAddress2">Acciones de reparación</label>
+                    <input type="text" class="form-control" id="inputAddress2" value="{{maintenances.corrective_actions}}" readonly placeholder="N/A" >
+                </div>
+                                <div class="form-row">
+                    <div class="form-group col-md-2_4">
+                        <label for="inputEmail4">Fecha de creación</label>
+                        <input type="text" class="form-control" id="inputEmail4" readonly value="{{maintenances.date_added}}" >
+                    </div>
+                    <div class="form-group col-md-2_4">
+                        <label for="inputPassword4">Fecha de Asignación</label>
+                        <input type="text" class="form-control" id="inputPassword4" readonly value= "{{maintenances.date_assignment}}"placeholder="N/A">
+                    </div>
+                    <div class="form-group col-md-2_4">
+                        <label for="inputAddress">Fecha de atención</label>
+                        <input type="text" class="form-control" id="inputAddress" readonly value="{{maintenances.date_attention}}"placeholder="N/A">
+                    </div>
+                       <div class="form-group col-md-2_4">
+                        <label for="inputPassword4">Fecha de recahzo</label>
+                        <input type="text" class="form-control" id="inputPassword4" readonly value= "{{maintenances.date_rejection}}" placeholder="N/A">
+                    </div>
+                    <div class="form-group col-md-2_4">
+                        <label for="inputPassword4">Fecha de finalización</label>
+                        <input type="text" class="form-control" id="inputPassword4" readonly value= "{{maintenances.date_finish}}" placeholder="N/A">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    <div class="modal-footer">
+        {# <input  type="hidden" name="number_part_id" value="{{ part.number_part_id }}">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button> #}
+    </div>
+</form>
+
+
+<script>
+    $('.selectpicker').selectpicker({
+        liveSearch: true
+    });
+</script>

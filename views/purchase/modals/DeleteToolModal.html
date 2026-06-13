@@ -1,0 +1,16 @@
+<form action="{{ APP_NAME ~ CONTROLLER }}delete_tool" method="post">
+    <div class="modal-body ">
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <strong>Seguro</strong> que desea eliminar esa herramienta.
+              </div>
+        <div class="form-row col-md-12">
+            <label for="description">Comentarios</label>
+            <input type="text" class="form-control"  required name="comments" >
+          </div>
+        <input type="text" value="{{item.id}}" name="id" id="id" hidden>
+        <input type="text" value="{{item.item_id}}" name="item_id" id="item_id" hidden>
+    </div>
+    <div class="modal-footer">
+      <button type="submit" class="btn btn-danger">Guardar</button>
+    </div>
+</form>

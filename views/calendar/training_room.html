@@ -1,0 +1,42 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Calendario{% endblock %}
+
+{% block content_title %}Sala de Entrenamiento{% endblock %}
+{% block cont %}Calendartio{% endblock %}
+{% block subcon %}Entrenamiento{% endblock %}
+{% block header %}
+
+
+
+{% endblock %}
+{% block content %}
+
+<script
+	src='https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js'></script>
+<script>
+    $(function(){
+	$.ajax({
+		url : 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/oportuno?token=8cc331abc573c18b0f5db5b89a3424d39eea9120ef232a5709d02934f8731955',
+		dataType : 'json', //JSONP is used to make a cross-site request
+		success : function(response) {  //Response handler
+			var series=response.bmx.series;
+            var dollar = series[0]['datos'][0]['dato'];
+		}
+	});
+});
+</script>
+</head>
+<body>
+<table id='result'>
+
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}calendar.js"></script>
+
+
+
+
+{% endblock %}

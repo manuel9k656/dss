@@ -1,0 +1,18 @@
+{% for picture in pictures %}
+    <div class="modal-body">
+        <img src="/picture_repair/{{ picture.name}}?r={{ microtime }}" type="application/pdf" width="100%" height="700px" />
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+    </div>
+{% endfor %}
+
+
+{% for pictur in pictures_old %}
+    <div class="modal-body">
+        <img src="/picture_repair_old/{{ pictur.name}}?r={{ microtime }}" type="application/pdf" width="100%" height="700px" />
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+    </div>
+{% endfor %}

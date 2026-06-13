@@ -1,0 +1,165 @@
+.alertify .ajs-dialog {
+  top: 50%;
+  transform: translateY(-50%);
+  margin: auto;
+}
+
+.ajs-ok {
+  animation-duration: 0.3s !important;
+}
+
+@keyframes spring {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+
+  10% {
+    transform: scale(1.2, 0.6);
+  }
+
+  30% {
+    transform: scale(0.8, 1.1) translateY(-50px);
+  }
+
+  50% {
+    transform: scale(1) translateY(0);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.ball {
+  animation: spring 2s;
+  animation-timing-function: ease;
+  animation-iteration-count: infinite;
+}
+
+.table {
+  font-family: 'Open Sans', sans-serif;
+  font-family: 'Orbitron', sans-serif;
+  font-family: 'Overpass', sans-serif;
+  font-size: 15px;
+}
+
+.bg-custom-warning {
+  background-color: #fd7e14 !important;
+}
+
+.border-left-primary {
+  border-left: 0.25rem solid #4e73df !important;
+}
+.border-left-blue {
+  border-left: 0.25rem solid #0d5ff7 !important;
+}
+
+.border-bottom-primary {
+  border-bottom: 0.25rem solid #4e73df !important;
+}
+
+.border-left-secondary {
+  border-left: 0.25rem solid #858796 !important;
+}
+
+.border-bottom-secondary {
+  border-bottom: 0.25rem solid #858796 !important;
+}
+
+.border-left-success {
+  border-left: 0.25rem solid #779B59 !important;
+}
+
+.border-bottom-success {
+  border-bottom: 0.25rem solid #779B59 !important;
+}
+
+.border-left-info {
+  border-left: 0.25rem solid #36b9cc !important;
+}
+
+.border-bottom-info {
+  border-bottom: 0.25rem solid #36b9cc !important;
+}
+
+.border-left-warning {
+  border-left: 0.25rem solid #f6c23e !important;
+}
+
+.border-bottom-warning {
+  border-bottom: 0.25rem solid #f6c23e !important;
+}
+
+.border-left-danger {
+  border-left: 0.25rem solid #e74a3b !important;
+}
+
+.border-bottom-danger {
+  border-bottom: 0.25rem solid #e74a3b !important;
+}
+
+.border-left-light {
+  border-left: 0.25rem solid #f8f9fc !important;
+}
+
+.border-bottom-light {
+  border-bottom: 0.25rem solid #f8f9fc !important;
+}
+
+.border-left-dark {
+  border-left: 0.25rem solid #5a5c69 !important;
+}
+
+.border-bottom-dark {
+  border-bottom: 0.25rem solid #5a5c69 !important;
+}
+
+.hover-success:hover {
+  background-color: var(--success);
+  color: var(--light) !important;
+}
+
+.btn-circle.btn-xl {
+  width: 70px;
+  height: 70px;
+  padding: 10px 16px;
+  border-radius: 35px;
+  font-size: 24px;
+  line-height: 1.33;
+}
+
+.btn-circle {
+  width: 30px;
+  height: 30px;
+  padding: 6px 0px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.42857;
+}
+
+@media screen and (min-width: 578px) {
+  table.table {
+    font-size: 15px;
+  }
+  button.btn-sm {
+    font-size: 15px;
+  }
+}
+
+/* If the screen size is 600px wide or less, set the font-size of <div> to 30px */
+@media screen and (max-width: 576px) {
+  table.table {
+    font-size: 11px;
+  }
+  button.btn-sm {
+    font-size: 11px;
+  }
+}
+
+.ball {
+  animation: spring 2s;
+  animation-timing-function: ease;
+  animation-iteration-count: infinite;
+  padding: 10px;
+}

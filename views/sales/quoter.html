@@ -1,0 +1,61 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Ventas - Cotizador{% endblock %}
+{% block head %}
+{{ parent() }}
+{% endblock %}
+{% block content_title %}Cotizador{% endblock %}
+{% block controller %}Ventas{% endblock %}
+{% block page %}Cotizador{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow border-left-primary">
+            <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="required_by">Requerido por:</label>
+                            <input type="text" class="form-control form-control-sm" id="required_by" readonly value="{{ dss_user.name }} {{ dss_user.last_name }}">
+                            <input type="number" name="requester_id" hidden value="{{dss_user.id}}">
+                            <input type="email" name="email" hidden value="{{dss_user.email}}">
+                        </div>
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="department_name">Departamento:</label>
+                            <input type="text" class="form-control form-control-sm" id="department_name" readonly value="{{ dss_user.department_name }}">
+                            <input type="numer" name="department_id" value="{{dss_user.department_id}}" hidden>
+                        </div>
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="comments">Prioridad:</label>
+                            <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" id="priority" name="priority" data-live-search="true" title="Elige la prioridad" required>
+                                <option value="0">Normal</option>
+                                <option value="1">Urgente</option>
+                            </select>
+                        </div>
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="date_added">Fecha requerida:</label>
+                            <input type="date" class="form-control form-control-sm" id="date_added" readonly value="{{ 'now' | date('Y-m-d') }}">
+                        </div>
+                        <div class="form-group col">
+                            <label class="col-form-label col-form-label-sm" for="due_date">Fecha límite de entrega:</label>
+                            <input type="date" class="form-control form-control-sm" id="due_date" name="due_date" required>
+                        </div>
+                        <div class="form-group col-1">
+                            <a class="btn btn-success btn-sm btn-block text-light" onClick="add_purchase_item()" style="margin-top:31px"><i class="fas fa-plus"></i> Agregar línea</a>
+                        </div>
+                        <div class="form-group col-1">
+                            <button class="btn btn-primary btn-sm btn-block text-light" type="submit"  style="margin-top:31px"> Guardar</button>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}sales.js"></script>
+
+{% endblock %}

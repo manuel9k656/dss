@@ -1,0 +1,36 @@
+<div class="alert alert-light alert-dismissible fade show border-left-dark w-100" role="alert">
+    <div class="form-row price_clase">
+        <div class="form-group col-md-4">
+            <label class="col-form-label col-form-label-sm" for="npi_required">No de parte (Componente)</label>
+            <select  class="form-control form-control-sm  border selectpicker" name="npi_required[]" data-live-search="true" title="Seleccione el rol" required>
+                <option selected disabled>Selecione</option>
+                {% for item in items %}
+                <option value="{{ item.id }}" data-price="{{ item.price }}" class="font-weight-bold text-dark {{ (item.type == 1) ? 'comodity' : (item.type == 0) ? 'part' : (item.type == 3) ? 'tooling' : 'set' }}">{{ item.id | upper }} - {{ item.number_part | upper }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label class="col-form-label col-form-label-sm " for="qty_per_quote">Cantidad</label>
+            <input type="number" min="1" step="1" class="form-control form-control-sm " name="qty_per_quote[]" required>
+        </div>
+        <div class="form-group col-md-2">
+            <label class="col-form-label col-form-label-sm" for="price">Precio Unitario</label>
+            <input type="number" min="0" max="1000000" step="0.0001" class="form-control form-control-sm" name="price[]" required>
+        </div>
+        <div class="form-group col-md-2">
+            <label class="col-form-label col-form-label-sm" for="price_total">Precio</label>
+            <input type="number" min="0" step="0.0001" class="form-control form-control-sm" name="price_total[]" required>
+        </div>
+        <input type="text" hidden class="form-control form-control-sm" name="active[]" value="n/a">
+
+    </div>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+<script>
+$('.selectpicker').selectpicker();
+
+
+</script>

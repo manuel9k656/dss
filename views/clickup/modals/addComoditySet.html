@@ -1,0 +1,45 @@
+<div class="alert alert-light alert-dismissible fade show border-left-dark w-100" role="alert">
+    <div class="card-body" style="padding: 0%;">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <div class="form-row">
+            <input type="text" name="type_son" value="4" hidden>
+            <div class="form-group" style="width: 12%;">
+                <label for="number_part" class="col-form-label-sm">Número de parte</label>
+                <input type="text" class="form-control form-control-sm " id="number_part" name="part[]"  >
+            </div>
+            <div class="form-group col-2">
+                <label for="" class="col-form-label-sm">Estilo</label>
+                <input type="text" class="form-control form-control-sm" id="style" name="styles[]" >
+            </div>
+            <div class="form-group col-1" hidden>
+                <label for="" class="col-form-label-sm">Clase</label>
+                <select class="form-control form-control-sm selectpicker border"  name="is_fsc[]" data-live-search="true" value="0">
+                    <option value="0">Standar</option>
+                    <option value="1">FSC</option>
+                </select>
+            </div>
+            <div class="form-group col-3">
+                <label for="" class="col-form-label-sm">Descripcion</label>
+                <input type="text" class="form-control form-control-sm" name="description[]">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-1">
+                <label for="Internal_measures_length" class="col-form-label-sm">Largo</label>
+                <input type="number" min="0" step="0.0001" class="form-control form-control-sm" name="Internal_measures_length[]" required placeholder="Largo" >
+            </div>
+            <div class="form-group col-1">
+                <label for="Internal_measures_width" class="col-form-label-sm">Ancho</label>
+                <input type="number" min="0" step="0.0001" class="form-control form-control-sm" name="Internal_measures_width[]" required placeholder="Ancho" >
+            </div>
+            <div class="form-group col-1">
+                <label for="Internal_measures_high" class="col-form-label-sm">Alto</label>
+                <input type="number" min="0" step="0.0001" class="form-control form-control-sm"  name="Internal_measures_high[]" required placeholder="Alto" >
+            </div>
+            <div class="form-group col-4">
+                <label for="comments" class="col-form-label-sm">Comentarios</label>
+                <input type="text"  class="form-control form-control-sm" name="comments[]"  >
+            </div>
+        </div>
+    </div>
+</div>

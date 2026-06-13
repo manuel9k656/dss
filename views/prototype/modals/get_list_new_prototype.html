@@ -1,0 +1,36 @@
+<div>
+    <ul class="list-group text-left">
+        {% if counter == 0 %}
+          <div class="row font-weight-bold">
+            <div class="col-2">Actividad</div>
+            <div class="col-1">Inicio</div>
+            <div class="col-1"></div>
+            <div class="col-1">Termino</div>
+            <div class="col-1"></div>
+            <div class="col-1"></div>
+            <div class="col-2">Comentarios</div>
+            <div class="col-1"></div>
+          </div>
+        {% endif %}
+        {% set status_color = '' %}
+        {% if activity.status == 0 %}
+        {% set status_color = 'rgb(208, 217, 219)' %}
+        {% elseif activity.status == 1 %}
+        {% set status_color = 'rgb(144, 235, 122)' %}
+        {% elseif activity.status == 2 %}
+        {% set status_color = 'rgb(255, 255, 153)' %}
+        {% endif %}
+        <li class="list-group-item" style="background-color: {{ status_color }}">
+          <div class="row">
+            <div class="col-2">{{ activity.description | capitalize }} {% if activity.status == 1 or activity.status == 2 %}&nbsp;{{ master|raw }}{% endif %}</div>
+            <div class="col-1 {% if activity.status != 2 %}text-danger{% endif %}">{{ activity.data_start }}</div>
+            <div class="col-1">{{ timeout | raw }}</div>
+            <div class="col-1">{{ activity.date_pass }}</div>
+            <div class="col-1">{{ activity.user_pass_name }}</div>
+            <div class="col-1"></div>
+            <div class="col-4">{{ activity.comment }}</div>
+            <div class="col-1 text-right">{{ options | raw }}</div>
+          </div>
+        </li>
+    </ul>
+</div>

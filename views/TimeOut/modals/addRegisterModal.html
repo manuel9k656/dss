@@ -1,0 +1,101 @@
+
+<form class="addRegisterModal">
+    <div class="modal-body">
+        <div style="display: flex;">
+            <div class="form-group col-3">
+                <label for="" class="col-sm-3 col-form-label col-form-label-sm">Requisitor:</label>
+                <div class="col">
+                    <input class="form-control form-control-sm " readonly="readonly"  value="{{dss_user.name }} {{dss_user.last_name}}">  </input>
+                </div>
+            </div>
+            <div class="form-group col-5" >
+                <label for="machinery_id" class="col-sm-3 col-form-label col-form-label-sm">Maquina:</label>
+                <div class="col">
+                    <select class="form-control custom-select form-control-sm selectpicker border" required id="machinery_id" name="machinery_id" data-live-search="true" >
+                        <option selected disabled value="">N/A</option>
+                        {% for machinery in machinery %}
+                        <option value="{{ machinery.id }}">{{ machinery.machinery_description }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-group col-4" >
+                <label for="responsable_id" class="col-sm-3 col-form-label col-form-label-sm">Responsable:</label>
+                <div class="col">
+                    <select class="form-control custom-select form-control-sm selectpicker border" required id="responsable_id" name="responsable_id" data-live-search="true" >
+                        <option selected disabled value="">N/A</option>
+                        {% for user in users %}
+                            <option value="{{ user.id }}">{{ user.name | title ~ ' ' ~  user.last_name | title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex;">
+            <div class="form-group col-4">
+                <label for="start" class="col-sm-3 col-form-label col-form-label-sm">Inicio:</label>
+                <div class="col">
+                    <input type="time" class="form-control form-control-sm" required name="start" id="start" />
+                </div>
+            </div>
+            <div class="form-group col-4">
+                <label for="finish" class="col-sm-3 col-form-label col-form-label-sm">Final:</label>
+                <div class="col">
+                    <input  type="time" class="form-control form-control-sm" required  name="finish" id="finish" />
+                </div>
+            </div>
+            <div class="form-group col-4">
+                <label for="date" class="col-sm-3 col-form-label col-form-label-sm">Fecha:</label>
+                <div class="col">
+                    <input type="date" class="form-control form-control-sm" required  name="date" id="date" value="{{ "now"|date("Y-m-d") }}" />
+                </div>
+            </div>
+        </div>
+        <div style="display: flex;">
+            <div class="form-group col-12">
+                <label for="description" class="col-sm-3 col-form-label col-form-label-sm">Descripcion Falla:</label>
+                <div class="col">
+                    <textarea class="form-control form-control-sm" name="description" id="description" rows="3" maxlength="250" required></textarea>
+                </div>
+            </div>
+        </div>
+        <input type="number" name="add_user_id" id="add_user_id" value="{{dss_user.id}}" hidden>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+<script>
+    $('.selectpicker').selectpicker({
+    liveSearch: true
+    });
+
+
+
+    var formRegister = document.querySelector('.addRegisterModal');
+    formRegister.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(formRegister);
+        fetch('/dss/timeout/add_register', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 0) {
+                    var timeout_table = $('#timeout_table').DataTable();
+                    timeout_table.clear().draw();
+                    timeout_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#addRegisterModal').modal('hide');
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    });
+</script>

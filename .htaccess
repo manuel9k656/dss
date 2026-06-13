@@ -1,0 +1,13 @@
+#Activar Motor de Reescritura
+RewriteEngine on
+
+#Para sobreescribir el directorio de carpetas ingresadas por URL
+RewriteCond %{REQUEST_FILENAME} !-d
+
+#Para buscar ARCHIVOS en directorios
+RewriteCond %{REQUEST_FILENAME} !-f
+
+#Captura la información (Parametros) de la URL y se redireccionan
+#La parte ^(.*)$ le dice al modulo de reescritura que vamos a pasar la ruta como parametro
+#La parte [QSA,L] le dice al modulo que anexe cualquier cadena de consulta a la solicitud
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]

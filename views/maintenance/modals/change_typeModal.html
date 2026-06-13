@@ -1,0 +1,22 @@
+<form action="{{APP_NAME ~ CONTROLLER}}change_type" method="post">
+
+    <div class="modal-body">
+        <div class="form-group row">
+            <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Tipo de mantenimiento:</label>
+            <div class="col-sm-9">
+                <select class="form-control custom-select form-control-sm selectpicker border" name="type" id="type" required >
+                {% for maintenancetype in maintenancetypes %}
+                    <option value="{{maintenancetype.id}}" {{maintenancetype.id == maintenance.type ? 'selected' : ''}} style="text-transform: capitalize;">{{maintenancetype.maintenance_type}}</option>
+                {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ id }}">
+            <div class="modal-footer-center">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            </div>
+    </div>
+</form>

@@ -1,0 +1,155 @@
+{% extends "views/layouts/base.html" %}
+
+{% block title %}Diseño - Crear número de parte{% endblock %}
+{% block head %}
+
+{% endblock %}
+{% block content_title %}Crear número de parte{% endblock %}
+{% block controller %}Diseño{% endblock %}
+{% block page %}Nueva parte{% endblock %}
+
+{% block content %}
+<!-- Content Row -->
+<style>
+    .bg_corrugated {
+        background-image: url('http://192.168.100.190/dss/_assets/images/fondo.jpeg');
+        background-size: cover;
+    }
+</style>
+<div  >
+
+<form class="form_part_new ">
+    <div class="modal-body">
+        <div class="form-row">
+            <div class="form-group  col-3">
+                <label class="col-form-label col-form-label" for="type">Tipo:</label>
+                <select class="form-control custom-select form-control-sm  border text-capitalize type" name="type"  placeholder="Seleccionado" required>
+                    <option  selected disabled>Seleccione</option>
+                    <option value="0">Parte</option>
+                    <option value="1">Comodity</option>
+                    <option value="2">Set</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group item_form_part" >
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}clickup.js"></script>
+<script src="{{JS}}fileinput/fileinput.js"></script>
+
+<script>
+    var selectType         = document.querySelector('.type');
+    var item_form_part     = document.querySelector('.item_form_part');
+    var form_part_new      = document.querySelector('.form_part_new');
+    selectType.addEventListener('change', () => {
+        var selectedValue = selectType.value;
+        fetch('/dss/clickup/add_form_element', {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json, text/javascript, */*',
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            credentials: 'include',
+            body: `selectedValue=${selectedValue}`
+        })
+        .then(response => response.text())
+        .then(html => {
+            item_form_part.innerHTML = html;
+        })
+        .catch(error => console.error(error));
+    });
+
+    form_part_new.addEventListener('submit', e => {
+        e.preventDefault();
+        var selectedValue = selectType.value;
+        var formData = new FormData(form_part_new);
+        if (selectedValue == 0 || selectedValue == 1  ) {
+            fetch('/dss/clickup/save_new_part2', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 0) {
+                    window.location.href = '/dss/clickup/follow_up';
+                }
+                if(data == 1){
+                    alertify.error('No se ha cargado la información');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        }
+        if(selectedValue == 2){
+            var arreglosAgrupados = [];
+            var contenedores = document.getElementsByClassName('alert');
+            for (var i = 0; i < contenedores.length; i++) {
+                var elementosContenedor = {};
+                var contenedor = contenedores[i];
+                // Recopila los valores de los elementos dentro del contenedor
+                var inputs = contenedor.querySelectorAll('input');
+                inputs.forEach(input => {
+                    var inputName = input.name;
+                    var inputValue = input.value;
+                    elementosContenedor[inputName] = inputValue;
+                });
+                var selects = contenedor.querySelectorAll('select');
+                selects.forEach(select => {
+                    var selectName = select.name;
+                    var selectValue = select.value;
+                    elementosContenedor[selectName] = selectValue;
+                });
+                // Agrega el arreglo de elementos al arreglo de arreglos agrupados
+                arreglosAgrupados.push(elementosContenedor);
+            }
+            formData.append('arreglosAgrupados', JSON.stringify(arreglosAgrupados));
+            fetch('/dss/clickup/save_new_part2', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 0) {
+                    window.location.href = '/dss/clickup/follow_up';
+                }
+                if(data == 1){
+                    alertify.error('No se ha cargado la información');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        }
+    });
+
+    $("#input_master").fileinput({
+        'showUpload':false,
+        'previewFileType':'any'});
+
+</script>
+{% if result == 'no-save' %}
+<script>
+    alertify.myAlert(
+        `<div class="container text-center text-danger">
+            <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+            <h4 class="mt-2">¡Error!</h4>
+        </div>
+        <div class="text-dark">
+            <p class="text-center">La parte no pudo ser creada. Intente llenar todos los campos del formulario. Sí el error persiste comuníquelo al departamento de sistemas.</p>
+        </div>`
+    );
+</script>
+{% endif %}
+{% endblock %}

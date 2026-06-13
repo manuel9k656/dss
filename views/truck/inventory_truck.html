@@ -1,0 +1,403 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Montacargas{% endblock %}
+
+{% block content_title %}Montacargas{% endblock %}
+{% block cont %}Mantenimiento{% endblock %}
+{% block subcon %}Montacargas{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="row mb-1">
+            {% for truck in trucks %}
+                {% if truck.truck_type == 'Montacargas' %}
+                    <div class="col">
+                        <!-- small box -->
+                        {% if truck.order_type == null %}
+                        <div class="small-box bg-success">
+                        {% endif %}
+                        {% if truck.order_type != null %}
+                        {% set type_order = truck.order_type|split('-') %}
+                                {% if 1 in type_order %}
+                                <div class="small-box bg-danger">
+                                    {% else %}
+                                    <div class="small-box bg-success">
+                                {% endif %}
+                        {% endif %}
+                            <div class="inner">
+                            <h5><b>{{ truck.truck_type }}</b>   <b>    </b>   <b>{{ truck.id_local }}</b></h5>
+                            <p class="font-weight-light"><b>{{ truck.responsable }}</b></p>
+                            <p class="font-weight-light"><b>{{ truck.description }}</b></p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-truck-loading"></i>
+                                {% if truck.order_type != null %}
+                                {% set type_order = truck.order_type|split('-') %}
+                                    
+                                    {% if 4 in type_order and 5 in type_order %}
+                                    <i class="fas fa-exclamation ball fa-3x text-dark">.</i>
+                                    <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                    {% else %}
+                                        {% if 4 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                        {% endif %}
+                                        {% if 5 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-dark"></i>
+                                        {% endif %}
+                                    {% endif %}
+
+                                {% endif %}
+                                {# {% if truck.status_open == 1 %}
+
+                                <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                {% endif %} #}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="row mb-1">
+            {% for truck in trucks %}
+                {% if truck.truck_type == 'Camión' %}
+                    <div class="col">
+                        <!-- small box -->
+                        {% if truck.order_type == null %}
+                        <div class="small-box bg-success">
+                        {% endif %}
+                        {% if truck.order_type != null %}
+                        {% set type_order = truck.order_type|split('-') %}
+                                {% if 1 in type_order %}
+                                <div class="small-box bg-danger">
+                                    {% else %}
+                                    <div class="small-box bg-success">
+                                {% endif %}
+                        {% endif %}
+                            <div class="inner">
+                            <h5><b>{{ truck.truck_type }}</b>   <b>    </b>   <b>{{ truck.id_local }}</b></h5>
+                            <p class="font-weight-light"><b>{{ truck.responsable }}</b></p>
+                            <p class="font-weight-light"><b>{{ truck.description }}</b></p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-bus"></i>
+                                {% if truck.order_type != null %}
+                                {% set type_order = truck.order_type|split('-') %}
+                                    
+                                    {% if 4 in type_order and 5 in type_order %}
+                                    <i class="fas fa-exclamation ball fa-3x text-dark">.</i>
+                                    <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                    {% else %}
+                                        {% if 4 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                        {% endif %}
+                                        {% if 5 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-dark"></i>
+                                        {% endif %}
+                                    {% endif %}
+
+                                {% endif %}
+                                {# {% if truck.status_open == 1 %}
+
+                                <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                {% endif %} #}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="row mb-1">
+            {% for truck in trucks %}
+                {% if truck.truck_type == 'Rabon' %}
+                    <div class="col">
+                        <!-- small box -->
+                        {% if truck.order_type == null %}
+                        <div class="small-box bg-success">
+                        {% endif %}
+                        {% if truck.order_type != null %}
+                        {% set type_order = truck.order_type|split('-') %}
+                                {% if 1 in type_order %}
+                                <div class="small-box bg-danger">
+                                    {% else %}
+                                    <div class="small-box bg-success">
+                                {% endif %}
+                        {% endif %}
+                            <div class="inner">
+                            <h5><b>{{ truck.truck_type }}</b>   <b>    </b>   <b>{{ truck.id_local }}</b></h5>
+                            <p class="font-weight-light"><b>{{ truck.responsable }}</b></p>
+                            <p class="font-weight-light"><b>{{ truck.description }}</b></p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-truck"></i>
+                                {% if truck.order_type != null %}
+                                {% set type_order = truck.order_type|split('-') %}
+                                    {% if 4 in type_order and 5 in type_order %}
+                                    <i class="fas fa-exclamation ball fa-3x text-dark">.</i>
+                                    <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                    {% else %}
+                                        {% if 4 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                        {% endif %}
+                                        {% if 5 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-dark"></i>
+                                        {% endif %}
+                                    {% endif %}
+
+                                {% endif %}
+                                {# {% if truck.status_open == 1 %}
+
+                                <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                {% endif %} #}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="row mb-1">
+            {% for truck in trucks %}
+                {% if truck.truck_type == 'Tractor' %}
+                    <div class="col">
+                        <!-- small box -->
+                        {% if truck.order_type == null %}
+                        <div class="small-box bg-success">
+                        {% endif %}
+                        {% if truck.order_type != null %}
+                        {% set type_order = truck.order_type|split('-') %}
+                                {% if 1 in type_order %}
+                                <div class="small-box bg-danger">
+                                    {% else %}
+                                    <div class="small-box bg-success">
+                                {% endif %}
+                        {% endif %}
+                            <div class="inner">
+                            <h5><b>{{ truck.truck_type }}</b>   <b>    </b>   <b>{{ truck.id_local }}</b></h5>
+                            <p class="font-weight-light"><b>{{ truck.responsable }}</b></p>
+                            <p class="font-weight-light"><b>{{ truck.description }}</b></p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-truck"></i>
+                                {% if truck.order_type != null %}
+                                {% set type_order = truck.order_type|split('-') %}
+                                    {% if 4 in type_order and 5 in type_order %}
+                                    <i class="fas fa-exclamation ball fa-3x text-dark">.</i>
+                                    <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                    {% else %}
+                                        {% if 4 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                        {% endif %}
+                                        {% if 5 in type_order %}
+                                        <i class="fas fa-exclamation ball fa-3x text-dark"></i>
+                                        {% endif %}
+                                    {% endif %}
+
+                                {% endif %}
+                                {# {% if truck.status_open == 1 %}
+
+                                <i class="fas fa-exclamation ball fa-3x text-warning"></i>
+                                {% endif %} #}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="active-tab" data-toggle="tab" href="#active" role="tab"aria-controls="active-tab" aria-selected="true">Activos</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="inactive-tab" data-toggle="tab" href="#inactive" role="tab"aria-controls="inactive-tab" aria-selected="false">Inactivos</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="active" role="tabpanel" aria-labelledby="active">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="truck_inv_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="truck_inv_table" data-truck ="{{ '28' in PRIVILEGES ? 1 : 0 }}" >
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Descripcion</th>
+                                        <th>Tipo</th>
+                                        <th>Modelo</th>
+                                        <th>Marca</th>
+                                        <th>Numero de serie</th>
+                                        <th>Responsable</th>
+                                        <th>Placa</th>
+                                        <th>Comentarios</th>
+                                        <th>Fecha de Creacion</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Descripcion</th>
+                                        <th>Tipo</th>
+                                        <th>Modelo</th>
+                                        <th>Marca</th>
+                                        <th>Numero de serie</th>
+                                        <th>Responsable</th>
+                                        <th>Placa</th>
+                                        <th>Comentarios</th>
+                                        <th>Fecha de Creacion</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show" id="inactive" role="tabpanel" aria-labelledby="inactive">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="truck_inactive_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="truck_inactive_table" >
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Descripcion</th>
+                                        <th>Tipo</th>
+                                        <th>Modelo</th>
+                                        <th>Marca</th>
+                                        <th>Numero de serie</th>
+                                        <th>Responsable</th>
+                                        <th>Placa</th>
+                                        <th>Comentarios</th>
+                                        <th>Fecha de Creacion</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Descripcion</th>
+                                        <th>Tipo</th>
+                                        <th>Modelo</th>
+                                        <th>Marca</th>
+                                        <th>Numero de serie</th>
+                                        <th>Responsable</th>
+                                        <th>Placa</th>
+                                        <th>Comentarios</th>
+                                        <th>Fecha de Creacion</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addTruckModal" tabindex="-1" role="dialog" aria-labelledby="addTruckModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addTruckModalLabel">Agregar Montacargas/Camion</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addTruckModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="EditTruckModal" tabindex="-1" role="dialog" aria-labelledby="EditTruckModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditTruckModalLabel">Editar montacargas</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditTruckModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="imageTruckModal" tabindex="-1" role="dialog" aria-labelledby="imageTruckModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageTruckModalLabel"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="imageTruckModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="uploadImageModal" tabindex="-1" role="dialog" aria-labelledby="uploadImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadImageModalLabel">Agregar Fotografia</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="uploadImageModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="updateImageModal" tabindex="-1" role="dialog" aria-labelledby="updateImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateImageModalLabel">Actualizar Fotografia</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="updateImageModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}truck.js"></script>
+{% endblock %}

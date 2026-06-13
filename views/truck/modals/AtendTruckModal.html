@@ -1,0 +1,77 @@
+<form action="{{ APP_NAME ~ CONTROLLER}}attendTruck_order" method="post" id="form_attend_order">
+    <div class="modal-body">
+        <div class="form-group row">
+            <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Responsable:</label>
+            <div class="col-sm-9">
+                <input class="form-control form-control-sm d-none " readonly="readonly" value=""><a class="text-capitalize"> {{dss_user.name }} {{dss_user.last_name}}</a>
+                </input>
+            </div>
+        </div>
+
+
+        <div class="form-group row">
+            <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Tipo de reparación:</label>
+            <div class="col-sm-9">
+                <select class="form-control custom-select form-control-sm selectpicker border" name="repair_type" id="repair_type" onChange="type_repair(this.value)" required title="Seleccione un tipo">
+                {% for repair_type in repair_types %}
+                    <option value="{{repair_type.id}}" style="text-transform: capitalize;">{{repair_type.repair_type}}</option>
+                {% endfor %}
+                </select>
+            </div>
+        </div>
+         <div class="form-group row" id="repair_description">
+            <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Descripcion de reparación:</label>
+            <div class="col-sm-9">
+                <select class="form-control custom-select form-control-sm selectpicker border" name="repair_type_desc" id="repair_type_desc" required>
+                </select>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="mb-3">
+            <label for="corrective_actions" class="form-label">Acciones</label>
+            <textarea class="form-control" id="corrective_actions" name="corrective_actions" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="comments_rep" class="form-label">Comentarios</label>
+            <textarea class="form-control" id="comments_rep" name="comments_rep" rows="1" ></textarea>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ order.id }}">
+        <input type="hidden" name="date_added" value="{{ order.date_added }}">
+        <input type="hidden" name="status" id="status" value="3">
+            <div class="modal-footer-center">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            </div>
+    </div>
+</form>
+
+<script>
+$('.selectpicker').selectpicker({
+liveSearch: true
+});
+
+
+function type_repair(type) {
+    $('#repair_type_desc').html('');
+    $.ajax({
+    method: "POST",
+    url: "/dss/truck/get_descriptions",
+    dataType: "json",
+    data: { type: type }
+    })
+    .done(function( data ) {
+        data.forEach(element => {
+            $('#repair_type_desc').append('<option id="'+ element.id +'" value="'+ element.id +'">'+ element.repair_type_description+'</option>');
+        });
+        $('#repair_type_desc').selectpicker('refresh');
+    });
+}
+
+
+</script>

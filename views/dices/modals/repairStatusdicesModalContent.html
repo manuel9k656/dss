@@ -1,0 +1,63 @@
+
+<div class="modal-body">
+    <div class="card shadow border-left-primary">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <label for="inputEmail4">Solicitante</label>
+                    <input type="text" class="form-control" id="inputEmail4" readonly value="{{dice.requester}}"style = "text-transform:capitalize; " >  </input>
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="inputPassword4">Tipo</label>
+                    {% if dice.type == 1 %}
+                    <input type="text" class="form-control" id="inputPassword4" readonly value= "Dado">
+                    {% endif %}
+                    {% if dice.type == 2 %}
+                    <input type="text" class="form-control" id="inputPassword4" readonly value= "Lona">
+                    {% endif %}
+                    {% if dice.type == 4 %}
+                    <input type="text" class="form-control" id="inputPassword4" readonly value= "Plasta">
+                    {% endif %}
+                    {% if dice.type == 5 %}
+                    <input type="text" class="form-control" id="inputPassword4" readonly value= "Master">
+                    {% endif %}
+
+                </div>
+                <div class="form-group col-md-3">
+                        <label for="inputAddress2">Numero de Parte</label>
+                        <input type="text" class="form-control" id="inputAddress2" value="{{dice.number_part}}" readonly>
+                </div>
+                <div class="form-group col-md-4">
+                    <label for="inputAddress2">Responsable</label>
+                    <input type="text" class="form-control" id="inputAddress2" value="{{dice.reponsable}}" style = "text-transform:capitalize; "  readonly>
+                </div>
+            </div>
+
+
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                <label for="inputAddress2">Descripción</label>
+                <textarea type="text" class="form-control" id="inputAddress2"  readonly> {{dice.description}}</textarea>
+                </div>
+
+            </div>
+
+
+
+
+
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                <label for="inputAddress2">Comentarios</label>
+                <textarea  type="text" class="form-control" id="inputAddress2" readonly>{{dice.coments}}</textarea>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="inputAddress2">Acciones de reparacion</label>
+                <input type="text" class="form-control" id="inputAddress2" value="{{dice.corrective_actions}}" readonly placeholder="N/A" >
+            </div>
+            
+        </div>
+    </div>
+</div>

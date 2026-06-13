@@ -1,0 +1,115 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Registro{% endblock %}
+{% block content_title %}Reporte Maquina{% endblock %}
+{% block cont %}Tiempo Muerto{% endblock %}
+{% block subcon %}Registro maquina{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow border-left-info">
+                    <div class="card-body">
+                        <form action="{{APP_NAME ~ CONTROLLER}}reporter_machin" method="post" onsubmit="return checkSubmit();">
+                            <div class="row">
+                                <div class="col-2">
+                                    <label class="col-form-label-sm" for="">Desde: </label>
+                                    <input type="date" value="{{ (from != false) ? from : 'now'|date('Y-m-d') }}" class="form-control form-control-sm" name="from" required>
+                                    <small class="text-danger">Campo obligatorio.</small>
+                                </div>
+                                <div class="col-2">
+                                    <label class="col-form-label-sm" for="">Hasta: </label>
+                                    <input type="date" class="form-control form-control-sm" name="until" value="{{ (until != false) ? until : 'now'|date('Y-m-d') }}" required>
+                                    <small class="text-danger">Campo obligatorio.</small>
+                                </div>
+                                <div class="form-group col-2" >
+                                    <label for="machinery_id" class=" col-form-label col-form-label-sm">Maquina:</label>
+                                    <div class="col">
+                                        <select class="form-control custom-select form-control-sm selectpicker border" required id="machinery_id" name="machinery_id" data-live-search="true" >
+                                            <option selected disabled value="">N/A</option>
+                                            {% for machinery in machinery %}
+                                            <option value="{{ machinery.id }}" {{(machinery_id == machinery.id)? "selected" : "" }}>{{ machinery.machinery_description }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-5 col-xl-4 w-100" style="padding-top: 37px">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <button type="submit" class="btn btn-sm btn-primary" style="width: 100%; margin-top: auto;">Generar Reporte</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <a href="{{APP_NAME ~ CONTROLLER}}reporter_machin" class="btn btn-sm btn-danger" style="width: 100%"> Quitar filtros</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if from != false %}
+            <div class="border-left-primary shadow mb-2 pl-2 py-1" id="reporter_time_tools">Ocultar/mostrar: </div>
+            <div class="card shadow border-left-warning">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm w-100" id="reporter_time" data-from="{{from}}" data-until="{{until}}" data-machinery_id="{{machinery_id}}">
+                            <thead>
+                                <tr>
+                                    <th style="width: 15px;">Id</th>
+                                    <th>Maquina</th>
+                                    <th>Fecha</th>
+                                    <th>Inicio</th>
+                                    <th>Fin</th>
+                                    <th style="white-space: nowrap;">Tiempo Muerto(min)</th>
+                                    <th>Responsable</th>
+                                    <th>Descripción</th>
+                                    <th style="white-space: nowrap;">Fecha de Registro</th>
+                                    <th>Usuario</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th style="width: 15px;">Id</th>
+                                    <th>Maquina</th>
+                                    <th>Fecha</th>
+                                    <th>Inicio</th>
+                                    <th>Fin</th>
+                                    <th style="white-space: nowrap;">Tiempo Muerto(min)</th>
+                                    <th>Responsable</th>
+                                    <th>Descripción</th>
+                                    <th style="white-space: nowrap;">Fecha de Registro</th>
+                                    <th>Usuario</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow border-left-primary mt-3">
+                        <div class="card-body">
+                            Ingrese un rango de fechas y el tipo de cambio para generar el reporte de tiempo muerto
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}timeout.js"></script>
+{% endblock %}

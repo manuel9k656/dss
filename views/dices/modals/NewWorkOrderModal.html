@@ -1,0 +1,102 @@
+    <form action="{{APP_NAME ~ CONTROLLER}}add_New_order" method="post">
+
+        <div class="modal-body">
+            {# Etiquetas e input de formulario #}
+            <div class="form-group row">
+                <label for="requester_id" class="col-sm-3 col-form-label col-form-label-sm">Requisitor:</label>
+                <div class="col-sm-9">
+                    <input class="form-control form-control-sm d-none" readonly="readonly" id="requester_id" name="requester_id" value="{{dss_user.id}}"> {{dss_user.name }} {{dss_user.last_name}} </input>
+                </div>
+            </div>
+
+
+            <div class="form-group row">
+                <label for="dice_id" class="col-sm-3 col-form-label col-form-label-sm">Tipo :</label>
+                <div class="col-sm-9">
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="type" name="type" title="Dado/Lona" onChange="type_fail(this.value)">
+                        <option value="1">Dado</option>
+                        <option value="2">Lona</option>
+                        <option value="3">Lona parcial</option>
+                        <option value="4">Plasta suelta</option>
+                        <option value="5">Master</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Numero de Parte:</label>
+                <div class="col-sm-9">
+                    <select class="form-control custom-select form-control-sm selectpicker border" name="dice_id" id="dice_id" title="Selecione" required>
+                    </select>
+                </div>
+            </div>
+
+             <div class="form-group row">
+                <label for="responsable_attend" class="col-sm-3 col-form-label col-form-label-sm">Tipo de falla:</label>
+                <div class="col-sm-9">
+                    <select class="form-control custom-select form-control-sm selectpicker border" name="fail_id" id="fail_id" title="Tipo de falla" required>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="description" class="col-sm-3 col-form-label col-form-label-sm">Descripción de la falla:</label>
+                <div class="col-sm-9">
+                    <textarea class="form-control" aria-label="With textarea" id="description" name="description" required></textarea>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="coments" class="col-sm-3 col-form-label col-form-label-sm">Comentarios:</label>
+                <div class="col-sm-9">
+                    <input type="coments" class="form-control form-control-sm" id="coments" name="coments">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+        </div>
+    </form>
+
+    <script>
+        $('.selectpicker').selectpicker({
+        liveSearch: true
+        });
+
+
+        function type_fail(type) {
+            $('#fail_id').html('');
+            $.ajax({
+                method: "POST",
+            url: "/dss/dices/get_fail",
+            dataType: "json",
+            data: { type: type }
+            })
+            .done(function( data ) {
+                data.forEach(element => {
+                    $('#fail_id').append('<option id="'+ element.id +'" value="'+ element.id +'">'+ element.description+'</option>');
+                });
+                $('#fail_id').selectpicker('refresh');
+            });
+
+            $('#dice_id').html('');
+            $.ajax({
+                method: "POST",
+            url: "/dss/dices/get_dice",
+            dataType: "json",
+            data: { type: type }
+            })
+            .done(function( data ) {
+                data.forEach(element => {
+                    $('#dice_id').append('<option id="'+ element.id +'" value="'+ element.id +'">'+ element.number_part+'</option>');
+                });
+                $('#dice_id').selectpicker('refresh');
+            });
+
+
+
+
+        }
+
+    </script>

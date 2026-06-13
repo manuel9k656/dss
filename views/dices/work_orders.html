@@ -1,0 +1,193 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Ordenes de trabajo{% endblock %}
+
+{% block content_title %}Ordenes de trabajo{% endblock %}
+{% block cont %}Dados-Lonas{% endblock %}
+{% block subcon %}Correctivo{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_order-tab" data-toggle="tab" href="#open_order" role="tab"
+            aria-controls="open_order-tab" aria-selected="true">Abiertas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="finish_order-tab" data-toggle="tab" href="#finish_order" role="tab"
+            aria-controls="finish_order-tab" aria-selected="false">Finalizadas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_order" role="tabpanel" aria-labelledby="open_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="maintenance_dices_table_tools">
+                    Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="maintenance_dices_table" data-add="{{ '19' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Dado\Lona</th>
+                                        <th>Tipo</th>
+                                        <th>Falla</th>
+                                        <th>Descripción</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Tiempo de atención</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Dado\Lona</th>
+                                        <th>Tipo</th>
+                                        <th>Falla</th>
+                                        <th>Descripción</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Tiempo de atención</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="finish_order" role="tabpanel" aria-labelledby="finish_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="finish_dices_table_tools">Ocultar/mostrar:
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="finish_dices_table" data-add="{{ '19' in  PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Dado\Lona</th>
+                                        <th>Falla</th>
+                                        <th>Descripción</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Dado\Lona</th>
+                                        <th>Falla</th>
+                                        <th>Descripción</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="NewWorkOrderModal" tabindex="-1" role="dialog" aria-labelledby="NewWorkOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="NewWorkOrderModalLabel">Agregar Orden de Trabajo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="NewWorkOrderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="RepairActionModal" tabindex="-1" role="dialog" aria-labelledby="RepairActionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="RepairActionModalLabel">Acciones de Reparación</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="RepairActionModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="repairStatusdicesModal" tabindex="-1" role="dialog"    aria-labelledby="repairStatusdicesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="repairStatusdicesModalLabel">Orden de trabajo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="repairStatusdicesModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}dices.js"></script>
+
+
+{% if result == "fail_dice" %}
+<script>
+alertify.myAlert(
+    `<div class="container text-center text-danger">
+        <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+        <h4 class="mt-2">Incorrecto!</h4>
+    </div>
+    <div class="text-dark">
+        <p class="text-center">Dado/Lona con falla registrada</p>
+    </div>`
+);
+</script>
+{% endif %}
+
+{% endblock %}

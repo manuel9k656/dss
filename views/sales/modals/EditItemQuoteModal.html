@@ -1,0 +1,251 @@
+<form class="form_item_edit">
+    <div class="modal-body">
+        {% if item.type == 0 %}
+            <div class="form-row">
+                <div class="form-group col-3">
+                    <label class="col-form-label col-form-label-sm" for="number_part">Parte:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.number_part}}" name="number_part" required>
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="style">Estilo:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.style}}" name="style" >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="resistance">Resistencia:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.resistance}}" name="resistance"  >
+                </div>
+                <div class="form-group col-1">
+                    <label class="col-form-label col-form-label-sm" for="trim">Flauta:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.flute}}" name="flute" >
+                </div>
+                <div class="form-group col-3">
+                    <label class="col-form-label col-form-label-sm" for="trim">Cliente:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.client}}" name="client" >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" >Dado:</label>
+                    <select class="form-control custom-select form-control-sm  border text-capitalize" name="dice" title="Seleccione Tipo" required>
+                        <option value="0" {{(item.dice == '0' ? 'selected' : '')}}>NO</option>
+                        <option value="1" {{(item.dice == '1' ? 'selected' : '')}}>SI</option>
+                    </select>
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" >Lona:</label>
+                    <select class="form-control custom-select form-control-sm  border text-capitalize" name="trap" title="Seleccione Tipo" required>
+                        <option value="0" {{(item.trap == '0' ? 'selected' : '')}}>NO</option>
+                        <option value="1" {{(item.trap == '1' ? 'selected' : '')}}>SI</option>
+                    </select>
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="price">Precio:</label>
+                    <input type="number" min="0.0"  max="1000000000" step="0.0001" class="form-control form-control-sm" value="{{item.price}}" name="price"  >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-4">
+                    <label class="col-form-label col-form-label-sm" for="description">Descripcion:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.description}}" name="description"  >
+                </div>
+                <div class="form-group col-6">
+                    <label class="col-form-label col-form-label-sm" for="comments">Comentarios:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.comments}}" name="comments"  >
+                </div>
+            </div>
+        {% endif %}
+        {% if item.type == 1 %}
+            <div class="form-row">
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="type_name">Tipo:</label>
+                    <input type="text" class="form-control form-control-sm"   style="background-color: rgb(236, 255, 127);" value="{{item.type_name}}" >
+                </div>
+                <div class="form-group col-md-3">
+                    <label class="col-form-label col-form-label-sm" for="number_part">Parte:</label>
+                    <input type="text" class="form-control form-control-sm" name="number_part" value="{{item.number_part}}"  >
+                </div>
+                <div class="form-group col-4">
+                    <label class="col-form-label col-form-label-sm" for="description">Descripcion:</label>
+                    <input type="text" class="form-control form-control-sm" name="description"value="{{item.description}}" >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="special">Indicaciones especiales :</label>
+                    <input type="text" class="form-control form-control-sm" name="special" value="{{item.special}}" >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-3">
+                    <label class="col-form-label col-form-label-sm" for="trim">Cliente:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.client}}" name="client" >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="price">Precio:</label>
+                    <input type="number" min="0.0"  max="1000000000" step="0.0001" class="form-control form-control-sm" name="price" value="{{item.price}}"  >
+                </div>
+                <div class="form-group col-4">
+                    <label class="col-form-label col-form-label-sm" for="comments">Comentarios:</label>
+                    <input type="text" class="form-control form-control-sm" name="comments" value="{{item.comments}}" >
+                </div>
+            </div>
+        {% endif %}
+         {% if item.type == 3 %}
+            <div class="form-row">
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="type_name">Tipo:</label>
+                    <input type="text" class="form-control form-control-sm"   style="background-color: rgba(205, 134, 63, 0.582);" value="{{item.type_name}}" >
+                </div>
+                <div class="form-group col-md-3">
+                    <label class="col-form-label col-form-label-sm" for="number_part">Parte:</label>
+                    <input type="text" class="form-control form-control-sm" name="number_part" value="{{item.number_part}}"  >
+                </div>
+                <div class="form-group col-4">
+                    <label class="col-form-label col-form-label-sm" for="description">Descripcion:</label>
+                    <input type="text" class="form-control form-control-sm" name="description"value="{{item.description}}" >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="special">Indicaciones especiales:</label>
+                    <input type="text" class="form-control form-control-sm" name="special" value="{{item.special}}" >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-3">
+                    <label class="col-form-label col-form-label-sm" for="trim">Cliente:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.client}}" name="client" >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="price">Precio:</label>
+                    <input type="number" min="0.0"  max="1000000000" step="0.0001" class="form-control form-control-sm" name="price" value="{{item.price}}"  >
+                </div>
+                <div class="form-group col-4">
+                    <label class="col-form-label col-form-label-sm" for="comments">Comentarios:</label>
+                    <input type="text" class="form-control form-control-sm" name="comments" value="{{item.comments}}" >
+                </div>
+            </div>
+        {% endif %}
+        {% if item.type == 2 %}
+            <div class="form-row">
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="number_part">Parte:</label>
+                    <input type="text" class="form-control form-control-sm" name="number_part" value="{{item.number_part}}"  >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="description">Descripcion:</label>
+                    <input type="text" class="form-control form-control-sm" name="description"value="{{item.description}}" >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="special">Indicaciones especiales:</label>
+                    <input type="text" class="form-control form-control-sm" name="special" value="{{item.special}}" >
+                </div>
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="type_name">Tipo:</label>
+                    <input type="text" class="form-control form-control-sm"  style="background-color: aquamarine;" value="{{item.type_name}}" >
+                </div>
+                <div class="form-group col-3">
+                    <label class="col-form-label col-form-label-sm" for="trim">Cliente:</label>
+                    <input type="text" class="form-control form-control-sm" value="{{item.client}}" name="client" >
+                </div>
+            </div>
+            <div class="form-row" style="margin-bottom: 20px;">
+                <div class="form-group col-2">
+                    <label class="col-form-label col-form-label-sm" for="price">Precio:</label>
+                    <input type="number" min="0.0"  max="1000000000" step="0.0001" class="form-control form-control-sm" name="price" value="{{item.price}}"  >
+                </div>
+                <div class="form-group col-6">
+                    <label class="col-form-label col-form-label-sm" for="comments">Comentarios:</label>
+                    <input type="text" class="form-control form-control-sm" name="comments" value="{{item.comments}}" >
+                </div>
+                <div class="form-group col-3" >
+                </div>
+                <div class="form-group col-1" >
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary" type="button" onclick="add_component_modal()"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="list-group list-group-flush div_elements">
+                {% for element in elements %}
+                <li class="list-group-item border-left-primary elements" style="padding: 0px; margin-bottom: 20px;">
+                    <div class="alert alert-dismissible fade show" style="padding-right: 0px; padding-left: 20px;  margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">
+                        <div class="form-group row">
+                            <button type="button" class="close" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span  class="btn_close" aria-hidden="true">&times;</span></button>
+                        </div>
+                        <div class="form-group row">
+                            <button type="button" class="close" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span  class="btn_close" aria-hidden="true">&times;</span></button>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label class="col-form-label col-form-label-sm" for="number_part">No de parte (Componente)</label>
+                                <input type="text" class="form-control form-control-sm " name="npi_required[]" value="{{element.number_part}}">
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="col-form-label col-form-label-sm" for="qty">Cant* set</label>
+                                <input type="number" min="1" step="1" class="form-control form-control-sm" name="qty_per_set[]" value="{{element.qty}}" >
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label class="col-form-label col-form-label-sm" for="type_name">Tipo</label>
+                                <input type="text" min="1" step="1" class="form-control form-control-sm  {{(element.type == 1) ? 'text-warning' : 'text-success' }}"   value="{{element.type_name}}" >
+                            </div>
+                        </div>
+                        <input type="number" hidden class="form-control form-control-sm" name="active[]" value="{{element.active}}">
+                        <input type="number" hidden class="form-control form-control-sm" name="element_id[]" value="{{element.element_id}}">
+                        <input type="number" hidden class="form-control form-control-sm" name="element_relation_id[]" value="{{element.id}}">
+                    </div>
+                </li>
+                {% endfor %}
+                <div class="form-group row" id="add_component_modal">
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div class="modal-footer">
+        <input type="text" class="form-control form-control-sm" hidden name="type" value="{{item.type}}" >
+        <input type="text" class="form-control form-control-sm" hidden name="id" value="{{item.id}}" >
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</from>
+
+<script>
+    var form_item_edit      = document.querySelector('.form_item_edit');
+    var div_elements        = document.querySelector('.div_elements');
+    if (div_elements) {
+        div_elements.addEventListener('click', function(event){
+            if (event.target.classList.contains('btn_close')) { // verifica si el botón que se hizo clic tiene la clase btn_close
+                var li_element = event.target.parentNode.parentNode.parentNode;
+                var active = li_element.querySelector('input[name="active[]"]');
+                active.value = 0;
+                event.target.parentNode.parentNode.parentNode.classList.add('d-none'); // agrega la clase d-none al elemento li padre del botón que se hizo clic
+                li_element.classList.add('d-none');
+            }
+        });
+    }
+    //////eliminar elemento
+
+    form_item_edit.addEventListener('submit', e => {
+        console.log('aca');
+            e.preventDefault();
+            var formData = new FormData(form_item_edit);
+            fetch('/dss/sales/edit_item_quote', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data == 0) {
+                    $('#EditItemQuoteModal').modal('hide');
+                    var item_quotes_table = $('#item_quotes_table').DataTable();
+                    item_quotes_table.clear().draw();
+                    item_quotes_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                }
+                if(data == 1){
+                     alertify.error('No se ha cargado la información');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        });
+
+</script>

@@ -1,0 +1,53 @@
+<div class="card " >
+    <form class="select_status">
+
+        <div class="card-body">
+            <div class="form-group">
+                <label class="col-form-label col-form-label-sm" for="active">Estatus:</label>
+                <select class="form-control custom-select form-control-sm  border text-capitalize" name="active" title="Seleccione Tipo" required>
+                    <option value="0" {{(item.active == '0' ? 'selected' : '')}}>Inactivo</option>
+                    <option value="1" {{(item.active == '1' ? 'selected' : '')}}>Activo</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <input type="number" name="id" value="{{item.id}}" hidden >
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>
+<script>
+    var select_status = document.querySelector('.select_status');
+    select_status.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(select_status);
+        fetch('/dss/sales/status_item_edit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data == 0) {
+                    var item_quotes_table = $('#item_quotes_table').DataTable();
+                    item_quotes_table.clear().draw();
+                    item_quotes_table.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#StatusItemModal').modal('hide');
+
+
+
+                    var item_quotes_table_inactive = $('#item_quotes_table_inactive').DataTable();
+                    item_quotes_table_inactive.clear().draw();
+                    item_quotes_table_inactive.ajax.reload();
+                    $('div#loader').addClass('d-none');
+                    $('#StatusItemModal').modal('hide');
+                }else{
+                    console.log('error');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    });
+
+</script>

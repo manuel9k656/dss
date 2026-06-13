@@ -1,0 +1,333 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Mantenimientos correctivos{% endblock %}
+
+{% block content_title %}Ordenes de trabajo{% endblock %}
+{% block cont %}Mantenimiento{% endblock %}
+{% block subcon %}Correctivo{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_order-tab" data-toggle="tab" href="#open_order" role="tab"
+            aria-controls="open_order-tab" aria-selected="true">Abiertas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="finish_order-tab" data-toggle="tab" href="#finish_order" role="tab"
+            aria-controls="finish_order-tab" aria-selected="false">Finalizadas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_order" role="tabpanel" aria-labelledby="open_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="maintenance_corrective_table_tools">
+                    Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="maintenance_corrective_table" data-add="{{ '7' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de asignación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Acciones de corrección</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de asignación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th class="w-5">Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="finish_order" role="tabpanel" aria-labelledby="finish_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="maintenance_finish_tools">Ocultar/mostrar:
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="maintenance_finish">
+                                <thead>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de asignación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th>Acciones </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="w-5">Id</th>
+                                        <th>Solicitante</th>
+                                        <th>Tipo</th>
+                                        <th>Maquina</th>
+                                        <th>Descripción</th>
+                                        <th>Progreso</th>
+                                        <th>Responsable</th>
+                                        <th>Acciones de correccion</th>
+                                        <th>Fecha de creación</th>
+                                        <th>Fecha de asignación</th>
+                                        <th>Fecha de atención</th>
+                                        <th>Tiempo muerto</th>
+                                        <th>Fecha de rechazo</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Comentarios </th>
+                                        <th>Acciones </th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="PictureRepoldModal" tabindex="-1" role="dialog" aria-labelledby="PictureRepoldModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PictureRepoldModalLabel">Agregar maquinaria</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="PictureRepoldModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal AGREGAR mantenimiento correctivo-->
+<div class="modal fade" id="addNewOrdermodal" tabindex="-1" role="dialog" aria-labelledby="addNewOrdermodalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addNewOrdermodalLabel">Agregar Orden de trabajo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addNewOrdermodalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Asignar encargado de mantenimiento-->
+<div class="modal fade" id="addResponsableModal" tabindex="-1" role="dialog" aria-labelledby="addResponsableModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addResponsableModalLabel">Asignar Responsable</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addResponsableModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Atender mantenimiento correctivo-->
+<div class="modal fade" id="attendModal" tabindex="-1" role="dialog" aria-labelledby="attendModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="attendModalLabel">Atender orden de trabajo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="attendModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="processOrderModal" tabindex="-1" role="dialog" aria-labelledby="processOrderModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="processOrderModalLabel">Procesar orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="processOrderModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="repairStatusModal" tabindex="-1" role="dialog" aria-labelledby="repairStatusModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="repairStatusModalLabel">Reporte de orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="repairStatusModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+
+@keyframes blink {  
+  0% { color: rgb(163, 221, 3); }
+  100% { color: black; }
+}
+@-webkit-keyframes blink {
+  0% { color: rgb(224, 248, 11); }
+  100% { color: black; }
+}
+.blink {
+  -webkit-animation: blink 2s linear infinite;
+  -moz-animation: blink 2s linear infinite;
+  animation: blink 2s linear infinite;
+  font-size:128px;
+  text-transform:uppercase;
+  font-weight:bold;
+}
+</style>
+
+
+<!-- Modal -->
+<div class="modal fade" id="alertModal" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-danger">
+            <div class="modal-header">
+                <h5 class="modal-title " id="alertModalLabel">Alerta nueva orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="alertModalContent ">
+                <div class=" blink text-center">
+                    <p>Nueva</p>
+                    <div></div>
+                    <p>Orden</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="change_typeModal" tabindex="-1" role="dialog" aria-labelledby="change_typeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="change_typeModalLabel">Tipo de mantenimiento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="change_typeModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}maintenance.js"></script>
+
+
+
+{% if result == "maquinary_fail" %}
+<script>
+alertify.myAlert(
+    `<div class="container text-center text-danger">
+        <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+        <h4 class="mt-2">Incorrecto!</h4>
+    </div>
+    <div class="text-dark">
+        <p class="text-center">Maquina con falla registrada</p>
+    </div>`
+);
+</script>
+{% endif %}
+
+
+{% endblock %}

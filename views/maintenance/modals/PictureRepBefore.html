@@ -1,0 +1,24 @@
+<form action="{{APP_NAME ~ CONTROLLER}}upload_picture_before" method="post" enctype="multipart/form-data">
+    <div class="modal-body">
+        <div >
+            <div class="file-loading"><input id="input-id"  name="myfiles" type="file" class="file" data-browse-on-zone-click="true" accept=".jpg, .pdf, .jpeg, .ARD, .PNG"></div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="hidden" name="id" value="{{ order.id }}">
+        <button type="submit" class="btn btn-primary">Cargar Imagen</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+<script src="{{JS}}fileinput/fileinput.js"></script>
+
+<script>
+    $("#input-id").fileinput();
+ 
+// with plugin options
+$("#input-id").fileinput(
+    {'showUpload':false,
+    'previewFileType':'any'}
+    );
+</script>

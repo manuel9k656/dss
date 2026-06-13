@@ -1,0 +1,26 @@
+
+<div class="card" >
+    <div class="card-body">
+      <table class="table ">
+        <thead>
+          <tr>
+            <th scope="col">Usuario</th>
+            <th scope="col">Costo anterior</th>
+            <th scope="col">Costo nuevo</th>
+            <th scope="col">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for price in prices %}
+            <tr>
+
+                <td>{{ price.user }}</td>
+                <td>{{ price.old_price }}</td>
+                <td>{{ price.new_price }}</td>
+                <td>{{ price.date_added }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>

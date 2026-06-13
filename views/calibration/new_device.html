@@ -1,0 +1,250 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Nuevo Dispositivo{% endblock %}
+{% block content_title %}Nuevo Dispositivo{% endblock %}
+{% block cont %}Calibracion{% endblock %}
+{% block subcon %}Nuevo Dispositivo{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="form_new" >
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="col-2">
+                                    <label for="type">Tipo</label>
+                                    <select class="form-control custom-select form-control-sm selectpicker border text-capitalize" id="type" name="type" data-live-search="true" title="Elige uno" required>
+                                        <option selected disabled value="">Seleccione tipo</option>
+                                        {% for type in types %}
+                                        <option class = "text-capitalize" value="{{ type.id }}" placeholder="Tipo" >{{ type.type_name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-2">
+                                    <label for="type">Tipo de Calibracion</label>
+                                    <select class="form-control custom-select form-control-sm selectpicker border" id="type_verification" name="type_verification" title="Frecuencia de calibracion" required>
+                                        <option selected disabled value="">Seleccione tipo</option>
+                                        <option value="0">Calibracion Interna</option>
+                                        <option value="1">Calibracion Externa</option>
+                                        <option value="2">Verificacion Interna</option>
+                                        <option value="3">Verificacion Externa</option>
+                                    </select>
+                                </div>
+                                <div class="col-1">
+                                    <label for="days_alert">Dias de alerta</label>
+                                    <input type="number" class="form-control" min="0" max="500" step="1" id="days_alert" name = "days_alert" required>
+                                </div>
+                                <div class="col-3">
+
+                                </div>
+                                <div class="col-4 align-self-end">
+                                    <input id="input-b1" name="image" type="file" class="file" data-browse-on-zone-click="true">
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="padding-top: 50px;">
+                                <div class="col">
+                                    <label for="description">Descripcion</label>
+                                    <input type="text" class="form-control" id="description" name = "description" required>
+                                </div>
+                                <div class="col">
+                                    <label for="brand">Marca</label>
+                                    <input type="text" class="form-control" id="brand" name="brand" required>
+                                </div>
+                                <div class="col">
+                                    <label for="model">Modelo</label>
+                                    <input type="text" class="form-control" id="model" name="model" required>
+                                </div>
+                                <div class="col">
+                                    <label for="serial_number">Numero de serie</label>
+                                    <input type="text" class="form-control" id="serial_number" name="serial_number" >
+                                </div>
+                                <div class="col">
+                                    <label for="UDM">Unidad de Medida</label>
+                                    <input type="text" class="form-control" id="UDM" name="UDM" required>
+                                </div>
+                            </div>
+                            <div class="form-row" style="padding-top: 50px;">
+                                <div class="col">
+                                    <label for="location">Ubicacion</label>
+                                    <input type="text" class="form-control" id="location" name = "location" required>
+                                </div>
+                                <div class="col">
+                                    <label for="comment">Comentario</label>
+                                    <input type="text" class="form-control" id="comment" name = "comment" >
+                                </div>
+                                <div class="col">
+                                    <label for="type">Frecuencia de calibracion</label>
+                                    <select class="form-control custom-select form-control-sm selectpicker border" id="calibration_frequency" name="calibration_frequency" title="Frecuencia de calibracion" required>
+                                        <option value="0">Diario</option>
+                                        <option value="1">Semanal</option>
+                                        <option value="2">Mensual</option>
+                                        <option value="3">Semestral</option>
+                                        <option value="4">Anual</option>
+                                    </select>
+                                </div>
+
+                                <div class="col">
+                                    <label for="assigned">Asignado a:</label>
+                                    <input type="text" class="form-control" id="assigned" name ="assigned" >
+                                </div>
+                            </div>
+
+                        </div>
+                        <div style="padding-bottom: 20px;">
+                            <a class="btn btn-info text-light" id="add_param">Agregar parametro</a>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-secondary"  id="add_group_param">Agregar Grupo parametros</button>
+                                <button type="button" class="btn btn-secondary dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  <span class="sr-only">Toggle Dropdown</span>
+                                </button>
+                                    <div class="dropdown-menu" id="dropdown_menu">
+                                    </div>
+                              </div>
+                        </div>
+                        <div id="div_param">
+                            <div class="form-row col-6">
+                                <div class="col">
+                                    <label for="udm">Unidad de Medida</label>
+                                </div>
+                                <div class="col">
+                                    <label for="value">Valor</label>
+                                </div>
+                                <div class="col">
+                                    <label for="udm">Tolerancia</label>
+                                </div>
+                            </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}calibration.js"></script>
+<script src="{{JS}}fileinput/fileinput.js"></script>
+
+{# <script>
+$("#input-b1").fileinput();
+ 
+// with plugin options
+$("#input-b1").fileinput(
+    {'showUpload':false,
+    'previewFileType':'any'}
+    );
+</script> #}
+<script>
+
+    var button_param = document.getElementById("add_param");
+    var div_param = document.getElementById("div_param");
+    var form = document.getElementById('form_new');
+    var input_param = '<li class="list-group-item col-6" style="padding: 0px;"  >'+
+                         '<div class="alert alert-dismissible fade show" style="padding-right: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">'+
+                            '<div class="form-group row">'+
+                                '<button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span aria-hidden="true">&times;</span></button>'+
+                            '</div>'+
+                            '<div class="form-row " style="padding: 10px;">'+
+                            '<div class="col">'+
+                                '<input type="text" class="form-control"  name="udm[]">'+
+                            '</div>'+
+                            '<div class="col">'+
+                                '<input type="number"  min="0" max="100000" step="0.000001"  class="form-control"  name="value[]">'+
+                            '</div>'+
+                            '<div class="col">'+
+                                '<input type="number"  min="0" max="100000" step="0.000001" class="form-control"  name="tolerance[]">'+
+                            '</div>'+
+                           '</div>'+
+                           '</div>'+
+                            '</li>'
+    
+    button_param.addEventListener("click",function(){
+        $(div_param).append(input_param);
+    });
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        var formData = new FormData(form);
+        fetch('/dss/calibration/new_device', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data === 0) {
+                window.location.href = '/dss/calibration/tools';
+              }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function (event) {
+        fetch('/dss/calibration/add_group_param')
+            .then(response => response.json())
+            .then(data => {
+                // Itera sobre los datos y crea un elemento <a> para cada opción
+                data.forEach(opcion => {
+                    console.log(opcion);
+                    let a = document.createElement('a');
+                    a.classList.add('dropdown-item');
+                    a.innerHTML = 'CAL-00' + opcion.device_id + ' - ' + opcion.brand + ' - ' + opcion.description;
+                    a.setAttribute('data-device-id', opcion.device_id); // Agregar atributo data-device-id
+                    document.getElementById('dropdown_menu').append(a);
+                });
+            });
+    });
+
+    
+
+document.addEventListener('click', function(event) {
+  var clickedElement = event.target;
+  if (clickedElement.hasAttribute('data-device-id')) {
+    let deviceId = clickedElement.getAttribute('data-device-id');
+   $.ajax({
+        method: "POST",
+        url: "/dss/calibration/add_group_param_id",
+        data: { id: deviceId }})
+        .done(function( data ) {
+           var responseData = JSON.parse(data);
+            $.each(responseData, function(index, param) {
+            let inputParam2 ='<li class="list-group-item col-6" style="padding: 0px;">'+
+                                '<div class="alert alert-dismissible fade show" style="padding-right: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" role="alert">'+
+                                '<div class="form-group row">'+
+                                    '<button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right: 5px;padding-left: 0px; margin-bottom: 0px; padding-top: 0px;padding-bottom: 0px;" ><span aria-hidden="true">&times;</span></button>'+
+                                '</div>'+
+                                '<div class="form-row " style="padding: 10px;">'+
+                                    '<div class="col">'+
+                                        '<input type="text"  class="form-control" name="udm[]" value=\'' + param.udm + '\'>' +
+                                    '</div>'+
+                                    '<div class="col">'+
+                                        '<input type="number" min="0" max="100000" step="0.000001" class="form-control" name="value[]" value="'+parseFloat(param.value)  +'">'+
+                                    '</div>'+
+                                    '<div class="col">'+
+                                        '<input type="number" min="0" max="100000" step="0.000001" class="form-control" name="tolerance[]" value="'+ param.tolerance +'">'+
+                                    '</div>'+
+                                '</div>'+
+                                '</div>'+
+                            '</li>';
+           $(div_param).append(inputParam2);
+        });
+
+        });
+  }
+});
+</script>
+{% endblock %}

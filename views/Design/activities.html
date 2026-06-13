@@ -1,0 +1,241 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Control De Actividades De Diseño{% endblock %}
+
+{% block content_title %}Control De Actividades De Diseño{% endblock %}
+{% block cont %}Diseño{% endblock %}
+{% block subcon %}Actividades{% endblock %}
+{% block header %}
+{% endblock %}
+{% block content %}
+
+<style>
+
+    .bg-process{
+        background-color: #fff349d2 !important;
+    }
+</style>
+<div class="form-row justify-content-end">
+    <div class="form-inline" style="border: 1px; margin-right: 10px; padding: 0px;">
+        <span style="margin-right: 15px; " class="font-weight-bold">Infografia: </span>
+        <div class="badge badge-danger text-wrap" style="width: 6rem;margin-right: 15px">Detenido</div>
+        <div class="badge bg-process text-wrap" style="width: 6rem;margin-right: 15px">Proceso</div>
+        <div class="badge  text-wrap" style="width: 6rem;margin-right: 15px;background-color: orange;">Espera</div>
+    </div>
+</div>
+
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="open_order-tab" data-toggle="tab" href="#open_order" role="tab" aria-controls="open_order-tab" aria-selected="true">Abiertas</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="finish_order-tab" data-toggle="tab" href="#finish_order" role="tab" aria-controls="finish_order-tab" aria-selected="false">Finalizadas</a>
+    </li>
+</ul>
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="open_order" role="tabpanel" aria-labelledby="open_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="design_activities_table_tools">Ocultar/mostrar: </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="design_activities_table" data-activity="{{ '64' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 1%; white-space: nowrap;">Id</th>
+                                        <th>Fecha De Inicio</th>
+                                        <th>Fecha Compromiso</th>
+                                        <th>Proyecto</th>
+                                        <th>Tiempo Estimado</th>
+                                        <th style="width: 1%; white-space: nowrap;">Prioridad</th>
+                                        <th>Actividad</th>
+                                        <th>Asignado</th>
+                                        <th>Solicitado </th>
+                                        <th >Comentarios</th>
+                                        <th >Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Fecha De Inicio</th>
+                                        <th>Fecha Compromiso</th>
+                                        <th>Proyecto</th>
+                                        <th>Tiempo Estimado</th>
+                                        <th>Prioridad</th>
+                                        <th>Actividad</th>
+                                        <th>Asignado</th>
+                                        <th>Solicitado </th>
+                                        <th >Comentarios</th>
+                                        <th >Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="finish_order" role="tabpanel" aria-labelledby="finish_order">
+        <div class="row">
+            <div class="col-12">
+                <div class="border-left-primary shadow mb-2 pl-2 py-1" id="finish_dices_table_tools">Ocultar/mostrar:
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm w-100" id="design_activities_inactive_table" data-activity="{{ '64' in PRIVILEGES ? 1 : 0 }}">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 1%; white-space: nowrap;">Id</th>
+                                        <th>Fecha De Inicio</th>
+                                        <th>Fecha Compromiso</th>
+                                        <th>Fecha Termino</th>
+                                        <th>Proyecto</th>
+                                        <th>Tiempo Estimado</th>
+                                        <th>Tiempo Real</th>
+                                        <th style="width: 1%; white-space: nowrap;">Prioridad</th>
+                                        <th>Actividad</th>
+                                        <th>Asignado</th>
+                                        <th>Solicitado </th>
+                                        <th >Comentarios</th>
+                                        <th >Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th style="width: 1%; white-space: nowrap;">Id</th>
+                                        <th>Fecha De Inicio</th>
+                                        <th>Fecha Compromiso</th>
+                                        <th>Fecha Termino</th>
+                                        <th>Proyecto</th>
+                                        <th>Tiempo Estimado</th>
+                                        <th>Tiempo Real</th>
+                                        <th style="width: 1%; white-space: nowrap;">Prioridad</th>
+                                        <th>Actividad</th>
+                                        <th>Asignado</th>
+                                        <th>Solicitado </th>
+                                        <th >Comentarios</th>
+                                        <th >Acciones</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="StatusDesignModal" tabindex="-1" role="dialog" aria-labelledby="StatusDesignModalLabel"  aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="StatusDesignModalLabel">Estatus</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="StatusDesignModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="finishActivitiModal" tabindex="-1" role="dialog" aria-labelledby="finishActivitiModalLabel"    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="finishActivitiModalLabel">Finalizar actividad</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="finishActivitiModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addActivityModal" tabindex="-1" role="dialog" aria-labelledby="addActivityModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addActivityModalLabel">Agregar Actividad</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="addActivityModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="EditActivitiDesignModal" tabindex="-1" role="dialog" aria-labelledby="EditActivitiDesignModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditActivitiDesignModalLabel">Editar Actividad</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditActivitiDesignModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditPriorityDesignModal" tabindex="-1" role="dialog" aria-labelledby="EditPriorityDesignModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditPriorityDesignModalLabel">Editar Prioridad</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div id="EditPriorityDesignModalContent">
+                <div class="d-flex justify-content-center my-5">
+                    <div class="spinner-border text-success" role="status"><span class="sr-only">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}design.js"></script>
+
+
+{% if result == "fail_dice" %}
+<script>
+alertify.myAlert(
+    `<div class="container text-center text-danger">
+        <p><i class="far fa-3x fa-thumbs-down ball"></i></p>
+        <h4 class="mt-2">Incorrecto!</h4>
+    </div>
+    <div class="text-dark">
+        <p class="text-center">Dado/Lona con falla registrada</p>
+    </div>`
+);
+</script>
+{% endif %}
+
+{% endblock %}

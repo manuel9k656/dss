@@ -1,0 +1,61 @@
+<form action="{{APP_NAME ~ CONTROLLER }}save_task" method="post" >
+    <div class="row">
+        <button type="button" class="btn btn-primary"  onClick="add_location()" style="margin-left: 2%; margin-top:2%" >Agregar Tarea</button>
+    </div>
+    <ul class="list-group list-group-flush"  id="location_content" style="padding-left: 0px; padding-top: 0px;padding-bottom: 0px;  border-bottom-width: 0;"  >
+        <div class="form-group row" style="padding-left: 20px;">
+
+            <div class="col-5">
+                <label for="qty_po" class="col-form-label col-form-label-sm text-right">Tarea</label>
+            </div>
+            <div class="col-3">
+                <label for="qty_po" class="col-form-label col-form-label-sm text-right">Departamento</label>
+            </div>
+            <div class="col-3">
+                <label for="qty_po" class="col-form-label col-form-label-sm text-right">Asignado</label>
+            </div>
+        </div>
+    </ul>
+    <input type="number" hidden value="{{exist}}" name='exist'>
+    <input type="number" hidden value="{{id}}" name='new_part_id'>
+    <div class="modal-footer">
+        <button class="btn btn-success  text-light" type="submit"  style="margin: 1%;" id="btn_save" > Guardar</button>
+    </div>
+</form>
+
+<script>
+    var list = document.getElementById('location_content');
+
+    var counter =1;
+    var id = {{id|json_encode()|raw}};
+    add_tasks_defautl();
+    
+    function add_location(){
+        $.ajax({
+          method: "POST",
+          url: "/dss/prototype/add_task",
+          data: {
+            counter: counter
+                   }
+        }).done(function( data ) {
+            $(list).append(data);
+        });
+        counter++;
+    }
+    function add_tasks_defautl(){
+            $.ajax({
+            method: "POST",
+            url: "/dss/prototype/add_tasks_defautl",
+            data: {
+                counter:counter,
+                id: id,
+                    }
+            }).done(function( data ) {
+                $(list).append(data);
+            });
+        counter++;
+    }
+
+    var sortable = Sortable.create(list);
+   
+</script>

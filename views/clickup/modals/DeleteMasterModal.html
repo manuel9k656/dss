@@ -1,0 +1,6 @@
+<ul class="list-group" id="master_list">
+    {% for master in masters %}
+   <li class="list-group-item"> <iframe src="/new_parts/{{master.id}}.pdf?r=microtime" style="width:80%; height:200px;" frameborder="0" ></iframe><button type="button" href="javascript:void(0);"  onclick="delete_master('{{master.id}}' )" class="btn btn-danger">Eliminar</button>
+   </li>
+    {% endfor %}
+</ul>

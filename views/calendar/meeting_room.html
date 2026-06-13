@@ -1,0 +1,179 @@
+{% extends "views/layouts/base.html" %}
+{% block title %}Calendario{% endblock %}
+
+{% block content_title %}Sala de juntas{% endblock %}
+{% block cont %}Calendartio{% endblock %}
+{% block subcon %}Juntas{% endblock %}
+{% block header %}
+
+<!-- fullCalendar -->
+<link rel="stylesheet" href="{{ TEMPLATE }}plugins/fullcalendar/main.min.css">
+{% endblock %}
+{% block content %}
+
+
+<!-- Content Row -->
+<!-- Content Wrapper. Contains page content -->
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="sticky-top mb-3">
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title">Identificación de colores</h4>
+              </div>
+              <div class="card-body">
+                <!-- the events -->
+                <div id="external-events" id = "mydraggable">
+                  <div class="external-event  bg-success" draggable="true" >Proximas a vencer</div>
+                  <div class="external-event  bg-warning" draggable="true" >Vence el día de hoy</div>
+                  <div class="external-event  bg-danger" draggable="true" >Vencidas</div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+            </div>
+          </div>
+        </div>
+        <!-- /.col -->
+        <div class="col-md-9">
+          <div class="card card-primary">
+            <div class="card-body p-0">
+              <!-- THE CALENDAR -->
+              <div id="calendar"></div>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          <!-- /.card -->
+        </div>
+        <!-- /.col -->
+      </div>
+      <!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </section>
+  <!-- /.content -->
+<!-- /.content-wrapper -->
+
+
+<!-- Modal -->
+<div class="modal fade" id="NewDateModal" tabindex="-1" role="dialog" aria-labelledby="NewDateModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle"> Nuevo evento</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      </div>
+        <div class="modal-body ">
+          <form action="{{APP_NAME ~ CONTROLLER}}new_event" method="post">
+
+            <div class="form-group row">
+              <label for="end_time" class="col-sm-3 col-form-label">Titulo</label>
+              <div class="col">
+                <input type="text" class="form-control" id="comments" name="comments"  >
+              </div>
+            </div>
+              <div class="form-group row">
+                <label for="start_time" class="col-sm-3 col-form-label">Inicio</label>
+                <div class="col">
+                  <input type="text" readonly class="form-control" name="start_time" id="start_time" >
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="end_time" class="col-sm-3 col-form-label">Final</label>
+                <div class="col">
+                  <input type="text" class="form-control" id="end_time" name="end_time" readonly >
+                </div>
+              </div>
+
+
+              <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
+{% block myjs %}
+<script src="{{ JS }}calendar.js"></script>
+
+
+<!-- jQuery UI -->
+<script type="text/javascript" src="{{ TEMPLATE }}plugins/jquery-ui/jquery-ui.min.js"></script>
+<!-- fullCalendar 2.2.5 -->
+<script type="text/javascript" src="{{ TEMPLATE }}plugins/moment/moment.js"></script>
+<script type="text/javascript" src="{{ TEMPLATE }}plugins/fullcalendar/main.min.js"></script>
+
+<script>
+
+
+  document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: 'dayGridMonth',
+          themeSystem: 'bootstrap',
+          navLinks: true,
+          editable: true,
+          allDaySlot: true,
+          dayMaxEvents: true,
+          selectable: true,
+          locale: 'es',
+
+          headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth'
+          },
+          droppable: true, // this allows things to be dropped onto the calendar
+          drop: function(info) {
+            // is the "remove after drop" checkbox checked?
+            console.log('se movio');
+          },
+
+          eventSources: [
+            // your event source
+            {
+              url: '/dss/calendar/get_events',
+              method: 'POST',
+
+              failure: function() {
+                alert('there was an error while fetching events!');
+              },
+
+            }
+          ],
+
+          select: function(info) {
+              var endtime = moment(info.endStr).format('DD/MM/YYYY HH:mm');
+              var starttime = moment(info.startStr).format('DD/MM/YYYY HH:mm');
+              $('#start_time').val(starttime);
+              $('#end_time').val(endtime);
+              $('#NewDateModal').modal();
+          }
+
+
+
+        });
+        calendar.render();
+  });
+
+
+
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,63 @@
+<form action="{{APP_NAME ~ CONTROLLER}}update_status_dice" method="post">
+
+    <div class="card">
+        <div class="card-body">
+
+            <div class="form-row">
+                <div class="col-md-6 mb-3">
+                    <label for="client">Estatus</label>
+                    <input type="text" class="form-control" id="date_acquisition"  value="{{dice.status}}" readonly>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="type">Estatus nuevo</label>
+                    <select class="form-control custom-select form-control-sm selectpicker border" id="status" name="status" title="Estatus" required>
+                        <option value="1">Reparación</option>
+                        <option value="2">Mejora</option>
+                        <option value="3">Activo (Almacenado)</option>
+                        <option value="4">Obsoleto</option>
+                        <option value="5">Validación</option>
+                        <option value="6">Cliente</option>
+                        <option value="7">Fabricacion</option>
+                        <option value="8">En Produccion</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+     <div class="modal-footer">
+        <input type="text" value="{{dice.id}}" name="id" id="id" hidden>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+
+<script>
+   $('.selectpicker').selectpicker({
+        liveSearch: true
+    });
+
+    variable =($('#date_acquisition').val());
+    if (variable == 3 ) {
+        $("#date_acquisition").val('activo');
+    }
+    if (variable == 1 ) {
+        $("#date_acquisition").val('Reparacion');
+    }
+    if (variable == 2 ) {
+        $("#date_acquisition").val('Mejora');
+    }
+    if (variable == 4 ) {
+        $("#date_acquisition").val('Obsoleto');
+    }
+    if (variable == "" ) {
+        $("#date_acquisition").val('Sin estatus');
+
+    }if (variable == 5 ) {
+        $("#date_acquisition").val('Validación');
+    }
+    if (variable == 6 ) {
+        $("#date_acquisition").val('Cliente');
+    }
+
+
+</script>

@@ -1,0 +1,99 @@
+
+<div class="alert alert-dismissible fade show" role="alert" id="{{ counter }}">
+    <div class="row mb-2" id="pruebas">
+
+        <div class="col-md-2">
+            <input type="text" class="form-control" name="supplier[]" id="supplier_{{ counter }}" placeholder="Proveedor">
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" name="description[]" id="description_{{ counter }}" placeholder="Descripción" required>
+        </div>
+        <div class="col-md-1">
+            <input type="text" class="form-control" name="part_number[]" id="part_number_{{ counter }}" placeholder="N. Parte" >
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" name="comments[]" id="comments_{{ counter }}" placeholder="Comentarios" >
+        </div>
+        <div class="col">
+            <select type="text" class="form-control custom-select form-control-sm selectpicker border" name="udm[]" id="udm_{{ counter }}" >
+                <option class="text-dark text-capitalize" value="pieza" >pieza</option>
+                <option class="text-dark text-capitalize" value="caja" >caja</option>
+                <option class="text-dark text-capitalize" value="bote" >bote</option>
+                <option class="text-dark text-capitalize" value="galon" >galon</option>
+                <option class="text-dark text-capitalize" value="cubeta" >cubeta</option>
+                <option class="text-dark text-capitalize" value="litro" >litro</option>
+                <option class="text-dark text-capitalize" value="metro" >metro</option>
+                <option class="text-dark text-capitalize" value="kilo" >kilo</option>
+                <option class="text-dark text-capitalize" value="libra" >libra</option>
+                <option class="text-dark text-capitalize" value="rollo" >rollo</option>
+                <option class="text-dark text-capitalize" value="bulto" >bulto</option>
+                <option class="text-dark text-capitalize" value="otros" >otros</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <input type="number" min ="0" class="form-control qty" name="qty[]" id="qty_{{ counter }}" placeholder="Cantidad" onblur="operation({{ counter }})" required>
+        </div>
+        <div style="flex: 0 0 10.333333; max-width: 10.333333%;">
+            <input type="number" min ="0"class="form-control"  name="unit_price[]" id="unit_price_{{ counter }}" placeholder="Precio unitario" onblur="operation({{ counter }})" required>
+        </div>
+        <div class="col-md-1">
+            <input type="number" min ="0" class="form-control" name="total[]" id="total_{{ counter }}" placeholder="Total" readonly required>
+        </div>
+    </div>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+<script>
+    function operation(counter){
+        var qty = $('#qty_' + counter).val();
+        var unit_price = $('#unit_price_' + counter).val();
+        var res = qty * unit_price;
+        $('#total_' + counter).val(res);
+        var ctr = $(".alert-dismissible").toArray();
+        var subtotal = 0;
+        ctr.forEach(element => {
+            subtotal += $('#qty_' + element.id).val() * $('#unit_price_' + element.id).val();
+        });
+        $('#sub_total').val(subtotal);
+        var tax = 0;
+        ctr.forEach(element => {
+            tax += ($('#qty_' + element.id).val() * $('#unit_price_' + element.id).val()) * 0.16 ;
+        });
+        var taxForm = tax.toFixed(2);
+        $('#taxes').val(taxForm);
+
+        var total=tax + subtotal;
+        $('#input_total').val(total);
+
+
+
+    }
+
+
+    $('.alert-dismissible').on('closed.bs.alert', function () {
+        var ctr = $(".alert-dismissible").toArray();
+        var subtotal = 0;
+        ctr.forEach(element => {
+            subtotal += $('#qty_' + element.id).val() * $('#unit_price_' + element.id).val();
+        });
+        $('#sub_total').val(subtotal);
+        var tax = 0;
+        ctr.forEach(element => {
+            tax += ($('#qty_' + element.id).val() * $('#unit_price_' + element.id).val()) * 0.16 ;
+        });
+        $('#taxes').val(tax);
+
+        var total=tax + subtotal;
+        $('#input_total').val(total);
+    });
+
+
+    $('.selectpicker').selectpicker(
+        {
+        title:'Unidad de Medida',
+        liveSearch: true        }
+        );
+
+</script>
