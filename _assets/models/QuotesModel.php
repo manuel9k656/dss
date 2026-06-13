@@ -1,6 +1,6 @@
 <?php
 class QuotesModel{
-    public $id; 
+    public $id;   
     public $staff_user_id;
     public $client;
     public $address;
@@ -94,6 +94,7 @@ class QuotesModel{
                 t1.`date_created`,
                 t1.date_validity ,
                 t1.comment ,
+                t1.internal_note ,
                 t1.date_authorization ,
                 t1.date_added ,
                 CONCAT(t2.`name`, \' \', t2.`last_name` ) as `name`,
@@ -178,8 +179,9 @@ class QuotesModel{
                                 `date_created`,
                                 `date_validity`,
                                 `comment`,
+                                `internal_note`,
                                 `secuence`
-                                )VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+                                )VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
         $params = [
             $this->staff_user_id,
             $this->client,
@@ -196,6 +198,7 @@ class QuotesModel{
             $this->date_created,
             $this->date_validity,
             $this->comment,
+            $this->internal_note,
             $this->secuence
         ];
         return ($rs=$this->sql->insert($query,$params)) ? $rs : false ;

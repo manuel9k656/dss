@@ -1,21 +1,27 @@
 
-$(document).ready(function () {
+$(document).ready(function () { 
     
     var addQuote = $('table#quotes_table').attr('data-addQuote');
     var addQuote_filtered = $('table#quotes_table_filtered').attr('data-addQuote');
- 
+  
     ///////////////////table quote filtered   //////////////////
-    $('#quotes_table_filtered thead th').each(function (index, value) {
-        var name = $('#quotes_table_filtered thead').find('th:eq(' + index + ')').html();
-        $("div#quotes_table_filtered_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
-        if ($(this)[0] != $('#quotes_table_filtered thead th').last()[0]) {
-            $(this).html('<input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" />');
-        }
-    });
+    (function () {
+        var $filterRow = $('<tr>');
+        var $ths = $('#quotes_table_filtered thead th');
+        $ths.each(function (index) {
+            var name = $(this).html();
+            $("div#quotes_table_filtered_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
+            $filterRow.append($(this)[0] !== $ths.last()[0]
+                ? '<th><input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" /></th>'
+                : '<th></th>');
+        });
+        $('#quotes_table_filtered thead').append($filterRow);
+    })();
     from = $('table#quotes_table_filtered').attr('data-from');
     until = $('table#quotes_table_filtered').attr('data-until');
     var quotes_table_filtered = $('#quotes_table_filtered').DataTable({
         colReorder: true,
+        orderCellsTop: true,
         dom: '<"top"Bf>rt<"bottom"lip>',
         pageLength: 50,
         order: [
@@ -131,29 +137,33 @@ $(document).ready(function () {
         },
         initComplete: function () {
             $('div#loader').addClass('d-none');
-            this.api().columns().every(function () {
-                var that = this;
-                $('input', this.header()).on('keyup change clear', function () {
-                    if (that.search() !== this.value) {
-                        that
-                            .search(this.value)
-                            .draw();
-                    }
-                });
-            });
         }
     });
 
-    //////////////////table quote processing //////////////////
-    $('#quotes_table thead th').each(function (index, value) {
-        var name = $('#quotes_table thead').find('th:eq(' + index + ')').html();
-        $("div#quotes_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
-        if ($(this)[0] != $('#quotes_table thead th').last()[0]) {
-            $(this).html('<input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" />');
-        }
+    $('#quotes_table_filtered thead tr:eq(1) th').each(function (i) {
+        $('input', this).on('keyup change clear', function () {
+            if (quotes_table_filtered.column(i).search() !== this.value) {
+                quotes_table_filtered.column(i).search(this.value).draw();
+            }
+        });
     });
+
+    //////////////////table quote processing //////////////////
+    (function () {
+        var $filterRow = $('<tr>');
+        var $ths = $('#quotes_table thead th');
+        $ths.each(function (index) {
+            var name = $(this).html();
+            $("div#quotes_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
+            $filterRow.append($(this)[0] !== $ths.last()[0]
+                ? '<th><input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" /></th>'
+                : '<th></th>');
+        });
+        $('#quotes_table thead').append($filterRow);
+    })();
     var quotes_table = $('#quotes_table').DataTable({
         colReorder: true,
+        orderCellsTop: true,
         dom: '<"top"Bf>rt<"bottom"lip>',
         pageLength: 50,
         order: [
@@ -280,28 +290,32 @@ $(document).ready(function () {
         },
         initComplete: function () {
             $('div#loader').addClass('d-none');
-            this.api().columns().every(function () {
-                var that = this;
-                $('input', this.header()).on('keyup change clear', function () {
-                    if (that.search() !== this.value) {
-                        that
-                            .search(this.value)
-                            .draw();
-                    }
-                });
-            });
         }
+    });
+
+    $('#quotes_table thead tr:eq(1) th').each(function (i) {
+        $('input', this).on('keyup change clear', function () {
+            if (quotes_table.column(i).search() !== this.value) {
+                quotes_table.column(i).search(this.value).draw();
+            }
+        });
     });
     //////////////////table quote ganadas //////////////////
-    $('#quotes_win_table thead th').each(function (index, value) {
-        var name = $('#quotes_win_table thead').find('th:eq(' + index + ')').html();
-        $("div#quotes_win_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
-        if ($(this)[0] != $('#quotes_win_table thead th').last()[0]) {
-            $(this).html('<input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" />');
-        }
-    });
+    (function () {
+        var $filterRow = $('<tr>');
+        var $ths = $('#quotes_win_table thead th');
+        $ths.each(function (index) {
+            var name = $(this).html();
+            $("div#quotes_win_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
+            $filterRow.append($(this)[0] !== $ths.last()[0]
+                ? '<th><input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" /></th>'
+                : '<th></th>');
+        });
+        $('#quotes_win_table thead').append($filterRow);
+    })();
     var quotes_win_table = $('#quotes_win_table').DataTable({
         colReorder: true,
+        orderCellsTop: true,
         dom: '<"top"Bf>rt<"bottom"lip>',
         pageLength: 50,
         order: [
@@ -416,29 +430,33 @@ $(document).ready(function () {
         },
         initComplete: function () {
             $('div#loader').addClass('d-none');
-            this.api().columns().every(function () {
-                var that = this;
-                $('input', this.header()).on('keyup change clear', function () {
-                    if (that.search() !== this.value) {
-                        that
-                            .search(this.value)
-                            .draw();
-                    }
-                });
-            });
         }
     });
 
-     //////////////////table quote perdidas //////////////////
-     $('#quotes_lost_table thead th').each(function (index, value) {
-        var name = $('#quotes_lost_table thead').find('th:eq(' + index + ')').html();
-        $("div#quotes_lost_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
-        if ($(this)[0] != $('#quotes_lost_table thead th').last()[0]) {
-            $(this).html('<input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" />');
-        }
+    $('#quotes_win_table thead tr:eq(1) th').each(function (i) {
+        $('input', this).on('keyup change clear', function () {
+            if (quotes_win_table.column(i).search() !== this.value) {
+                quotes_win_table.column(i).search(this.value).draw();
+            }
+        });
     });
+
+    //////////////////table quote perdidas //////////////////
+    (function () {
+        var $filterRow = $('<tr>');
+        var $ths = $('#quotes_lost_table thead th');
+        $ths.each(function (index) {
+            var name = $(this).html();
+            $("div#quotes_lost_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
+            $filterRow.append($(this)[0] !== $ths.last()[0]
+                ? '<th><input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" /></th>'
+                : '<th></th>');
+        });
+        $('#quotes_lost_table thead').append($filterRow);
+    })();
     var quotes_lost_table = $('#quotes_lost_table').DataTable({
         colReorder: true,
+        orderCellsTop: true,
         dom: '<"top"Bf>rt<"bottom"lip>',
         pageLength: 50,
         order: [
@@ -553,29 +571,33 @@ $(document).ready(function () {
         },
         initComplete: function () {
             $('div#loader').addClass('d-none');
-            this.api().columns().every(function () {
-                var that = this;
-                $('input', this.header()).on('keyup change clear', function () {
-                    if (that.search() !== this.value) {
-                        that
-                            .search(this.value)
-                            .draw();
-                    }
-                });
-            });
         }
     });
 
-//////////////////table quote anuladas //////////////////
-    $('#quotes_nulled_table thead th').each(function (index, value) {
-        var name = $('#quotes_nulled_table thead').find('th:eq(' + index + ')').html();
-        $("div#quotes_nulled_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
-        if ($(this)[0] != $('#quotes_nulled_table thead th').last()[0]) {
-            $(this).html('<input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" />');
-        }
+    $('#quotes_lost_table thead tr:eq(1) th').each(function (i) {
+        $('input', this).on('keyup change clear', function () {
+            if (quotes_lost_table.column(i).search() !== this.value) {
+                quotes_lost_table.column(i).search(this.value).draw();
+            }
+        });
     });
+
+//////////////////table quote anuladas //////////////////
+    (function () {
+        var $filterRow = $('<tr>');
+        var $ths = $('#quotes_nulled_table thead th');
+        $ths.each(function (index) {
+            var name = $(this).html();
+            $("div#quotes_nulled_table_tools").append('<a class="toggle-vis" data-column="' + index + '">' + name + '</a> / ');
+            $filterRow.append($(this)[0] !== $ths.last()[0]
+                ? '<th><input class="form-control form-control-sm shadow" type="text" placeholder="' + name + '" /></th>'
+                : '<th></th>');
+        });
+        $('#quotes_nulled_table thead').append($filterRow);
+    })();
     var quotes_nulled_table = $('#quotes_nulled_table').DataTable({
         colReorder: true,
+        orderCellsTop: true,
         dom: '<"top"Bf>rt<"bottom"lip>',
         pageLength: 50,
         order: [
@@ -690,19 +712,16 @@ $(document).ready(function () {
         },
         initComplete: function () {
             $('div#loader').addClass('d-none');
-            this.api().columns().every(function () {
-                var that = this;
-                $('input', this.header()).on('keyup change clear', function () {
-                    if (that.search() !== this.value) {
-                        that
-                            .search(this.value)
-                            .draw();
-                    }
-                });
-            });
         }
     });
-    
+
+    $('#quotes_nulled_table thead tr:eq(1) th').each(function (i) {
+        $('input', this).on('keyup change clear', function () {
+            if (quotes_nulled_table.column(i).search() !== this.value) {
+                quotes_nulled_table.column(i).search(this.value).draw();
+            }
+        });
+    });
 
 
 //////////////////////////////tabla elementos de cotizaciones////////////////////////

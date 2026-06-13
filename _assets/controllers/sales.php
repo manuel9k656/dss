@@ -2,7 +2,7 @@
 
 class Sales {
     private $twig;
-    private $route; 
+    private $route;   
     private $dss_users;
     private $privileges_users;
     private $flute;
@@ -38,9 +38,8 @@ class Sales {
     }
 
     public function quotation() {
-        if ( preg_match( '/GET/i', $_SERVER[ 'REQUEST_METHOD' ] ) ) {
-            echo $this->twig->render( $this->route . 'quotation.html' );
-        }
+        header('Location: /dss/sales/quotation_filtered');
+        exit();
     }
 
     public function quotation_filtered() {
@@ -272,6 +271,7 @@ class Sales {
             $this->quotes->requisitioner = $_POST[ 'requisitioner' ]??null;
             $this->quotes->project_name  = $_POST[ 'project_name' ]??null;
             $this->quotes->comment       = $_POST[ 'comment' ]??null;
+            $this->quotes->internal_note = $_POST[ 'internal_note' ]??null;
             $this->quotes->date_created  = $_POST[ 'date_created' ]??null;
             $this->quotes->date_validity  = $date_validity??null;
             $this->quotes->secuence       = $secuence??null;
